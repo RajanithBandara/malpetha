@@ -1,11 +1,16 @@
 import NavBar from "@/components/NavBar";
-import {Button} from "@/components/ui/button";
+import {InteractiveHoverButton} from "@/components/magicui/interactive-hover-button";
+import {AnimatedSubscribeButton} from "@/components/magicui/animated-subscribe-button";
 
 export default function Home() {
   return (
       <>
           <NavBar/>
-          <Button type={"button"}>Click Me</Button>
+          <InteractiveHoverButton className={"bg-amber-300"}  >Register</InteractiveHoverButton>
+          <AnimatedSubscribeButton>
+                <span>Subscribe</span>
+                <span>Subscribed</span>
+          </AnimatedSubscribeButton>
       </>
   );
 }
