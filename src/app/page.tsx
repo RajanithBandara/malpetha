@@ -11,7 +11,7 @@ export default function Home() {
           <NavBar/>
           <InteractiveHoverButton className={"bg-amber-300"}  >Register</InteractiveHoverButton>
           <AnimatedSubscribeButton>
-                <span>Subscribe</span>
+                <span>Subscrib</span>
                 <span>Subscribed</span>
           </AnimatedSubscribeButton>
       </>
