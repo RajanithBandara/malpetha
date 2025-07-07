@@ -1,18 +1,75 @@
-import Link from "next/link";
+"use client"
 
-function NavBar() {
+import { Button } from "@/components/ui/button"
+import { Menu, X } from "lucide-react"
+import { useState } from "react"
+import Link from "next/link"
+import Image from "next/image"
+
+const Navbar = () => {
+    const [open, setOpen] = useState(false)
+
+    const navLinks = [
+        { name: "Home", href: "/" },
+        { name: "Event", href: "/about" },
+        { name: "Competition", href: "/projects" },
+        { name: "Visual Gallery", href: "/contact" },
+    ]
+
     return (
-        <nav className="bg-gray-800 p-4">
-        <div className="container mx-auto flex justify-between items-center">
-            <div className="text-white text-lg font-bold">MyApp</div>
-            <ul className="flex space-x-4">
-                <li><Link href="/" className="text-white hover:text-gray-400">Home</Link></li>
-                <li><Link href="/about" className="text-white hover:text-gray-400">About</Link></li>
-            <li><a href="/contact" className="text-white hover:text-gray-400">Contact</a></li>
-            </ul>
-        </div>
+        <nav className="w-full bg-white shadow-md px-6 py-6 sticky top-0 z-50">
+            <div className="flex justify-between items-center max-w-7xl mx-auto">
+                {/* Logo */}
+                <Link href="/" className="text-2xl font-bold text-green-600 flex items-center">
+                    <Image
+                        src="/malpetha-logo.png"
+                        alt="Malpetha Logo"
+                        width={200}
+                        height={200}
+                        className="mr-3"
+                    />
+                </Link>
+
+                {/* Desktop Menu */}
+                <div className="hidden md:flex gap-8">
+                    {navLinks.map(link => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className="text-gray-700 hover:text-green-600 transition-colors duration-200 font-medium py-2"
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
+                </div>
+
+                {/* Mobile Menu Button */}
+                <Button
+                    variant="ghost"
+                    className="md:hidden p-2"
+                    onClick={() => setOpen(!open)}
+                >
+                    {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </Button>
+            </div>
+
+            {/* Mobile Dropdown */}
+            {open && (
+                <div className="md:hidden flex flex-col gap-4 mt-6 px-4 pb-4">
+                    {navLinks.map(link => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className="text-gray-700 hover:text-green-600 transition-colors duration-200 font-medium py-2"
+                            onClick={() => setOpen(false)}
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
+                </div>
+            )}
         </nav>
-    );
+    )
 }
 
-export default NavBar;
+export default Navbar
