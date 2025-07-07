@@ -70,7 +70,7 @@ const Navbar = () => {
                     ))}
                     <div className={"w-full flex content-center justify-center items-center text-center"}>
                         <div className={"w-1/2"}>
-                            <Button variant={"default"} className={"w-full rounded-4xl text-lg shadow-md"}>
+                            <Button variant={"default"} className={"w-full rounded-4xl shadow-md"}>
                                 Register
                             </Button>
                         </div>
