@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import {InteractiveHoverButton} from "@/components/magicui/interactive-hover-button";
 
 const Navbar = () => {
     const [open, setOpen] = useState(false)
@@ -41,6 +42,7 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
+                    <InteractiveHoverButton className={"shadow-md"}>Register</InteractiveHoverButton>
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -66,6 +68,13 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
+                    <div className={"w-full flex content-center justify-center items-center text-center"}>
+                        <div className={"w-1/2"}>
+                            <Button variant={"default"} className={"w-full rounded-4xl text-lg shadow-md"}>
+                                Register
+                            </Button>
+                        </div>
+                    </div>
                 </div>
             )}
         </nav>
