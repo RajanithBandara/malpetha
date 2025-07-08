@@ -1,9 +1,10 @@
-import NavBar from "@/components/NavBar";
+import FlowerAnimation from "@/components/FlowerAnimation";
+
 
 export default function Home() {
   return (
       <>
-          <NavBar/>
+          <FlowerAnimation/>
       </>
   );
 }

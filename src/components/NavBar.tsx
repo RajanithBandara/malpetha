@@ -2,23 +2,43 @@
 
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import {InteractiveHoverButton} from "@/components/magicui/interactive-hover-button";
+import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button"
+import clsx from "clsx"
 
 const Navbar = () => {
     const [open, setOpen] = useState(false)
+    const [hideOnScroll, setHideOnScroll] = useState(false)
+
+    useEffect(() => {
+        let lastScrollY = window.scrollY
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY
+            setHideOnScroll(currentScrollY > lastScrollY && currentScrollY > 100)
+            lastScrollY = currentScrollY
+        }
+
+        window.addEventListener("scroll", handleScroll)
+        return () => window.removeEventListener("scroll", handleScroll)
+    }, [])
 
     const navLinks = [
         { name: "Home", href: "/" },
-        { name: "Event", href: "/about" },
-        { name: "Competition", href: "/projects" },
-        { name: "Visual Gallery", href: "/contact" },
+        { name: "Event", href: "/event" },
+        { name: "Competition", href: "/competition" },
+        { name: "Visual Gallery", href: "/visualgallery" },
     ]
 
     return (
-        <nav className="w-full bg-white shadow-md px-6 py-6 sticky top-0 z-50">
+        <nav
+            className={clsx(
+                "w-full bg-white shadow-md px-6 py-6 sticky top-0 z-50 transition-transform duration-300",
+                hideOnScroll ? "-translate-y-full" : "translate-y-0"
+            )}
+        >
             <div className="flex justify-between items-center max-w-7xl mx-auto">
                 {/* Logo */}
                 <Link href="/" className="text-2xl font-bold text-green-600 flex items-center">
@@ -42,15 +62,11 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
-                    <InteractiveHoverButton className={"shadow-md"}>Register</InteractiveHoverButton>
+                    <InteractiveHoverButton className="shadow-md">Register</InteractiveHoverButton>
                 </div>
 
                 {/* Mobile Menu Button */}
-                <Button
-                    variant="ghost"
-                    className="md:hidden p-2"
-                    onClick={() => setOpen(!open)}
-                >
+                <Button variant="ghost" className="md:hidden p-2" onClick={() => setOpen(!open)}>
                     {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </Button>
             </div>
@@ -68,9 +84,9 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
-                    <div className={"w-full flex content-center justify-center items-center text-center"}>
-                        <div className={"w-1/2"}>
-                            <Button variant={"default"} className={"w-full rounded-4xl shadow-md"}>
+                    <div className="w-full flex justify-center">
+                        <div className="w-1/2">
+                            <Button variant="default" className="w-full rounded-4xl shadow-md">
                                 Register
                             </Button>
                         </div>
