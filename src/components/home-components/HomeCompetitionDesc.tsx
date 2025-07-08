@@ -1,0 +1,92 @@
+'use client';
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+
+function HomeCompetitionDesc() {
+    return (
+        <section className="container mx-auto py-16 px-4 md:px-6 overflow-hidden">
+            <div className="flex flex-col md:flex-row-reverse gap-10 items-start">
+                <motion.div
+                    className="w-full md:w-1/2 space-y-6 pt-2"
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                >
+                    <motion.div
+                        className="space-y-2"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Upcoming</h3>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Annual Competition</h2>
+                    </motion.div>
+                    <motion.p
+                        className="text-lg text-gray-700 leading-relaxed"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                    >
+                        Join our exciting competition where you can showcase your skills and creativity.
+                        Participate in various challenges and stand a chance to win amazing prizes!
+                    </motion.p>
+                    <motion.div
+                        className="space-y-3 border-l-4 border-primary pl-4 py-2"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        <p className="flex items-center gap-3">
+                            <span className="font-medium text-gray-900">Registration:</span>
+                            <span>Open until September 30, 2025</span>
+                        </p>
+                        <p className="flex items-center gap-3">
+                            <span className="font-medium text-gray-900">Categories:</span>
+                            <span>Software, Hardware, Design</span>
+                        </p>
+                        <p className="flex items-center gap-3">
+                            <span className="font-medium text-gray-900">Prize Pool:</span>
+                            <span>$10,000</span>
+                        </p>
+                    </motion.div>
+                    <motion.button
+                        className="px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-colors font-medium text-lg"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.3 }}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        Register Now
+                    </motion.button>
+                </motion.div>
+                <motion.div
+                    className="w-full md:w-1/2"
+                    initial={{ opacity: 0, x: 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-xl">
+                        <Image
+                            src="/competitionimage.png"
+                            alt="Competition"
+                            fill
+                            priority
+                            className="object-cover"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                    </div>
+                </motion.div>
+            </div>
+        </section>
+    );
+}
+
+export default HomeCompetitionDesc;
