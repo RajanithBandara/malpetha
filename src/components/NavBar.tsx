@@ -62,7 +62,11 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
-                    <InteractiveHoverButton className="shadow-md">Register</InteractiveHoverButton>
+                    <InteractiveHoverButton className="shadow-md" onClick={
+                        () => {
+                            window.location.href = "/register"
+                        }
+                    }>Register</InteractiveHoverButton>
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -86,7 +90,9 @@ const Navbar = () => {
                     ))}
                     <div className="w-full flex justify-center">
                         <div className="w-1/2">
-                            <Button variant="default" className="w-full rounded-4xl shadow-md">
+                            <Button variant="default" className="w-full rounded-4xl shadow-md" onClick={() => {
+                                window.location.href = "/register"
+                            }}>
                                 Register
                             </Button>
                         </div>
