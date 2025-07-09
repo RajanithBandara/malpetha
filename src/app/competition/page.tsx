@@ -1,12 +1,11 @@
 'use client';
 
-function CompetitionPage() {
+import CompetitionPage from "@/pages/CompetitionPage";
+
+function Competition() {
   return (
-    <div>
-      <h1>Competition Page</h1>
-      <p>This is the competition page content.</p>
-    </div>
+    <CompetitionPage/>
   );
 }
 
-export default CompetitionPage;
+export default Competition;

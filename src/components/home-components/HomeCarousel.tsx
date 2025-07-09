@@ -50,7 +50,7 @@ export default function HomeCarousel() {
                     <CarouselContent>
                         {images.map((src, index) => (
                             <CarouselItem key={index}>
-                                <div className="relative w-full h-[250px] sm:h-[300px] md:h-[400px] rounded-md overflow-hidden">
+                                <div className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[450px] rounded-md overflow-hidden">
                                     <Image
                                         src={src}
                                         alt={`Carousel Image ${index + 1}`}

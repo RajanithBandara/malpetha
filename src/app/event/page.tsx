@@ -1,11 +1,11 @@
 'use client';
 
-import EventGallery from "@/pages/EventGallery";
+import EventPage from "@/pages/EventPage";
 
-function EventGall(){
+function Event(){
     return(
-        <EventGallery />
-    )
+            <EventPage/>
+    );
 }
 
-export default EventGall;
+export default Event;
