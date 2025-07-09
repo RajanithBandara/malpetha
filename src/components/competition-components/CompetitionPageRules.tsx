@@ -95,9 +95,10 @@ function CompetitionPageRules() {
     });
 
     return (
+        <div className={"scroll-smooth p-2 sm:p-8"}>
         <section
             ref={sectionRef}
-            className="py-16 px-6 md:px-20 bg-gradient-to-b from-green-50 to-white"
+            className="py-16 px-6 md:px-20 bg-gradient-to-b from-green-50 to-white rounded-4xl "
         >
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -195,6 +196,7 @@ function CompetitionPageRules() {
                 </p>
             </motion.div>
         </section>
+        </div>
     );
 }
 
