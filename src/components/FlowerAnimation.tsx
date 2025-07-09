@@ -1,177 +1,226 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
-import {useRouter} from 'next/navigation';
+import React from 'react';
 
-interface Flower {
-    id: number;
-    x: number;
-    y: number;
-    rotation: number;
-    swayOffset: number;
-    fallSpeed: number;
-    swaySpeed: number;
-    size: number;
-    colors: {
-        petals: string[];
-        center: string;
-    };
-}
-
-const FallingFlower = () => {
-    const router = useRouter();
-    const [flowers, setFlowers] = useState<Flower[]>([]);
-    const [showText, setShowText] = useState(false);
-    const [textOpacity, setTextOpacity] = useState(0);
-    const [animationStarted, setAnimationStarted] = useState(false);
-
-    const flowerColors = [
-        {petals: ['bg-red-500', 'bg-red-400'], center: 'bg-yellow-300'},
-        {petals: ['bg-blue-500', 'bg-blue-400'], center: 'bg-white'},
-        {petals: ['bg-purple-500', 'bg-purple-400'], center: 'bg-yellow-200'},
-        {petals: ['bg-pink-500', 'bg-pink-400'], center: 'bg-rose-200'},
-        {petals: ['bg-orange-500', 'bg-orange-400'], center: 'bg-red-300'},
-        {petals: ['bg-green-500', 'bg-green-400'], center: 'bg-lime-200'},
-        {petals: ['bg-cyan-500', 'bg-cyan-400'], center: 'bg-blue-200'},
-    ];
-
-    const createFlower = (index: number): Flower => {
-        const colorScheme = flowerColors[index % flowerColors.length];
-        return {
-            id: Date.now() + index,
-            x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth - 60 : 1000),
-            y: -60 - (Math.random() * 100),
-            rotation: Math.random() * 360,
-            swayOffset: Math.random() * 100,
-            fallSpeed: 2 + Math.random() * 3,
-            swaySpeed: 0.02 + Math.random() * 0.02,
-            size: 0.6 + Math.random() * 0.8,
-            colors: colorScheme,
-        };
-    };
-
-    const startAnimation = () => {
-        if (animationStarted) return;
-        setAnimationStarted(true);
-
-        const flowerCount = 50 + Math.floor(Math.random() * 11);
-        const newFlowers = Array.from({length: flowerCount}, (_, i) => createFlower(i));
-
-        setFlowers(newFlowers);
-        setShowText(true);
-
-        setTimeout(() => setTextOpacity(1), 100);
-        setTimeout(() => setTextOpacity(0), 2500);
-        setTimeout(() => setShowText(false), 4000);
-        setTimeout(() => {
-            setFlowers([]);
-            setAnimationStarted(false);
-            setShowText(false);
-            setTextOpacity(0);
-            router.push('/home');
-        }, 4000);
-    };
-
-    useEffect(() => {
-        if (flowers.length === 0) return;
-
-        const interval = setInterval(() => {
-            setFlowers(prev =>
-                prev.map(flower => ({
-                    ...flower,
-                    y: flower.y + flower.fallSpeed,
-                    x: flower.x + Math.sin(flower.y * flower.swaySpeed + flower.swayOffset) * 0.8,
-                    rotation: flower.rotation + 2,
-                }))
-            );
-        }, 50);
-
-        return () => clearInterval(interval);
-    }, [flowers.length]);
-
-    useEffect(() => {
-        const autoStart = setTimeout(startAnimation, 1000);
-        return () => clearTimeout(autoStart);
-    }, []);
-
-    useEffect(() => {
-        const interval = setInterval(startAnimation, 8000);
-        return () => clearInterval(interval);
-    }, []);
-
+const FlowerPathLoading = () => {
     return (
-        <div className="relative w-full h-screen bg-gradient-to-b from-sky-300 to-green-200 overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-                <div className="absolute top-20 left-20 w-40 h-40 bg-white rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 right-20 w-32 h-32 bg-yellow-200 rounded-full blur-2xl"></div>
-            </div>
+        <div className="loading-wrapper">
+            <style jsx>{`
+        .loading-wrapper {
+          height: 100vh;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-family: 'Arial', sans-serif;
+          overflow: hidden;
+          position: relative;
+        }
 
-            {flowers.map(flower => (
-                <div
-                    key={flower.id}
-                    className="absolute pointer-events-none"
-                    style={{
-                        left: `${flower.x}px`,
-                        top: `${flower.y}px`,
-                        transform: `rotate(${flower.rotation}deg) scale(${flower.size})`,
-                        transition: 'none',
-                    }}
-                >
-                    <div className="relative">
-                        <div className="relative w-12 h-12">
-                            <div
-                                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 ${flower.colors.center} rounded-full z-10`}></div>
+        .loading-container {
+          text-align: center;
+          position: relative;
+        }
 
-                            <div
-                                className={`absolute top-0 left-1/2 transform -translate-x-1/2 w-4 h-6 ${flower.colors.petals[0]} rounded-full`}></div>
-                            <div
-                                className={`absolute top-1/2 right-0 transform -translate-y-1/2 w-6 h-4 ${flower.colors.petals[0]} rounded-full`}></div>
-                            <div
-                                className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-6 ${flower.colors.petals[0]} rounded-full`}></div>
-                            <div
-                                className={`absolute top-1/2 left-0 transform -translate-y-1/2 w-6 h-4 ${flower.colors.petals[0]} rounded-full`}></div>
+        .event-title {
+          color: white;
+          font-size: 2.5rem;
+          font-weight: 300;
+          margin-bottom: 3rem;
+          opacity: 0;
+          animation: fadeInTitle 2s ease-out 0.5s forwards;
+          text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
 
-                            <div
-                                className={`absolute top-1 right-1 w-5 h-5 ${flower.colors.petals[1]} rounded-full`}></div>
-                            <div
-                                className={`absolute bottom-1 right-1 w-5 h-5 ${flower.colors.petals[1]} rounded-full`}></div>
-                            <div
-                                className={`absolute bottom-1 left-1 w-5 h-5 ${flower.colors.petals[1]} rounded-full`}></div>
-                            <div
-                                className={`absolute top-1 left-1 w-5 h-5 ${flower.colors.petals[1]} rounded-full`}></div>
-                        </div>
-                    </div>
-                </div>
+        .flower-path {
+          position: relative;
+          width: 400px;
+          height: 100px;
+          margin: 0 auto;
+        }
+
+        .flower {
+          position: absolute;
+          width: 60px;
+          height: 60px;
+          animation: bloomCycle 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) { left: 0; animation-delay: 0s; }
+        .flower:nth-child(2) { left: 85px; animation-delay: 0.5s; }
+        .flower:nth-child(3) { left: 170px; animation-delay: 1s; }
+        .flower:nth-child(4) { left: 255px; animation-delay: 1.5s; }
+        .flower:nth-child(5) { left: 340px; animation-delay: 2s; }
+
+        .petal {
+          position: absolute;
+          width: 20px;
+          height: 35px;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+          transform-origin: 50% 100%;
+        }
+
+        .petal:nth-child(1) {
+          background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+          transform: rotate(0deg) translateY(-15px);
+        }
+        .petal:nth-child(2) {
+          background: linear-gradient(45deg, #4ecdc4, #7fdbdb);
+          transform: rotate(72deg) translateY(-15px);
+        }
+        .petal:nth-child(3) {
+          background: linear-gradient(45deg, #45b7d1, #6cc4e0);
+          transform: rotate(144deg) translateY(-15px);
+        }
+        .petal:nth-child(4) {
+          background: linear-gradient(45deg, #96ceb4, #b8dcc4);
+          transform: rotate(216deg) translateY(-15px);
+        }
+        .petal:nth-child(5) {
+          background: linear-gradient(45deg, #ffeaa7, #fdcb6e);
+          transform: rotate(288deg) translateY(-15px);
+        }
+
+        .flower-center {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 16px;
+          height: 16px;
+          background: radial-gradient(circle, #f39c12, #e67e22);
+          border-radius: 50%;
+          z-index: 2;
+        }
+
+        .loading-text {
+          color: white;
+          font-size: 1.2rem;
+          margin-top: 2rem;
+          opacity: 0;
+          animation: fadeInText 2s ease-out 1s forwards;
+        }
+
+        .dots {
+          display: inline-block;
+          animation: dots 1.5s infinite;
+        }
+
+        .progress-bar {
+          width: 300px;
+          height: 4px;
+          background: rgba(255,255,255,0.2);
+          border-radius: 2px;
+          margin: 2rem auto 0;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7);
+          border-radius: 2px;
+          animation: progress 6s ease-in-out infinite;
+          transform: translateX(-100%);
+        }
+
+        .floating-petal {
+          position: absolute;
+          width: 10px;
+          height: 15px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+          animation: float 8s infinite linear;
+        }
+
+        .floating-petal:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-petal:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .floating-petal:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .floating-petal:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .floating-petal:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .floating-petal:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .floating-petal:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .floating-petal:nth-child(8) { left: 80%; animation-delay: 7s; }
+        .floating-petal:nth-child(9) { left: 90%; animation-delay: 8s; }
+
+        @keyframes fadeInTitle {
+          from { opacity: 0; transform: translateY(-30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInText {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bloomCycle {
+          0% { transform: scale(0.3) rotate(0deg); opacity: 0.5; }
+          50% { transform: scale(1) rotate(180deg); opacity: 1; }
+          100% { transform: scale(0.3) rotate(360deg); opacity: 0.5; }
+        }
+
+        @keyframes dots {
+          0%, 20% { color: rgba(255,255,255,0.4); }
+          40% { color: white; }
+          60% { color: rgba(255,255,255,0.4); }
+          80%, 100% { color: rgba(255,255,255,0.4); }
+        }
+
+        @keyframes progress {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+
+        @keyframes float {
+          0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+          10% { opacity: 0.7; }
+          90% { opacity: 0.7; }
+          100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+          .event-title {
+            font-size: 2rem;
+          }
+          .flower-path {
+            width: 320px;
+            transform: scale(0.8);
+          }
+          .progress-bar {
+            width: 250px;
+          }
+        }
+      `}</style>
+
+            {/* Floating petals background */}
+            {[...Array(9)].map((_, i) => (
+                <div key={i} className="floating-petal"></div>
             ))}
 
-            {showText && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div
-                        className="text-center"
-                        style={{
-                            opacity: textOpacity,
-                            transition: 'opacity 1.5s ease-in-out',
-                        }}
-                    >
-                        <h1 className="text-6xl md:text-8xl font-bold text-white mb-4 drop-shadow-2xl">
-                            Flower Path
-                        </h1>
-                        <p className="text-2xl md:text-3xl text-white font-light drop-shadow-xl">
-                            I Never Know
-                        </p>
-                    </div>
-                </div>
-            )}
+            <div className="loading-container">
+                <h1 className="event-title">Flower Path I Never Know</h1>
 
-            <button
-                onClick={startAnimation}
-                className="absolute bottom-4 right-4 opacity-0 hover:opacity-20 bg-transparent text-transparent w-12 h-12 rounded-full transition-opacity duration-300"
-                aria-label="Start animation"
-            >
-                🌸
-            </button>
+                <div className="flower-path">
+                    {[...Array(5)].map((_, i) => (
+                        <div key={i} className="flower">
+                            {[...Array(5)].map((_, j) => (
+                                <div key={j} className="petal"></div>
+                            ))}
+                            <div className="flower-center"></div>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="loading-text">
+                    Loading<span className="dots">...</span>
+                </div>
+
+                <div className="progress-bar">
+                    <div className="progress-fill"></div>
+                </div>
+            </div>
         </div>
     );
 };
 
-export default FallingFlower;
+export default FlowerPathLoading;
