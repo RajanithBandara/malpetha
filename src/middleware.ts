@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 export function middleware(request: NextRequest) {
     const isLoggedIn = request.cookies.get('token')?.value
 
-    const protectedPaths = ['/admin']
+    const protectedPaths = ['/admin','/admin/dashboard','/admin/dashboard/team', '/admin/dashboard/settings']
 
     const path = request.nextUrl.pathname
 
@@ -15,5 +15,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/admin'], // paths to protect
+    matcher: ['/admin','/admin/dashboard','/admin/dashboard/team', '/admin/dashboard/settings'], // paths to protect
 }

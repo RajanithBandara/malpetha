@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Lock, Mail, ArrowRight } from "lucide-react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/app/firebase"; // adjust the path if needed
+import { auth } from "@/app/firebase"; // Adjust path if needed
 
 export default function AdminLoginPage() {
     const router = useRouter();
@@ -15,33 +15,32 @@ export default function AdminLoginPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [focusedField, setFocusedField] = useState("");
 
-    const handleLogin = async (e: { preventDefault: () => void; }) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
         setError("");
 
         try {
-                if (!auth) {
-                    throw new Error("Authentication instance is not initialized.");
-                }
+            if (!auth) throw new Error("Firebase Auth is not initialized");
 
-                const userCredential = await signInWithEmailAndPassword(auth, email, password);
-                const user = userCredential.user;
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
 
-                const token = await user.getIdToken();
-                localStorage.setItem("token", token);
+            const token = await user.getIdToken();
 
-                console.log("Login successful");
-                router.push("/admin");
-            } catch (err) {
-                if (err instanceof Error) {
-                    setError(err.message || "Login failed");
-                } else {
-                    setError("An unknown error occurred");
-                }
-            } finally {
-                setIsLoading(false);
+            // ✅ Set cookie so middleware can access it
+            document.cookie = `token=${token}; path=/; max-age=86400`;
+
+            router.push("/admin/dashboard");
+        } catch (err) {
+            if (err instanceof Error) {
+                setError(err.message || "Login failed");
+            } else {
+                setError("An unknown error occurred");
             }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const isFormValid = email && password;
@@ -60,7 +59,7 @@ export default function AdminLoginPage() {
 
                 {/* Form */}
                 <form onSubmit={handleLogin} className="space-y-4">
-                    {/* Email Field */}
+                    {/* Email */}
                     <div className="relative">
                         <div className={`relative bg-white rounded-xl border-2 transition-all duration-200 ${
                             focusedField === 'email'
@@ -85,7 +84,7 @@ export default function AdminLoginPage() {
                         </div>
                     </div>
 
-                    {/* Password Field */}
+                    {/* Password */}
                     <div className="relative">
                         <div className={`relative bg-white rounded-xl border-2 transition-all duration-200 ${
                             focusedField === 'password'
@@ -117,14 +116,14 @@ export default function AdminLoginPage() {
                         </div>
                     </div>
 
-                    {/* Error Message */}
+                    {/* Error */}
                     {error && (
                         <div className="bg-red-50 border border-red-200 rounded-xl p-3 animate-in slide-in-from-top-2 duration-300">
                             <p className="text-red-600 text-sm text-center">{error}</p>
                         </div>
                     )}
 
-                    {/* Login Button */}
+                    {/* Submit Button */}
                     <button
                         type="submit"
                         disabled={!isFormValid || isLoading}
