@@ -35,7 +35,6 @@ const FlowerPathLoading = () => {
         };
     }, [router, setIsLoading]);
 
-    // hide loading screen when global loading flag becomes false
     useEffect(() => {
         const checkIfHomeLoaded = () => {
             const observer = new PerformanceObserver((list) => {
@@ -53,12 +52,8 @@ const FlowerPathLoading = () => {
     if (!showLoading) return null;
 
     return (
-
         <div className="loading-wrapper">
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-            {[...Array(9)].map((_, i) => (
-                <div key={i} className="floating-petal"></div>
-            ))}
             <div className="loading-container">
                 <div className="logo-container">
                     <Image
