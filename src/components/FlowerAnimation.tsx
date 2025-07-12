@@ -53,7 +53,9 @@ const FlowerPathLoading = () => {
     if (!showLoading) return null;
 
     return (
+
         <div className="loading-wrapper">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
             {[...Array(9)].map((_, i) => (
                 <div key={i} className="floating-petal"></div>
             ))}
@@ -64,6 +66,12 @@ const FlowerPathLoading = () => {
                         alt="Malpetha Logo"
                         width={420}
                         height={420}
+                        className="logo-image"
+                        style={{
+                            width: '100%',
+                            maxWidth: '420px',
+                            height: 'auto'
+                        }}
                         priority
                     />
                 </div>
@@ -84,7 +92,7 @@ const FlowerPathLoading = () => {
                     <div className="progress-bar">
                         <div
                             className="progress-fill"
-                            style={{ width: `${progress}%` }}
+                            style={{width: `${progress}%`}}
                         ></div>
                     </div>
                     <div className="progress-text">
