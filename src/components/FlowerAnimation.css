@@ -13,6 +13,9 @@
     text-align: center;
     position: relative;
     z-index: 10;
+    padding: 1rem;
+    width: 100%;
+    max-width: 500px;
 }
 
 .logo-container {
@@ -20,11 +23,15 @@
     opacity: 0;
     animation: fadeInLogo 1s ease-out 0.2s forwards;
     transform: translateY(-20px);
+    display: flex;
+    justify-content: center;
 }
 
 .logo-container img {
     filter: drop-shadow(0 4px 12px rgba(76, 175, 80, 0.3));
     transition: transform 0.3s ease;
+    max-width: 100%;
+    height: auto;
 }
 
 .logo-container:hover img {
@@ -36,6 +43,7 @@
     width: 400px;
     height: 100px;
     margin: 0 auto 2rem;
+    max-width: 100%;
 }
 
 .flower {
@@ -46,11 +54,11 @@
     filter: drop-shadow(0 2px 8px rgba(56, 142, 60, 0.2));
 }
 
-.flower:nth-child(1) { left: 0; animation-delay: 0s; }
-.flower:nth-child(2) { left: 85px; animation-delay: 0.5s; }
-.flower:nth-child(3) { left: 170px; animation-delay: 1s; }
-.flower:nth-child(4) { left: 255px; animation-delay: 1.5s; }
-.flower:nth-child(5) { left: 340px; animation-delay: 2s; }
+.flower:nth-child(1) { left: 0%; animation-delay: 0s; }
+.flower:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+.flower:nth-child(3) { left: 40%; animation-delay: 1s; }
+.flower:nth-child(4) { left: 60%; animation-delay: 1.5s; }
+.flower:nth-child(5) { left: 80%; animation-delay: 2s; }
 
 .petal {
     position: absolute;
@@ -236,31 +244,143 @@
 }
 
 @media (max-width: 768px) {
+    .loading-container {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
     .logo-container {
         margin-bottom: 1.5rem;
     }
+
     .flower-path {
-        width: 320px;
-        transform: scale(0.8);
+        display: none;
     }
+
+    .flower:nth-child(1),
+    .flower:nth-child(2) {
+        display: none;
+    }
+    .flower:nth-child(4),
+    .flower:nth-child(5) {
+        display: none;
+    }
+
     .progress-container {
         max-width: 250px;
     }
+
     .loading-text {
         font-size: 1rem;
     }
 }
 
 @media (max-width: 480px) {
+    .loading-container {
+        padding: 1rem;
+    }
+
     .logo-container img {
-        width: 80px;
-        height: 80px;
+        max-width: 100px;
+        height: auto;
     }
+
     .flower-path {
-        width: 280px;
-        transform: scale(0.7);
+        display: none;
     }
+
+    .flower:nth-child(1),
+    .flower:nth-child(2) {
+        display: none;
+    }
+    .flower:nth-child(4),
+    .flower:nth-child(5) {
+        display: none;
+    }
+
+    .flower {
+        width: 40px;
+        height: 40px;
+    }
+
+    .petal {
+        width: 13px;
+        height: 24px;
+    }
+
+    .flower-center {
+        width: 10px;
+        height: 10px;
+    }
+
     .progress-container {
         max-width: 200px;
+    }
+
+    .loading-text {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+        height: 6px;
+    }
+}
+
+@media (max-width: 360px) {
+    .loading-container {
+        padding: 0.8rem;
+    }
+
+    .flower-path {
+        display: none;
+    }
+
+    .flower:nth-child(1),
+    .flower:nth-child(2) {
+        display: none;
+    }
+    .flower:nth-child(4),
+    .flower:nth-child(5) {
+        display: none;
+    }
+
+    .progress-container {
+        max-width: 180px;
+    }
+
+    .loading-text {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .loading-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .logo-container {
+        margin-bottom: 0;
+    }
+
+    .logo-container img {
+        max-width: 60px;
+    }
+
+    .flower-path {
+        display: none; /* Hide flowers in landscape orientation */
+    }
+
+    .loading-text {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-container {
+        max-width: 160px;
     }
 }
