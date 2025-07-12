@@ -3,15 +3,18 @@
 import React, { useEffect, useState } from 'react';
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
+import { useLoading } from '@/context/LoadingContext';
 import './FlowerAnimation.css';
 
 const FlowerPathLoading = () => {
     const router = useRouter();
     const [progress, setProgress] = useState(0);
-    const [isLoaded, setIsLoaded] = useState(false);
+    const [showLoading, setShowLoading] = useState(true);
+    const { setIsLoading } = useLoading();
 
     useEffect(() => {
-        // Simulate loading progress
+        setIsLoading(true);
+
         const progressInterval = setInterval(() => {
             setProgress(prev => {
                 if (prev >= 100) {
@@ -22,28 +25,38 @@ const FlowerPathLoading = () => {
             });
         }, 60);
 
-        // Auto-redirect after 3 seconds
-        const redirectTimer = setTimeout(() => {
-            setIsLoaded(true);
-            setTimeout(() => {
-                router.push('/home');
-            }, 500);
+        const timer = setTimeout(() => {
+            router.push('/home');
         }, 3000);
 
         return () => {
             clearInterval(progressInterval);
-            clearTimeout(redirectTimer);
+            clearTimeout(timer);
         };
-    }, [router]);
+    }, [router, setIsLoading]);
+
+    // hide loading screen when global loading flag becomes false
+    useEffect(() => {
+        const checkIfHomeLoaded = () => {
+            const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (entry.name.includes('/home')) {
+                        setShowLoading(false);
+                    }
+                }
+            });
+            observer.observe({ type: 'navigation', buffered: true });
+        };
+        checkIfHomeLoaded();
+    }, []);
+
+    if (!showLoading) return null;
 
     return (
         <div className="loading-wrapper">
-
-            {/* Floating petals background */}
             {[...Array(9)].map((_, i) => (
                 <div key={i} className="floating-petal"></div>
             ))}
-
             <div className="loading-container">
                 <div className="logo-container">
                     <Image
@@ -54,7 +67,6 @@ const FlowerPathLoading = () => {
                         priority
                     />
                 </div>
-
                 <div className="flower-path">
                     {[...Array(5)].map((_, i) => (
                         <div key={i} className="flower">
@@ -65,11 +77,9 @@ const FlowerPathLoading = () => {
                         </div>
                     ))}
                 </div>
-
                 <div className="loading-text">
-                    {isLoaded ? 'Welcome!' : 'Loading'}<span className="dots">...</span>
+                    {progress >= 100 ? 'Welcome!' : 'Loading'}<span className="dots">...</span>
                 </div>
-
                 <div className="progress-container">
                     <div className="progress-bar">
                         <div
@@ -82,8 +92,7 @@ const FlowerPathLoading = () => {
                     </div>
                 </div>
             </div>
-
-            <div className={`completion-overlay ${isLoaded ? 'active' : ''}`}></div>
+            <div className={`completion-overlay ${progress >= 100 ? 'active' : ''}`}></div>
         </div>
     );
 };
