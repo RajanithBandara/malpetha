@@ -1,6 +1,6 @@
 .loading-wrapper {
     height: 100vh;
-    background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 25%, #a5d6a7 50%, #81c784 75%, #66bb6a 100%);
+    background: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
