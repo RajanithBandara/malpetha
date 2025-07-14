@@ -15,7 +15,7 @@ import ProgressBar from "@/components/register-components/ProgressBar";
 import NavigationButtons from "@/components/register-components/NavButtons";
 
 // Import types
-import { FormData } from "@/components/register-components/types";
+import {FormData, Student, Teacher} from "@/components/register-components/types";
 
 const initialFormData: FormData = {
     schoolName: '',
@@ -87,19 +87,39 @@ export default function RegisterPage() {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
-    const handleArrayChange = (field: keyof FormData, index: number, subField: string | null, value: string) => {
-        const updated = [...formData[field]];
-        if (subField) {
-            // Type-safe way to update objects in arrays
-            const item = updated[index];
-            if (typeof item === 'object' && item !== null) {
-                updated[index] = { ...item, [subField]: value };
+    const handleArrayChange = (field: string, index: number, subField: string | null, value: string) => {
+        if (field in formData) {
+            // Create a typed copy of the array
+            const arrayField = [...formData[field as keyof FormData]];
+
+            if (subField) {
+                // Handle object arrays (students, teachers)
+                if (field === 'students') {
+                    const students = arrayField as Student[];
+                    // Create or update the student object
+                    const currentStudent = students[index] || { name: '', whatsapp: '' };
+                    students[index] = {
+                        ...currentStudent,
+                        [subField]: value
+                    };
+                    setFormData(prev => ({ ...prev, students }));
+                }
+                else if (field === 'teachers') {
+                    const teachers = arrayField as Teacher[];
+                    // Create or update the teacher object
+                    const currentTeacher = teachers[index] || { name: '', whatsapp: '' };
+                    teachers[index] = {
+                        ...currentTeacher,
+                        [subField]: value
+                    };
+                    setFormData(prev => ({ ...prev, teachers }));
+                }
+            } else {
+                // Handle string arrays (singers, instrumentPlayers, etc.)
+                arrayField[index] = value;
+                setFormData(prev => ({ ...prev, [field]: arrayField }));
             }
-        } else {
-            // For string arrays
-            updated[index] = value;
         }
-        setFormData(prev => ({ ...prev, [field]: updated }));
     };
 
     const handlePrevious = () => {
@@ -132,7 +152,7 @@ export default function RegisterPage() {
             alert("Registration submitted successfully!");
 
             // Optionally redirect to a success page
-            // window.location.href = "/registration-success";
+            window.location.href = "/registration-success";
         } catch (error) {
             console.error("Error submitting form:", error);
             alert("There was an error submitting your registration. Please try again.");
