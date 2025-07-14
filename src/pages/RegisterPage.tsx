@@ -1,37 +1,219 @@
 'use client';
 
-function RegisterPage() {
-    return(
-        <>
-            <div className="flex items-center justify-center min-h-screen bg-gray-100">
-                <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-                    <h1 className="text-2xl font-bold mb-6 text-center">Register</h1>
-                    <form className="space-y-4">
-                        <div>
-                            <label htmlFor="username" className="block text-sm font-medium text-gray-700">Username</label>
-                            <input type="text" id="username" name="username" required
-                                   className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"/>
-                        </div>
-                        <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-                            <input type="email" id="email" name="email" required
-                                   className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"/>
-                        </div>
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-                            <input type="password" id="password" name="password" required
-                                   className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"/>
-                        </div>
-                        <button type="submit"
-                                className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors duration-200">
-                            Register
-                        </button>
-                    </form>
+import { useState, useEffect } from "react";
+import { v4 as uuidv4 } from "uuid";
+import axios from "axios";
+
+// Import components
+import SchoolInfoStep from "@/components/register-components/SchoolInfoStep";
+import StudentsStep from "@/components/register-components/StudentStep";
+import TeachersStep from "@/components/register-components/TeacherStep";
+import SingersStep from "@/components/register-components/SingersStep";
+import InstrumentsStep from "@/components/register-components/InstrumentStep";
+import ReviewStep from "@/components/register-components/ReviewStep";
+import ProgressBar from "@/components/register-components/ProgressBar";
+import NavigationButtons from "@/components/register-components/NavButtons";
+
+// Import types
+import { FormData } from "@/components/register-components/types";
+
+const initialFormData: FormData = {
+    schoolName: '',
+    schoolPhone: '',
+    principalPhone: '',
+    micPhone: '',
+    province: '',
+    zone: '',
+    students: Array(20).fill(null).map(() => ({ name: '', whatsapp: '' })),
+    teachers: Array(11).fill(null).map(() => ({ name: '', whatsapp: '' })),
+    singers: Array(12).fill(''),
+    studentInstrumentPlayers: Array(8).fill(''),
+    teacherInstrumentPlayers: Array(8).fill(''),
+    coachingTeachers: Array(3).fill(''),
+    inChargeTeachers: Array(3).fill('')
+};
+
+export default function RegisterPage() {
+    const [sessionId, setSessionId] = useState<string>("");
+    const [currentStep, setCurrentStep] = useState(1);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [formData, setFormData] = useState<FormData>(initialFormData);
+
+    const totalSteps = 6;
+
+    // Initialize session ID and load any saved data
+    useEffect(() => {
+        const storedSessionId = localStorage.getItem("formSessionId");
+
+        if (storedSessionId) {
+            setSessionId(storedSessionId);
+            fetchSavedData(storedSessionId);
+        } else {
+            const newSessionId = uuidv4();
+            localStorage.setItem("formSessionId", newSessionId);
+            setSessionId(newSessionId);
+            setIsLoading(false);
+        }
+    }, []);
+
+    // Fetch saved form data from Redis
+    const fetchSavedData = async (id: string) => {
+        try {
+            const response = await axios.get(`/api/form-data?sessionId=${id}`);
+            if (response.data?.formData) {
+                setFormData(response.data.formData);
+            }
+        } catch (error) {
+            console.error("Error loading saved form data:", error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    // Save current form data to Redis
+    const saveFormState = async () => {
+        try {
+            await axios.post('/api/form-data', {
+                sessionId,
+                formData
+            });
+        } catch (error) {
+            console.error("Error saving form data:", error);
+        }
+    };
+
+    const handleChange = (field: keyof FormData, value: string) => {
+        setFormData(prev => ({ ...prev, [field]: value }));
+    };
+
+    const handleArrayChange = (field: keyof FormData, index: number, subField: string | null, value: string) => {
+        const updated = [...formData[field]];
+        if (subField) {
+            // Type-safe way to update objects in arrays
+            const item = updated[index];
+            if (typeof item === 'object' && item !== null) {
+                updated[index] = { ...item, [subField]: value };
+            }
+        } else {
+            // For string arrays
+            updated[index] = value;
+        }
+        setFormData(prev => ({ ...prev, [field]: updated }));
+    };
+
+    const handlePrevious = () => {
+        if (currentStep > 1) {
+            setCurrentStep(currentStep - 1);
+        }
+    };
+
+    const handleNext = async () => {
+        if (currentStep < totalSteps) {
+            // Save current form data to Redis before proceeding
+            await saveFormState();
+            setCurrentStep(currentStep + 1);
+        }
+    };
+
+    const handleSubmit = async () => {
+        setIsSubmitting(true);
+        try {
+            // Send form data to final submission API
+            await axios.post('/api/submit-form', {
+                sessionId,
+                formData
+            });
+
+            // Clear Redis data after successful submission
+            await axios.delete(`/api/form-data?sessionId=${sessionId}`);
+            localStorage.removeItem("formSessionId");
+
+            alert("Registration submitted successfully!");
+
+            // Optionally redirect to a success page
+            // window.location.href = "/registration-success";
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            alert("There was an error submitting your registration. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const renderStep = () => {
+        switch (currentStep) {
+            case 1:
+                return <SchoolInfoStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            case 2:
+                return <StudentsStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            case 3:
+                return <TeachersStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            case 4:
+                return <SingersStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            case 5:
+                return <InstrumentsStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            case 6:
+                return <ReviewStep
+                    formData={formData}
+                    handleChange={handleChange}
+                    handleArrayChange={handleArrayChange}
+                />;
+            default:
+                return null;
+        }
+    };
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-gradient-to-b from-white to-gray-100 py-10 px-4">
+            <div className="max-w-4xl mx-auto">
+                <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                    <div className="p-8">
+                        <h1 className="text-3xl font-bold text-center mb-8 text-gray-800">School Participation Registration</h1>
+
+                        <ProgressBar currentStep={currentStep} totalSteps={totalSteps} />
+
+                        {renderStep()}
+
+                        <NavigationButtons
+                            currentStep={currentStep}
+                            totalSteps={totalSteps}
+                            isSubmitting={isSubmitting}
+                            onPrevious={handlePrevious}
+                            onNext={handleNext}
+                            onSubmit={handleSubmit}
+                        />
+                    </div>
                 </div>
             </div>
-        </>
-
-    )
+        </div>
+    );
 }
-
-export default RegisterPage;
