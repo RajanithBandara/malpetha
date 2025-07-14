@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
 
-// Define valid field names to ensure type safety
 type InstrumentField = 'studentInstrumentPlayers' | 'teacherInstrumentPlayers' | 'coachingTeachers' | 'inChargeTeachers';
 
 const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
@@ -12,6 +11,46 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
     const [maxTeacherPlayers, setMaxTeacherPlayers] = useState(2);
     const [maxCoachingTeachers, setMaxCoachingTeachers] = useState(2);
     const [maxInChargeTeachers, setMaxInChargeTeachers] = useState(2);
+    const [errors, setErrors] = useState<Record<InstrumentField, Record<number, string>>>({
+        studentInstrumentPlayers: {},
+        teacherInstrumentPlayers: {},
+        coachingTeachers: {},
+        inChargeTeachers: {}
+    });
+    const [touched, setTouched] = useState<Record<InstrumentField, Record<number, boolean>>>({
+        studentInstrumentPlayers: {},
+        teacherInstrumentPlayers: {},
+        coachingTeachers: {},
+        inChargeTeachers: {}
+    });
+
+    // Validate name field - simple check for non-empty string
+    const validateName = (value: string): string => {
+        return !value.trim() ? "Name is required" : "";
+    };
+
+    const handleBlur = (field: InstrumentField, index: number) => {
+        // Mark field as touched
+        setTouched(prev => ({
+            ...prev,
+            [field]: {
+                ...prev[field],
+                [index]: true
+            }
+        }));
+
+        // Validate on blur
+        const value = (formData[field] as string[])[index];
+        const errorMessage = validateName(value);
+
+        setErrors(prev => ({
+            ...prev,
+            [field]: {
+                ...prev[field],
+                [index]: errorMessage
+            }
+        }));
+    };
 
     const addMoreFields = (field: InstrumentField, count: number) => {
         switch(field) {
@@ -61,31 +100,36 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                 bg: 'from-purple-50 to-violet-50',
                 border: 'border-purple-100',
                 button: 'bg-purple-100 hover:bg-purple-200 text-purple-700',
-                circle: 'bg-purple-500'
+                circle: 'bg-purple-500',
+                ring: 'focus:ring-purple-500'
             };
             case 'teacherInstrumentPlayers': return {
                 bg: 'from-indigo-50 to-blue-50',
                 border: 'border-indigo-100',
                 button: 'bg-indigo-100 hover:bg-indigo-200 text-indigo-700',
-                circle: 'bg-indigo-500'
+                circle: 'bg-indigo-500',
+                ring: 'focus:ring-indigo-500'
             };
             case 'coachingTeachers': return {
                 bg: 'from-blue-50 to-sky-50',
                 border: 'border-blue-100',
                 button: 'bg-blue-100 hover:bg-blue-200 text-blue-700',
-                circle: 'bg-blue-500'
+                circle: 'bg-blue-500',
+                ring: 'focus:ring-blue-500'
             };
             case 'inChargeTeachers': return {
                 bg: 'from-cyan-50 to-teal-50',
                 border: 'border-cyan-100',
                 button: 'bg-cyan-100 hover:bg-cyan-200 text-cyan-700',
-                circle: 'bg-cyan-500'
+                circle: 'bg-cyan-500',
+                ring: 'focus:ring-cyan-500'
             };
             default: return {
                 bg: 'from-gray-50 to-gray-100',
                 border: 'border-gray-200',
                 button: 'bg-gray-100 hover:bg-gray-200 text-gray-700',
-                circle: 'bg-gray-500'
+                circle: 'bg-gray-500',
+                ring: 'focus:ring-gray-500'
             };
         }
     };
@@ -95,6 +139,9 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
         const addCount = field.includes('Teachers') ? 2 : 4;
         // Safely access array using type assertion
         const items = formData[field] as string[];
+
+        // Get required field status - first player/teacher in each category is required
+        const isRequired = (index: number) => index === 0;
 
         return (
             <div className="space-y-4">
@@ -113,17 +160,42 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                                 <span className={`w-6 h-6 ${colors.circle} text-white rounded-full flex items-center justify-center text-xs font-bold`}>
                                     {i + 1}
                                 </span>
-                                <span className="text-sm font-semibold text-gray-700">{title.split(' ').slice(-2).join(' ')} {i + 1}</span>
+                                <span className="text-sm font-semibold text-gray-700">
+                                    {title.split(' ').slice(-2).join(' ')} {i + 1}
+                                    {isRequired(i) && <span className="text-red-500 ml-1">*</span>}
+                                </span>
                             </div>
-                            <input
-                                type="text"
-                                placeholder={`${title.split(' ').slice(-1)[0]} ${i + 1}`}
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm bg-white/70"
-                                value={item || ''}
-                                onChange={(e) => {
-                                    handleArrayChange(field, i, null, e.target.value);
-                                }}
-                            />
+                            <div>
+                                <input
+                                    type="text"
+                                    placeholder={`${title.split(' ').slice(-1)[0]} ${i + 1}${isRequired(i) ? ' (Required)' : ''}`}
+                                    className={`w-full px-3 py-2 border ${
+                                        touched[field]?.[i] && errors[field]?.[i]
+                                            ? 'border-red-300 focus:ring-red-500'
+                                            : `border-gray-300 ${colors.ring}`
+                                    } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    value={item || ''}
+                                    onChange={(e) => {
+                                        handleArrayChange(field, i, null, e.target.value);
+                                        // Validate on change if already touched
+                                        if (touched[field]?.[i]) {
+                                            const errorMessage = validateName(e.target.value);
+                                            setErrors(prev => ({
+                                                ...prev,
+                                                [field]: {
+                                                    ...prev[field],
+                                                    [i]: errorMessage
+                                                }
+                                            }));
+                                        }
+                                    }}
+                                    onBlur={() => handleBlur(field, i)}
+                                    required={isRequired(i)}
+                                />
+                                {touched[field]?.[i] && errors[field]?.[i] && (
+                                    <p className="text-red-500 text-xs mt-1">{errors[field][i]}</p>
+                                )}
+                            </div>
                         </div>
                     ))}
                 </div>

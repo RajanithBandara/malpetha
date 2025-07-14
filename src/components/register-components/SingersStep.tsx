@@ -1,11 +1,15 @@
+// src/components/register-components/SingersStep.tsx
 'use client';
 
 import React, { useState } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
+import { validateParticipantName } from '@/utils/validation';
 
 const SingersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
     const [maxSingers, setMaxSingers] = useState(4);
+    const [errors, setErrors] = useState<Record<number, string>>({});
+    const [touched, setTouched] = useState<Record<number, boolean>>({});
 
     const addMoreSingers = () => {
         // Add 4 more singer slots, up to a reasonable limit
@@ -21,6 +25,19 @@ const SingersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 }
             }
         }
+    };
+
+    const handleBlur = (index: number) => {
+        setTouched(prev => ({ ...prev, [index]: true }));
+
+        // Validate on blur
+        const singerName = formData.singers[index];
+        const singerError = validateParticipantName(singerName);
+
+        setErrors(prev => ({
+            ...prev,
+            [index]: singerError
+        }));
     };
 
     return (
@@ -41,13 +58,19 @@ const SingersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                             </span>
                             <span className="text-sm font-semibold text-gray-700">Singer {i + 1}</span>
                         </div>
-                        <input
-                            type="text"
-                            placeholder="Singer name"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm bg-white/70"
-                            value={singer || ''}
-                            onChange={(e) => handleArrayChange('singers', i, null, e.target.value)}
-                        />
+                        <div>
+                            <input
+                                type="text"
+                                placeholder="Singer name"
+                                className={`w-full px-3 py-2 border ${touched[i] && errors[i] ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-pink-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                value={singer || ''}
+                                onChange={(e) => handleArrayChange('singers', i, null, e.target.value)}
+                                onBlur={() => handleBlur(i)}
+                            />
+                            {touched[i] && errors[i] && (
+                                <p className="text-red-500 text-xs mt-1">{errors[i]}</p>
+                            )}
+                        </div>
                     </div>
                 ))}
             </div>

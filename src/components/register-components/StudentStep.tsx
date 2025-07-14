@@ -1,11 +1,15 @@
+// src/components/register-components/StudentStep.tsx
 'use client';
 
 import React, { useState } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
+import { validateStudentTeacher } from '@/utils/validation';
 
 const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
     const [maxStudents, setMaxStudents] = useState(12);
+    const [errors, setErrors] = useState<Record<string, Record<string, string>>>({});
+    const [touched, setTouched] = useState<Record<string, Record<string, boolean>>>({});
 
     const addMoreStudents = () => {
         if (maxStudents < 20) {
@@ -22,6 +26,25 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 }
             }
         }
+    };
+
+    const handleBlur = (index: number, field: string) => {
+        setTouched(prev => {
+            const studentTouched = prev[index] || {};
+            return {
+                ...prev,
+                [index]: { ...studentTouched, [field]: true }
+            };
+        });
+
+        // Validate on blur
+        const studentData = formData.students[index];
+        const studentErrors = validateStudentTeacher(studentData);
+
+        setErrors(prev => ({
+            ...prev,
+            [index]: studentErrors
+        }));
     };
 
     return (
@@ -43,20 +66,33 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                             <span className="text-sm font-semibold text-gray-700">Student {i + 1}</span>
                         </div>
                         <div className="space-y-3">
-                            <input
-                                type="text"
-                                placeholder="Student name"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white/70"
-                                value={student?.name || ''}
-                                onChange={(e) => handleArrayChange('students', i, 'name', e.target.value)}
-                            />
-                            <input
-                                type="tel"
-                                placeholder="WhatsApp number"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white/70"
-                                value={student?.whatsapp || ''}
-                                onChange={(e) => handleArrayChange('students', i, 'whatsapp', e.target.value)}
-                            />
+                            <div>
+                                <input
+                                    type="text"
+                                    placeholder="Student name"
+                                    className={`w-full px-3 py-2 border ${touched[i]?.name && errors[i]?.name ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    value={student?.name || ''}
+                                    onChange={(e) => handleArrayChange('students', i, 'name', e.target.value)}
+                                    onBlur={() => handleBlur(i, 'name')}
+                                />
+                                {touched[i]?.name && errors[i]?.name && (
+                                    <p className="text-red-500 text-xs mt-1">{errors[i].name}</p>
+                                )}
+                            </div>
+
+                            <div>
+                                <input
+                                    type="tel"
+                                    placeholder="WhatsApp number"
+                                    className={`w-full px-3 py-2 border ${touched[i]?.whatsapp && errors[i]?.whatsapp ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    value={student?.whatsapp || ''}
+                                    onChange={(e) => handleArrayChange('students', i, 'whatsapp', e.target.value)}
+                                    onBlur={() => handleBlur(i, 'whatsapp')}
+                                />
+                                {touched[i]?.whatsapp && errors[i]?.whatsapp && (
+                                    <p className="text-red-500 text-xs mt-1">{errors[i].whatsapp}</p>
+                                )}
+                            </div>
                         </div>
                     </div>
                 ))}
