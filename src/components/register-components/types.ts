@@ -36,5 +36,5 @@ export interface FormGroupProps {
 export interface StepProps {
     formData: FormData;
     handleChange: (field: keyof FormData, value: string) => void;
-    handleArrayChange: (field: keyof FormData, index: number, subField: string | null, value: string) => void;
+    handleArrayChange: (field: string, index: number, subField: string | null, value: string) => void;
 }
