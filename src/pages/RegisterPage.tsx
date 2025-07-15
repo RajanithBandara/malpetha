@@ -23,7 +23,7 @@ const initialFormData: FormData = {
     principalPhone: '',
     micPhone: '',
     province: '',
-    zone: '',
+    emailAdress: '',
     students: Array(20).fill(null).map(() => ({ name: '', whatsapp: '' })),
     teachers: Array(11).fill(null).map(() => ({ name: '', whatsapp: '' })),
     singers: Array(12).fill(''),
