@@ -1,4 +1,3 @@
-// src/components/register-components/StudentStep.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -13,7 +12,6 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
 
     // Ensure we have at least 10 student entries initialized
     useEffect(() => {
-        // Initialize minimum 10 students if needed
         const currentLength = formData.students.length;
         if (currentLength < 10) {
             for (let i = currentLength; i < 10; i++) {
@@ -23,7 +21,7 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
         }
 
         setMaxStudents(Math.max(10, currentLength));
-    }, []);
+    }, [formData.students.length, handleArrayChange]);
 
     const addMoreStudents = () => {
         if (maxStudents < 20) {

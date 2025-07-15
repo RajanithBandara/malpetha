@@ -6,8 +6,7 @@ import StepHeader from "@/components/register-components/StepHeader";
 import { validateSchoolInfo } from '@/utils/validation';
 
 const SchoolInfoStep: React.FC<StepProps> = ({ formData, handleChange }) => {
-    const provinces = ['Central', 'Western', 'Southern', 'Northern', 'Eastern'];
-    const [errors, setErrors] = useState<Record<string, string>>({});
+const provinces = ['Central', 'Eastern', 'North Central', 'Northern', 'North Western', 'Sabaragamuwa', 'Southern', 'Uva', 'Western'];    const [errors, setErrors] = useState<Record<string, string>>({});
     const [touched, setTouched] = useState<Record<string, boolean>>({});
 
     useEffect(() => {

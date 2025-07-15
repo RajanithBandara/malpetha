@@ -5,7 +5,7 @@ import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
 
 const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
-    const [maxStudentPlayers, setMaxStudentPlayers] = useState(8);
+    const [maxStudentPlayers] = useState(8);
     const [errors, setErrors] = useState<Record<string, Record<number, Record<string, string>>>>({
         studentInstrumentPlayers: {},
         teacherInstrumentPlayers: {},
@@ -17,7 +17,7 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
 
     // Initialize with minimum players
     useEffect(() => {
-        // Ensure we have at least 8 student instrument players initialized
+        // Ensure we have exactly 8 student instrument players initialized
         const currentStudentLength = formData.studentInstrumentPlayers.length;
         if (currentStudentLength < 8) {
             for (let i = currentStudentLength; i < 8; i++) {
@@ -100,18 +100,6 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
         handleArrayChange(field, i, null, combinedValue);
     };
 
-    const addMorePlayers = (field: string, count: number) => {
-        if (field === 'studentInstrumentPlayers' && maxStudentPlayers < 20) {
-            const newMax = Math.min(maxStudentPlayers + count, 20);
-            setMaxStudentPlayers(newMax);
-
-            // Add empty entries as needed
-            for (let i = formData.studentInstrumentPlayers.length; i < newMax; i++) {
-                handleArrayChange('studentInstrumentPlayers', i, null, '');
-            }
-        }
-    };
-
     const getColorByField = (field: string) => {
         switch(field) {
             case 'studentInstrumentPlayers': return {
@@ -145,10 +133,8 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
         max: number
     ) => {
         const colors = getColorByField(field);
-        const addCount = 4;
         const isRequired = (i: number) => i < (field === 'studentInstrumentPlayers' ? 2 : 1);
-        const maxAllowed = field === 'studentInstrumentPlayers' ? 20 : 3;
-        const showAddButton = field === 'studentInstrumentPlayers' && max < maxAllowed;
+        const maxAllowed = field === 'studentInstrumentPlayers' ? 8 : 3;
 
         return (
             <div className="space-y-4">
@@ -158,7 +144,7 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                         <h3 className="text-lg font-semibold text-gray-800">{title}</h3>
                         <p className="text-sm text-gray-600">
                             {field === 'studentInstrumentPlayers'
-                                ? `Maximum ${maxAllowed} participants (showing ${max})`
+                                ? `Maximum ${maxAllowed} participants`
                                 : `Fixed at ${maxAllowed} participants`
                             }
                         </p>
@@ -262,21 +248,6 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                         );
                     })}
                 </div>
-
-                {showAddButton && (
-                    <div className="flex justify-center">
-                        <button
-                            type="button"
-                            onClick={() => addMorePlayers(field, addCount)}
-                            className={`px-4 py-2 ${colors.button} rounded-lg transition-all duration-200 flex items-center gap-2`}
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2H9v6a1 1 0 1 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"/>
-                            </svg>
-                            Add {addCount} More {title.split(' ').slice(-1)[0]}
-                        </button>
-                    </div>
-                )}
             </div>
         );
     };
