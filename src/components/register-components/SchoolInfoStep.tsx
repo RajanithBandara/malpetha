@@ -1,4 +1,3 @@
-// src/components/register-components/SchoolInfoStep.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -8,11 +7,9 @@ import { validateSchoolInfo } from '@/utils/validation';
 
 const SchoolInfoStep: React.FC<StepProps> = ({ formData, handleChange }) => {
     const provinces = ['Central', 'Western', 'Southern', 'Northern', 'Eastern'];
-    const zones = ['Zone 1', 'Zone 2', 'Zone 3'];
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-    // Validate on value change
     useEffect(() => {
         const validationErrors = validateSchoolInfo(formData);
         setErrors(validationErrors);
@@ -125,20 +122,19 @@ const SchoolInfoStep: React.FC<StepProps> = ({ formData, handleChange }) => {
 
                 <div className="space-y-2">
                     <label className="block text-sm font-semibold text-gray-700">
-                        Zone <span className="text-red-500">*</span>
+                        Email Address <span className="text-red-500">*</span>
                     </label>
-                    <select
+                    <input
+                        type="email"
                         required
-                        className={`w-full px-4 py-3 border ${touched.zone && errors.zone ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
-                        value={formData.zone}
-                        onChange={(e) => handleChange('zone', e.target.value)}
-                        onBlur={() => handleBlur('zone')}
-                    >
-                        <option value="">Select Zone</option>
-                        {zones.map(z => <option key={z} value={z}>{z}</option>)}
-                    </select>
-                    {touched.zone && errors.zone && (
-                        <p className="text-red-500 text-xs mt-1">{errors.zone}</p>
+                        className={`w-full px-4 py-3 border ${touched.emailAdress && errors.emailAdress ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        value={formData.emailAdress}
+                        onChange={(e) => handleChange('emailAdress', e.target.value)}
+                        onBlur={() => handleBlur('emailAdress')}
+                        placeholder="Contact email address"
+                    />
+                    {touched.emailAdress && errors.emailAdress && (
+                        <p className="text-red-500 text-xs mt-1">{errors.emailAdress}</p>
                     )}
                 </div>
             </div>

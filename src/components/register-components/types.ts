@@ -12,9 +12,9 @@ export interface FormData {
     schoolName: string;
     schoolPhone: string;
     principalPhone: string;
+    emailAdress: string;
     micPhone: string;
     province: string;
-    zone: string;
     students: Student[];
     teachers: Teacher[];
     singers: string[];
