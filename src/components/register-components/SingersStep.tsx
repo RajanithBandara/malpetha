@@ -1,4 +1,3 @@
-// src/components/register-components/SingersStep.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -13,7 +12,6 @@ const SingersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
 
     // Initialize with minimum 8 singers
     useEffect(() => {
-        // Ensure we have at least 8 singer entries initialized
         const currentLength = formData.singers.length;
         if (currentLength < 8) {
             for (let i = currentLength; i < 8; i++) {
@@ -21,7 +19,7 @@ const SingersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
             }
         }
         setMaxSingers(Math.max(8, currentLength));
-    }, []);
+    }, [formData.singers.length, handleArrayChange], );
 
     const addMoreSingers = () => {
         if (maxSingers < 12) {
