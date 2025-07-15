@@ -149,9 +149,6 @@ export default function RegisterPage() {
             await axios.delete(`/api/form-data?sessionId=${sessionId}`);
             localStorage.removeItem("formSessionId");
 
-            alert("Registration submitted successfully!");
-
-            // Optionally redirect to a success page
             window.location.href = "/registration-success";
         } catch (error) {
             console.error("Error submitting form:", error);
