@@ -5,27 +5,9 @@ import StepHeader from "@/components/register-components/StepHeader";
 import { validateStudentTeacher } from '@/utils/validation';
 
 const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
-    const [maxTeachers, setMaxTeachers] = useState(3);
+    const [maxTeachers] = useState(3);
     const [errors, setErrors] = useState<Record<string, Record<string, string>>>({});
     const [touched, setTouched] = useState<Record<string, Record<string, boolean>>>({});
-
-    const addMoreTeachers = () => {
-        // Add 3 more teacher slots, up to a reasonable limit
-        if (maxTeachers < 20) {
-            setMaxTeachers(prev => prev + 3);
-
-            // Extend the formData.teachers array if needed
-            const currentLength = formData.teachers.length;
-            if (currentLength < maxTeachers + 3) {
-                // Add empty slots one by one
-                for (let i = currentLength; i < maxTeachers + 3; i++) {
-                    handleArrayChange('teachers', i, 'name', '');
-                    handleArrayChange('teachers', i, 'whatsapp', '');
-                }
-            }
-        }
-    };
-
     const handleBlur = (index: number, field: string) => {
         setTouched(prev => {
             const teacherTouched = prev[index] || {};
@@ -139,18 +121,6 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 ))}
             </div>
 
-            <div className="flex justify-center mt-4">
-                <button
-                    type="button"
-                    onClick={addMoreTeachers}
-                    className="px-4 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg transition-all duration-200 flex items-center gap-2"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2H9v6a1 1 0 1 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"/>
-                    </svg>
-                    Add 3 More Teachers
-                </button>
-            </div>
         </div>
     );
 };
