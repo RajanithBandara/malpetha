@@ -3,7 +3,6 @@
 import { motion, useAnimation, Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect, ReactNode } from "react";
-import Navbar from "@/components/NavBar";
 import HomeCarousel from "@/components/home-components/HomeCarousel";
 import HomeEventDescription from "@/components/home-components/HomeEventDescription";
 import HomeCompetitionDesc from "@/components/home-components/HomeCompetitionDesc";
@@ -62,7 +61,6 @@ function HomePage() {
         <>
             <div className="scroll-smooth">
 
-                <Navbar/>
 
                 <AnimatedSection>
                     <HomeCarousel/>
