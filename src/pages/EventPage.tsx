@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { motion, useAnimation, Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { ReactNode } from "react";
-import Navbar from "@/components/NavBar";
 import EventPageHero from "@/components/event-components/EventPageHero";
 import EventPageAbout from "@/components/event-components/EventPageAbout";
 import EventPageCards from "@/components/event-components/EventPageCards";
@@ -53,7 +52,6 @@ export default function EventPage() {
     return (
         <div className="scroll-smooth">
 
-                <Navbar />
 
             <AnimatedSection>
                 <EventPageHero />
