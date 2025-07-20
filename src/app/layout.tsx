@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {Poppins} from "next/font/google";
 import "./globals.css";
 import {LoadingProvider} from "@/context/LoadingContext";
+import NavbarHandler from "@/app/NavbarHandler";
 
 const poppins = Poppins({
     subsets: ['latin'],
@@ -26,9 +27,12 @@ export default function RootLayout({
         className={poppins.variable}
       >
       <LoadingProvider>
+          <NavbarHandler/>
           {children}
       </LoadingProvider>
       </body>
     </html>
   );
 }
+
+
