@@ -5,7 +5,7 @@ import Image from "next/image";
 
 function EventPageCards(){
     return(
-        <section className="py-16 px-6 md:px-16">
+        <section className="py-16 px-6 md:px-16 font-poppins">
             <h2 className="text-3xl font-semibold text-center mb-12">Exploring Global Folklore</h2>
             <div className="max-w-4xl mx-auto space-y-8">
                 {[

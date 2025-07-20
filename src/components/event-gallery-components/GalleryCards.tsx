@@ -93,7 +93,7 @@ function GalleryCards(){
     ]
 
     return(
-        <div className="scroll-smooth">
+        <div className="scroll-smooth font-poppins">
             <div className="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {events.map((event, index) => (
                     <motion.div

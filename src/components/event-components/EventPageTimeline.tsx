@@ -2,7 +2,7 @@
 
 function EventPageTimeline(){
     return(
-        <section className="py-16 px-6 md:px-16 bg-green-50">
+        <section className="py-16 px-6 md:px-16 bg-green-50 font-poppins">
             <h2 className="text-3xl font-semibold text-center mb-10">Event Timeline</h2>
             <div className="max-w-4xl mx-auto space-y-6">
                 {[
