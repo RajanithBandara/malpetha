@@ -8,7 +8,7 @@ function CompetitionPageAbout() {
     const isInView = useInView(sectionRef, {once: true, amount: 0.3});
 
     return (
-        <div className={"scroll-smooth p-2 sm:p-8"}>
+        <div className={"scroll-smooth p-2 sm:p-8 font-poppins"}>
             <section
                 ref={sectionRef}
                 className="py-16 px-6 md:px-20 bg-gradient-to-b from-white to-green-50 rounded-4xl shadows"
