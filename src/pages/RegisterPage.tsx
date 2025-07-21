@@ -24,13 +24,16 @@ const initialFormData: FormData = {
     micPhone: '',
     province: '',
     emailAdress: '',
-    students: Array(20).fill(null).map(() => ({ name: '', whatsapp: '' })),
-    teachers: Array(11).fill(null).map(() => ({ name: '', whatsapp: '' })),
+    students: Array(20).fill(null).map(() => ({name: '', whatsapp: '', birthDate: ''})),
+    teachers: Array(11).fill(null).map(() => ({name: '', whatsapp: '', idNumber: ''})),
     singers: Array(12).fill(''),
     studentInstrumentPlayers: Array(8).fill(''),
     teacherInstrumentPlayers: Array(8).fill(''),
     coachingTeachers: Array(3).fill(''),
-    inChargeTeachers: Array(3).fill('')
+    coachingTeachersidNumber: Array(3).fill(''),
+    coachingTeacherswhatsappNumber: Array(3).fill(''),
+    inChargeTeachers: Array(3).fill(''),
+    inChargeTeachersidNumber: Array(3).fill('')
 };
 
 export default function RegisterPage() {
