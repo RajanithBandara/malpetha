@@ -18,6 +18,7 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
             for (let i = currentTeacherLength; i < 3; i++) {
                 handleArrayChange('teachers', i, 'name', '');
                 handleArrayChange('teachers', i, 'whatsapp', '');
+                handleArrayChange('teachers', i, 'idNumber', '');
             }
         }
 
@@ -26,6 +27,8 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
         if (currentCoachingTeacherLength < 2) {
             for (let i = currentCoachingTeacherLength; i < 2; i++) {
                 handleArrayChange('coachingTeachers', i, null, '');
+                handleArrayChange('coachingTeacherswhatsappNumber', i, null, '');
+                handleArrayChange('coachingTeachersidNumber', i, null, '');
             }
         }
     }, [formData.teachers.length, formData.coachingTeachers.length, handleArrayChange]);
@@ -142,6 +145,38 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                                             <p className="text-red-500 text-xs mt-1">{errors[i].whatsapp}</p>
                                         )}
                                     </div>
+                                    <div>
+                                        <input
+                                            type="text"
+                                            placeholder={`ID Number${isRequired(i) ? ' (Required)' : ''}`}
+                                            className={`w-full px-3 py-2 border ${
+                                                touched[i]?.idNumber && errors[i]?.idNumber
+                                                    ? 'border-red-300 focus:ring-red-500'
+                                                    : 'border-gray-300 focus:ring-orange-500'
+                                            } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                            value={teacher?.idNumber || ''}
+                                            onChange={(e) => {
+                                                handleArrayChange('teachers', i, 'idNumber', e.target.value);
+                                                // Validate on change if already touched
+                                                if (touched[i]?.idNumber) {
+                                                    const teacherData = {
+                                                        ...formData.teachers[i],
+                                                        idNumber: e.target.value
+                                                    };
+                                                    const teacherErrors = validateStudentTeacher(teacherData);
+                                                    setErrors(prev => ({
+                                                        ...prev,
+                                                        [i]: { ...prev[i], idNumber: teacherErrors.idNumber }
+                                                    }));
+                                                }
+                                            }}
+                                            onBlur={() => handleBlur(i, 'idNumber')}
+                                            required={isRequired(i)}
+                                        />
+                                        {touched[i]?.idNumber && errors[i]?.idNumber && (
+                                            <p className="text-red-500 text-xs mt-1">{errors[i].idNumber}</p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         ))}
@@ -168,6 +203,24 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                                         className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
                                         value={formData.coachingTeachers[i] || ''}
                                         onChange={(e) => handleArrayChange('coachingTeachers', i, null, e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-3">
+                                    <input
+                                        type="tel"
+                                        placeholder="Coaching teacher WhatsApp number"
+                                        className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
+                                        value={formData.coachingTeacherswhatsappNumber[i] || ''}
+                                        onChange={(e) => handleArrayChange('coachingTeacherswhatsappNumber', i, null, e.target.value)}
+                                    />
+                                </div>
+                                <div className="mt-3">
+                                    <input
+                                        type="text"
+                                        placeholder="Coaching teacher ID"
+                                        className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
+                                        value={formData.coachingTeachersidNumber[i] || ''}
+                                        onChange={(e) => handleArrayChange('coachingTeachersidNumber', i, null, e.target.value)}
                                     />
                                 </div>
                             </div>

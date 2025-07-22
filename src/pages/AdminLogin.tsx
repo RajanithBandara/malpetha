@@ -28,7 +28,6 @@ export default function AdminLoginPage() {
 
             const token = await user.getIdToken();
 
-            // ✅ Set cookie so middleware can access it
             document.cookie = `token=${token}; path=/; max-age=86400`;
 
             router.push("/admin/dashboard");

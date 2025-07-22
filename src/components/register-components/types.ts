@@ -1,11 +1,13 @@
 export interface Student {
     name: string;
     whatsapp: string;
+    birthDate: string;
 }
 
 export interface Teacher {
     name: string;
     whatsapp: string;
+    idNumber: string;
 }
 
 export interface FormData {
@@ -21,7 +23,10 @@ export interface FormData {
     studentInstrumentPlayers: string[];
     teacherInstrumentPlayers: string[];
     coachingTeachers: string[];
+    coachingTeacherswhatsappNumber: string[];
+    coachingTeachersidNumber: string[];
     inChargeTeachers: string[];
+    inChargeTeachersidNumber: string[];
 }
 
 export interface FormGroupProps {
