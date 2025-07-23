@@ -1,6 +1,7 @@
 export interface Student {
     name: string;
     whatsapp: string;
+    grade: string;
     birthDate: string;
 }
 
