@@ -24,7 +24,7 @@ const initialFormData: FormData = {
     micPhone: '',
     province: '',
     emailAdress: '',
-    students: Array(20).fill(null).map(() => ({name: '', whatsapp: '', birthDate: ''})),
+    students: Array(20).fill(null).map(() => ({name: '', whatsapp: '',grade: '', birthDate: ''})),
     teachers: Array(11).fill(null).map(() => ({name: '', whatsapp: '', idNumber: ''})),
     singers: Array(12).fill(''),
     studentInstrumentPlayers: Array(8).fill(''),
