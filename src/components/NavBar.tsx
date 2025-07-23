@@ -58,7 +58,7 @@ const Navbar = () => {
             animate={hideOnScroll ? "hidden" : "visible"}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className={clsx(
-                "w-full bg-white/90 backdrop-blur-lg border-b border-gray-100 px-6 py-4 sticky top-0 z-50",
+                "w-full bg-white/90 backdrop-blur-lg border-b border-gray-100 px-6 py-4 sticky top-0 z-50 font-poppins",
                 !mounted && "opacity-0",
                 mounted && "opacity-100 transition-opacity duration-300"
             )}

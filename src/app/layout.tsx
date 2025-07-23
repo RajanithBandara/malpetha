@@ -3,6 +3,7 @@ import {Poppins} from "next/font/google";
 import "./globals.css";
 import {LoadingProvider} from "@/context/LoadingContext";
 import NavbarHandler from "@/app/NavbarHandler";
+import FooterHandler from "@/app/FooterHandler";
 
 const poppins = Poppins({
     subsets: ['latin'],
@@ -29,6 +30,7 @@ export default function RootLayout({
       <LoadingProvider>
           <NavbarHandler/>
           {children}
+          <FooterHandler/>
       </LoadingProvider>
       </body>
     </html>
