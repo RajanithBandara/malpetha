@@ -115,6 +115,18 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                             </div>
 
                             <div>
+                                <input
+                                    type="text"
+                                    placeholder={`${isRequired(i) ? '* ' : ''}Grade`}
+                                    className={`w-full px-3 py-2 border ${touched[i]?.grade && errors[i]?.grade ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    value={formData.students[i]?.grade || ''}
+                                    onChange={(e) => handleArrayChange('students', i, 'grade', e.target.value)}
+                                    onBlur={() => handleBlur(i, 'grade')}
+                                    required={isRequired(i)}
+                                />
+                            </div>
+
+                            <div>
                                 <label className="block text-xs text-gray-600 mb-1">
                                     {isRequired(i) ? '* ' : ''}Date of Birth
                                 </label>
