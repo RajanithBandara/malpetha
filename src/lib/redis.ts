@@ -1,8 +1,6 @@
-// src/lib/redis.ts
 import { createClient } from 'redis';
 import type { RedisClientType } from 'redis';
 
-// Create Redis client with your credentials
 const redis: RedisClientType = createClient({
       username: process.env.REDIS_USERNAME || 'default',
       password: process.env.REDIS_PASSWORD,
@@ -12,15 +10,12 @@ const redis: RedisClientType = createClient({
       }
     });
 
-// Connect to Redis (only once when module is imported)
 redis.connect().catch((err: Error) => console.error('Redis connection error:', err));
 
-// Handle connection errors
 redis.on('error', (err: Error) => console.error('Redis Client Error:', err));
 
 export const saveFormData = async (sessionId: string, data: unknown): Promise<void> => {
-  // Set expiration to 1 hour (3600 seconds)
-  await redis.set(`form:${sessionId}`, JSON.stringify(data), { EX: 3600 });
+  await redis.set(`form:${sessionId}`, JSON.stringify(data), { EX: 129600 });
 };
 
 export const getFormData = async (sessionId: string): Promise<unknown> => {
