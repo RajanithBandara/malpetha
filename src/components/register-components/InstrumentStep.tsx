@@ -103,18 +103,18 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
     const getColorByField = (field: string) => {
         switch(field) {
             case 'studentInstrumentPlayers': return {
-                bg: 'from-purple-50 to-violet-50',
-                border: 'border-purple-100',
-                button: 'bg-purple-100 hover:bg-purple-200 text-purple-700',
-                circle: 'bg-purple-500',
-                ring: 'focus:ring-purple-500'
+                bg: 'from-gray-50 to-white',
+                border: 'border-gray-200',
+                button: 'bg-gray-100 hover:bg-gray-200 text-gray-700',
+                circle: 'bg-gray-700',
+                ring: 'focus:ring-black'
             };
             case 'teacherInstrumentPlayers': return {
-                bg: 'from-indigo-50 to-blue-50',
-                border: 'border-indigo-100',
-                button: 'bg-indigo-100 hover:bg-indigo-200 text-indigo-700',
-                circle: 'bg-indigo-500',
-                ring: 'focus:ring-indigo-500'
+                bg: 'from-gray-50 to-white',
+                border: 'border-gray-200',
+                button: 'bg-gray-100 hover:bg-gray-200 text-gray-700',
+                circle: 'bg-black',
+                ring: 'focus:ring-black'
             };
             default: return {
                 bg: 'from-gray-50 to-gray-100',
@@ -153,33 +153,32 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
 
                 <div className="grid grid-cols-1 gap-3">
                     {Array.from({length: max}).map((_, i) => {
-                        // Parse the current combined value
                         const combinedValue = (formData[field] as string[])[i] || '';
                         const [name = '', instrument = ''] = combinedValue.split(' - ');
 
                         return (
-                            <div key={i} className={`bg-gradient-to-r ${colors.bg} p-4 rounded-xl border ${colors.border}`}>
+                            <div key={i} className={`bg-white p-4 rounded-xl border ${colors.border}`}>
                                 <div className="flex items-center gap-2 mb-3">
                                     <span className={`w-6 h-6 ${colors.circle} text-white rounded-full flex items-center justify-center text-xs font-bold`}>
                                         {i + 1}
                                     </span>
                                     <span className="text-sm font-semibold text-gray-700">
                                         {field === 'studentInstrumentPlayers' ? 'Student' : 'Teacher'} Instrument Player {i + 1}
-                                        {isRequired(i) && <span className="text-red-500 ml-1">*</span>}
+                                        {isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
                                     </span>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div>
                                         <label className="block text-xs font-medium text-gray-600 mb-1">
-                                            Player Name {isRequired(i) && <span className="text-red-500">*</span>}
+                                            Player Name {isRequired(i) && <span className="text-gray-700">*</span>}
                                         </label>
                                         <input
                                             type="text"
                                             placeholder="Player name"
                                             className={`w-full px-3 py-2 border ${
                                                 touched[field]?.[i]?.name && errors[field]?.[i]?.name
-                                                    ? 'border-red-300 focus:ring-red-500'
+                                                    ? 'border-gray-400 focus:ring-gray-600'
                                                     : `border-gray-300 ${colors.ring}`
                                             } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
                                             value={name || ''}
@@ -203,20 +202,20 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                                             required={isRequired(i)}
                                         />
                                         {touched[field]?.[i]?.name && errors[field]?.[i]?.name && (
-                                            <p className="text-red-500 text-xs mt-1">{errors[field][i].name}</p>
+                                            <p className="text-gray-700 text-xs mt-1">{errors[field][i].name}</p>
                                         )}
                                     </div>
 
                                     <div>
                                         <label className="block text-xs font-medium text-gray-600 mb-1">
-                                            Instrument {isRequired(i) && <span className="text-red-500">*</span>}
+                                            Instrument {isRequired(i) && <span className="text-gray-700">*</span>}
                                         </label>
                                         <input
                                             type="text"
                                             placeholder="Instrument"
                                             className={`w-full px-3 py-2 border ${
                                                 touched[field]?.[i]?.instrument && errors[field]?.[i]?.instrument
-                                                    ? 'border-red-300 focus:ring-red-500'
+                                                    ? 'border-gray-400 focus:ring-gray-600'
                                                     : `border-gray-300 ${colors.ring}`
                                             } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
                                             value={instrument || ''}
@@ -240,7 +239,7 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                                             required={isRequired(i)}
                                         />
                                         {touched[field]?.[i]?.instrument && errors[field]?.[i]?.instrument && (
-                                            <p className="text-red-500 text-xs mt-1">{errors[field][i].instrument}</p>
+                                            <p className="text-gray-700 text-xs mt-1">{errors[field][i].instrument}</p>
                                         )}
                                     </div>
                                 </div>
@@ -258,7 +257,7 @@ const InstrumentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) =
                 icon="🎵"
                 title="Instruments & Special Roles"
                 description="Add instrument players and their instruments"
-                iconBgColor="bg-gradient-to-r from-purple-500 to-indigo-500"
+                iconBgColor="bg-gradient-to-r from-gray-500 to-gray-700"
             />
 
             <div className="grid grid-cols-1 gap-8">

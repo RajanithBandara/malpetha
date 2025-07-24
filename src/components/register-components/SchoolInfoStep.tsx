@@ -4,9 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
 import { validateSchoolInfo } from '@/utils/validation';
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const SchoolInfoStep: React.FC<StepProps> = ({ formData, handleChange }) => {
-const provinces = ['Central', 'Eastern', 'North Central', 'Northern', 'North Western', 'Sabaragamuwa', 'Southern', 'Uva', 'Western'];    const [errors, setErrors] = useState<Record<string, string>>({});
+    const provinces = ['Central', 'Eastern', 'North Central', 'Northern', 'North Western', 'Sabaragamuwa', 'Southern', 'Uva', 'Western'];
+    const [errors, setErrors] = useState<Record<string, string>>({});
     const [touched, setTouched] = useState<Record<string, boolean>>({});
 
     useEffect(() => {
@@ -24,116 +28,131 @@ const provinces = ['Central', 'Eastern', 'North Central', 'Northern', 'North Wes
                 icon="🏫"
                 title="School Information"
                 description="Tell us about your institution"
-                iconBgColor="bg-gradient-to-r from-emerald-500 to-teal-500"
+                iconBgColor="bg-gradient-to-r from-gray-500 to-gray-700"
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        School Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                    <Label htmlFor="schoolName" className="text-sm font-semibold text-gray-700">
+                        School Name <span className="text-gray-500">*</span>
+                    </Label>
+                    <Input
+                        id="schoolName"
                         type="text"
                         required
-                        className={`w-full px-4 py-3 border ${touched.schoolName && errors.schoolName ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        className={`${touched.schoolName && errors.schoolName ? 'border-gray-400 ring-gray-400' : ''}`}
                         value={formData.schoolName}
                         onChange={(e) => handleChange('schoolName', e.target.value)}
                         onBlur={() => handleBlur('schoolName')}
                         placeholder="Enter your school name"
                     />
                     {touched.schoolName && errors.schoolName && (
-                        <p className="text-red-500 text-xs mt-1">{errors.schoolName}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.schoolName}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        School Phone <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                    <Label htmlFor="schoolPhone" className="text-sm font-semibold text-gray-700">
+                        School Phone <span className="text-gray-500">*</span>
+                    </Label>
+                    <Input
+                        id="schoolPhone"
                         type="tel"
                         required
-                        className={`w-full px-4 py-3 border ${touched.schoolPhone && errors.schoolPhone ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        className={`${touched.schoolPhone && errors.schoolPhone ? 'border-gray-400 ring-gray-400' : ''}`}
                         value={formData.schoolPhone}
                         onChange={(e) => handleChange('schoolPhone', e.target.value)}
                         onBlur={() => handleBlur('schoolPhone')}
                         placeholder="School contact number"
                     />
                     {touched.schoolPhone && errors.schoolPhone && (
-                        <p className="text-red-500 text-xs mt-1">{errors.schoolPhone}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.schoolPhone}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        Principal Phone <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                    <Label htmlFor="principalPhone" className="text-sm font-semibold text-gray-700">
+                        Principal Phone <span className="text-gray-500">*</span>
+                    </Label>
+                    <Input
+                        id="principalPhone"
                         type="tel"
                         required
-                        className={`w-full px-4 py-3 border ${touched.principalPhone && errors.principalPhone ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        className={`${touched.principalPhone && errors.principalPhone ? 'border-gray-400 ring-gray-400' : ''}`}
                         value={formData.principalPhone}
                         onChange={(e) => handleChange('principalPhone', e.target.value)}
                         onBlur={() => handleBlur('principalPhone')}
                         placeholder="Principal's contact number"
                     />
                     {touched.principalPhone && errors.principalPhone && (
-                        <p className="text-red-500 text-xs mt-1">{errors.principalPhone}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.principalPhone}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        MIC Phone <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                    <Label htmlFor="micPhone" className="text-sm font-semibold text-gray-700">
+                        MIC Phone <span className="text-gray-500">*</span>
+                    </Label>
+                    <Input
+                        id="micPhone"
                         type="tel"
                         required
-                        className={`w-full px-4 py-3 border ${touched.micPhone && errors.micPhone ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        className={`${touched.micPhone && errors.micPhone ? 'border-gray-400 ring-gray-400' : ''}`}
                         value={formData.micPhone}
                         onChange={(e) => handleChange('micPhone', e.target.value)}
                         onBlur={() => handleBlur('micPhone')}
                         placeholder="MIC contact number"
                     />
                     {touched.micPhone && errors.micPhone && (
-                        <p className="text-red-500 text-xs mt-1">{errors.micPhone}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.micPhone}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        Province <span className="text-red-500">*</span>
-                    </label>
-                    <select
-                        required
-                        className={`w-full px-4 py-3 border ${touched.province && errors.province ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                    <Label htmlFor="province" className="text-sm font-semibold text-gray-700">
+                        Province <span className="text-gray-500">*</span>
+                    </Label>
+                    <Select
                         value={formData.province}
-                        onChange={(e) => handleChange('province', e.target.value)}
-                        onBlur={() => handleBlur('province')}
+                        onValueChange={(value) => {
+                            handleChange('province', value);
+                            if (touched.province) {
+                                const validationErrors = validateSchoolInfo({...formData, province: value});
+                                setErrors(prev => ({...prev, province: validationErrors.province}));
+                            }
+                        }}
+                        onOpenChange={() => !touched.province && handleBlur('province')}
                     >
-                        <option value="">Select Province</option>
-                        {provinces.map(p => <option key={p} value={p}>{p}</option>)}
-                    </select>
+                        <SelectTrigger className={`${touched.province && errors.province ? 'border-gray-400 ring-gray-400' : ''}`}>
+                            <SelectValue placeholder="Select Province" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {provinces.map(p =>
+                                <SelectItem key={p} value={p}>{p}</SelectItem>
+                            )}
+                        </SelectContent>
+                    </Select>
                     {touched.province && errors.province && (
-                        <p className="text-red-500 text-xs mt-1">{errors.province}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.province}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-700">
-                        Email Address <span className="text-red-500">*</span>
-                    </label>
-                    <input
+                    <Label htmlFor="emailAdress" className="text-sm font-semibold text-gray-700">
+                        Email Address <span className="text-gray-500">*</span>
+                    </Label>
+                    <Input
+                        id="emailAdress"
                         type="email"
                         required
-                        className={`w-full px-4 py-3 border ${touched.emailAdress && errors.emailAdress ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-emerald-500'} rounded-xl focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/50`}
+                        className={`${touched.emailAdress && errors.emailAdress ? 'border-gray-400 ring-gray-400' : ''}`}
                         value={formData.emailAdress}
                         onChange={(e) => handleChange('emailAdress', e.target.value)}
                         onBlur={() => handleBlur('emailAdress')}
                         placeholder="Contact email address"
                     />
                     {touched.emailAdress && errors.emailAdress && (
-                        <p className="text-red-500 text-xs mt-1">{errors.emailAdress}</p>
+                        <p className="text-gray-700 text-xs mt-1">{errors.emailAdress}</p>
                     )}
                 </div>
             </div>

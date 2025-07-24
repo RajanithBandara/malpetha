@@ -17,7 +17,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ currentStep, totalSteps }) =>
                     <div key={index + 1} className="flex flex-col items-center">
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
                             currentStep >= index + 1
-                                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg'
+                                ? 'bg-black text-white shadow-lg'
                                 : 'bg-gray-200 text-gray-500'
                         }`}>
                             {index + 1}
@@ -30,7 +30,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ currentStep, totalSteps }) =>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
                 <div
-                    className="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-gray-700 to-black h-2 rounded-full transition-all duration-500"
                     style={{ width: `${(currentStep / totalSteps) * 100}%` }}
                 ></div>
             </div>
