@@ -33,7 +33,8 @@ const initialFormData: FormData = {
     coachingTeachersidNumber: Array(3).fill(''),
     coachingTeacherswhatsappNumber: Array(3).fill(''),
     inChargeTeachers: Array(3).fill(''),
-    inChargeTeachersidNumber: Array(3).fill('')
+    inChargeTeachersidNumber: Array(3).fill(''),
+    review: 'not approved'
 };
 
 export default function RegisterPage() {
