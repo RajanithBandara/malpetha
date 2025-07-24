@@ -4,6 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
 import { validateStudentTeacher } from '@/utils/validation';
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PlusCircle } from "lucide-react";
 
 const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
     const [visibleStudents, setVisibleStudents] = useState(10);
@@ -20,7 +26,7 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 handleArrayChange('students', i, 'birthDate', '');
             }
         }
-    }, []);
+    }, [formData.students.length, handleArrayChange]);
 
     const addMoreStudents = () => {
         if (visibleStudents < 20) {
@@ -65,114 +71,134 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 icon="👥"
                 title="Student Participants"
                 description="Minimum 10, maximum 20 students"
-                iconBgColor="bg-gradient-to-r from-blue-500 to-purple-500"
+                iconBgColor="bg-gradient-to-r from-gray-300 to-gray-400"
             />
 
             <div className="space-y-4">
                 {Array.from({ length: visibleStudents }).map((_, i) => (
-                    <div key={i} className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-xl border border-blue-100">
-                        <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center gap-2">
-                                <span className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
-                                    {i + 1}
-                                </span>
-                                <span className="text-sm font-semibold text-gray-700">
-                                    {formData.students[i]?.name ? formData.students[i].name : `Student ${i + 1}`}
-                                    {isRequired(i) && <span className="text-red-500 ml-1">*</span>}
-                                </span>
+                    <Card key={i} className="border-gray-200 shadow-sm">
+                        <CardHeader className="pb-2 pt-4 px-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <Badge variant="outline" className="h-6 w-6 rounded-full p-0 flex items-center justify-center bg-gray-700 text-white border-0">
+                                        <span className="text-xs font-medium">{i + 1}</span>
+                                    </Badge>
+                                    <span className="text-sm font-semibold text-gray-700">
+                                        {formData.students[i]?.name ? formData.students[i].name : `Student ${i + 1}`}
+                                        {isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
+                        </CardHeader>
 
-                        <div className="space-y-3 mt-3 pt-3 border-t border-blue-100">
-                            <div>
-                                <input
-                                    type="text"
-                                    placeholder={`${isRequired(i) ? '* ' : ''}Student name`}
-                                    className={`w-full px-3 py-2 border ${touched[i]?.name && errors[i]?.name ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                        <CardContent className="space-y-4 pt-4 border-t border-gray-100">
+                            <div className="space-y-2">
+                                <Label htmlFor={`student-name-${i}`} className="text-xs text-gray-600">
+                                    {isRequired(i) && <span className="text-gray-700 mr-1">*</span>}
+                                    Student name
+                                </Label>
+                                <Input
+                                    id={`student-name-${i}`}
+                                    placeholder="Student name"
+                                    className={
+                                        touched[i]?.name && errors[i]?.name
+                                            ? "focus:ring-gray-500 border-gray-400"
+                                            : ""
+                                    }
                                     value={formData.students[i]?.name || ''}
                                     onChange={(e) => handleArrayChange('students', i, 'name', e.target.value)}
                                     onBlur={() => handleBlur(i, 'name')}
                                     required={isRequired(i)}
                                 />
                                 {touched[i]?.name && errors[i]?.name && (
-                                    <p className="text-red-500 text-xs mt-1">{errors[i].name}</p>
+                                    <p className="text-gray-700 text-xs">{errors[i].name}</p>
                                 )}
                             </div>
 
-                            <div>
-                                <input
+                            <div className="space-y-2">
+                                <Label htmlFor={`student-whatsapp-${i}`} className="text-xs text-gray-600">
+                                    {isRequired(i) && <span className="text-gray-700 mr-1">*</span>}
+                                    WhatsApp number
+                                </Label>
+                                <Input
+                                    id={`student-whatsapp-${i}`}
                                     type="tel"
-                                    placeholder={`${isRequired(i) ? '* ' : ''}WhatsApp number`}
-                                    className={`w-full px-3 py-2 border ${touched[i]?.whatsapp && errors[i]?.whatsapp ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    placeholder="WhatsApp number"
+                                    className={
+                                        touched[i]?.whatsapp && errors[i]?.whatsapp
+                                            ? "focus:ring-gray-500 border-gray-400"
+                                            : ""
+                                    }
                                     value={formData.students[i]?.whatsapp || ''}
                                     onChange={(e) => handleArrayChange('students', i, 'whatsapp', e.target.value)}
                                     onBlur={() => handleBlur(i, 'whatsapp')}
                                     required={isRequired(i)}
                                 />
                                 {touched[i]?.whatsapp && errors[i]?.whatsapp && (
-                                    <p className="text-red-500 text-xs mt-1">{errors[i].whatsapp}</p>
+                                    <p className="text-gray-700 text-xs">{errors[i].whatsapp}</p>
                                 )}
                             </div>
 
-                            <div>
-                                <input
-                                    type="text"
-                                    placeholder={`${isRequired(i) ? '* ' : ''}Grade`}
-                                    className={`w-full px-3 py-2 border ${touched[i]?.grade && errors[i]?.grade ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                            <div className="space-y-2">
+                                <Label htmlFor={`student-grade-${i}`} className="text-xs text-gray-600">
+                                    {isRequired(i) && <span className="text-gray-700 mr-1">*</span>}
+                                    Grade
+                                </Label>
+                                <Input
+                                    id={`student-grade-${i}`}
+                                    placeholder="Grade"
+                                    className={
+                                        touched[i]?.grade && errors[i]?.grade
+                                            ? "focus:ring-gray-500 border-gray-400"
+                                            : ""
+                                    }
                                     value={formData.students[i]?.grade || ''}
                                     onChange={(e) => handleArrayChange('students', i, 'grade', e.target.value)}
                                     onBlur={() => handleBlur(i, 'grade')}
                                     required={isRequired(i)}
                                 />
-                            </div>
-
-                            <div>
-                                <input
-                                    type={"text"}
-                                    placeholder={`${isRequired(i) ? '* ' : ''}Grade`}
-                                    className={`w-full px-3 py-2 border ${touched[i]?.grade && errors[i]?.grade ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
-                                    value={formData.students[i]?.grade || ''}
-                                    onChange={(e) => handleArrayChange('students', i, 'grade', e.target.value)}
-                                    onBlur={() => handleBlur(i, 'grade')}
-                                    required={isRequired(i)}/>
                                 {touched[i]?.grade && errors[i]?.grade && (
-                                    <p className="text-red-500 text-xs mt-1">{errors[i].grade}</p>
+                                    <p className="text-gray-700 text-xs">{errors[i].grade}</p>
                                 )}
                             </div>
 
-                            <div>
-                                <label className="block text-xs text-gray-600 mb-1">
-                                    {isRequired(i) ? '* ' : ''}Date of Birth
-                                </label>
-                                <input
+                            <div className="space-y-2">
+                                <Label htmlFor={`student-dob-${i}`} className="text-xs text-gray-600">
+                                    {isRequired(i) && <span className="text-gray-700 mr-1">*</span>}
+                                    Date of Birth
+                                </Label>
+                                <Input
+                                    id={`student-dob-${i}`}
                                     type="date"
-                                    className={`w-full px-3 py-2 border ${touched[i]?.birthDate && errors[i]?.birthDate ? 'border-red-300 focus:ring-red-500' : 'border-gray-300 focus:ring-blue-500'} rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                    className={
+                                        touched[i]?.birthDate && errors[i]?.birthDate
+                                            ? "focus:ring-gray-500 border-gray-400"
+                                            : ""
+                                    }
                                     value={formData.students[i]?.birthDate || ''}
                                     onChange={(e) => handleArrayChange('students', i, 'birthDate', e.target.value)}
                                     onBlur={() => handleBlur(i, 'birthDate')}
                                     required={isRequired(i)}
                                 />
                                 {touched[i]?.birthDate && errors[i]?.birthDate && (
-                                    <p className="text-red-500 text-xs mt-1">{errors[i].birthDate}</p>
+                                    <p className="text-gray-700 text-xs">{errors[i].birthDate}</p>
                                 )}
                             </div>
-                        </div>
-                    </div>
+                        </CardContent>
+                    </Card>
                 ))}
             </div>
 
             {visibleStudents < 20 && (
                 <div className="flex justify-center mt-8 border-t pt-8 border-gray-200">
-                    <button
-                        type="button"
+                    <Button
+                        variant="outline"
                         onClick={addMoreStudents}
-                        className="px-6 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-sm"
+                        className="bg-gray-100 hover:bg-gray-200 text-gray-700 border-gray-200"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M8 0a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2H9v6a1 1 0 1 1-2 0V9H1a1 1 0 0 1 0-2h6V1a1 1 0 0 1 1-1z"/>
-                        </svg>
+                        <PlusCircle className="mr-2 h-4 w-4" />
                         Add More Students ({visibleStudents}/20)
-                    </button>
+                    </Button>
                 </div>
             )}
         </div>

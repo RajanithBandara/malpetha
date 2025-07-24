@@ -34,7 +34,7 @@ const NavigationButtons: React.FC<NavigationButtonsProps> = ({
                 <button
                     type="button"
                     onClick={onNext}
-                    className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl hover:from-emerald-600 hover:to-teal-600 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl"
+                    className="px-6 py-3 bg-black text-white rounded-xl hover:from-gray-800 hover:to-black transition-all duration-200 font-semibold shadow-lg hover:shadow-xl"
                 >
                     Next Step
                 </button>
@@ -43,7 +43,7 @@ const NavigationButtons: React.FC<NavigationButtonsProps> = ({
                     type="button"
                     onClick={onSubmit}
                     disabled={isSubmitting}
-                    className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:from-green-600 hover:to-emerald-600 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                    className="px-8 py-3 bg-black text-white rounded-xl hover:from-gray-800 hover:to-black transition-all duration-200 font-semibold shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                     {isSubmitting ? (
                         <>
@@ -56,7 +56,7 @@ const NavigationButtons: React.FC<NavigationButtonsProps> = ({
                     ) : (
                         <>
                             Submit Registration
-                            <span className="text-lg">🚀</span>
+                            <span className="text-lg">→</span>
                         </>
                     )}
                 </button>

@@ -3,6 +3,10 @@ import React, { useState, useEffect } from 'react';
 import { StepProps } from './types';
 import StepHeader from "@/components/register-components/StepHeader";
 import { validateStudentTeacher } from '@/utils/validation';
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
     const [maxTeachers] = useState(3);
@@ -61,7 +65,7 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                 icon="👨‍🏫"
                 title="Teacher Participants"
                 description="Add teacher participants and coaching teachers"
-                iconBgColor="bg-gradient-to-r from-orange-500 to-red-500"
+                iconBgColor="bg-gradient-to-r from-gray-500 to-gray-700"
             />
 
             <div className="space-y-8">
@@ -70,26 +74,31 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                     <h3 className="text-lg font-semibold text-gray-800 mb-3">Participating Teachers</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {formData.teachers.slice(0, maxTeachers).map((teacher, i) => (
-                            <div key={i} className="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-xl border border-orange-100">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <span className="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
-                                        {i + 1}
-                                    </span>
-                                    <span className="text-sm font-semibold text-gray-700">
-                                        Teacher {i + 1}
-                                        {isRequired(i) && <span className="text-red-500 ml-1">*</span>}
-                                    </span>
-                                </div>
-                                <div className="space-y-3">
-                                    <div>
-                                        <input
-                                            type="text"
+                            <Card key={i} className="border-gray-200 shadow-sm">
+                                <CardHeader className="pb-2">
+                                    <div className="flex items-center gap-2">
+                                        <Badge variant="outline" className="w-6 h-6 bg-gray-700 text-white rounded-full flex items-center justify-center text-xs font-bold p-0">
+                                            {i + 1}
+                                        </Badge>
+                                        <span className="text-sm font-semibold text-gray-700">
+                                            Teacher {i + 1}
+                                            {isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
+                                        </span>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`teacher-name-${i}`} className="text-xs">
+                                            Name{isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
+                                        </Label>
+                                        <Input
+                                            id={`teacher-name-${i}`}
                                             placeholder={`Teacher name${isRequired(i) ? ' (Required)' : ''}`}
-                                            className={`w-full px-3 py-2 border ${
+                                            className={`${
                                                 touched[i]?.name && errors[i]?.name
-                                                    ? 'border-red-300 focus:ring-red-500'
-                                                    : 'border-gray-300 focus:ring-orange-500'
-                                            } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                                    ? 'border-gray-400 focus-visible:ring-gray-500'
+                                                    : 'focus-visible:ring-gray-700'
+                                            }`}
                                             value={teacher?.name || ''}
                                             onChange={(e) => {
                                                 handleArrayChange('teachers', i, 'name', e.target.value);
@@ -110,22 +119,26 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                                             required={isRequired(i)}
                                         />
                                         {touched[i]?.name && errors[i]?.name && (
-                                            <p className="text-red-500 text-xs mt-1">{errors[i].name}</p>
+                                            <p className="text-gray-700 text-xs">{errors[i].name}</p>
                                         )}
                                     </div>
-                                    <div>
-                                        <input
+
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`teacher-whatsapp-${i}`} className="text-xs">
+                                            WhatsApp{isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
+                                        </Label>
+                                        <Input
+                                            id={`teacher-whatsapp-${i}`}
                                             type="tel"
                                             placeholder={`WhatsApp number${isRequired(i) ? ' (Required)' : ''}`}
-                                            className={`w-full px-3 py-2 border ${
+                                            className={`${
                                                 touched[i]?.whatsapp && errors[i]?.whatsapp
-                                                    ? 'border-red-300 focus:ring-red-500'
-                                                    : 'border-gray-300 focus:ring-orange-500'
-                                            } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                                    ? 'border-gray-400 focus-visible:ring-gray-500'
+                                                    : 'focus-visible:ring-gray-700'
+                                            }`}
                                             value={teacher?.whatsapp || ''}
                                             onChange={(e) => {
                                                 handleArrayChange('teachers', i, 'whatsapp', e.target.value);
-                                                // Validate on change if already touched
                                                 if (touched[i]?.whatsapp) {
                                                     const teacherData = {
                                                         ...formData.teachers[i],
@@ -142,22 +155,25 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                                             required={isRequired(i)}
                                         />
                                         {touched[i]?.whatsapp && errors[i]?.whatsapp && (
-                                            <p className="text-red-500 text-xs mt-1">{errors[i].whatsapp}</p>
+                                            <p className="text-gray-700 text-xs">{errors[i].whatsapp}</p>
                                         )}
                                     </div>
-                                    <div>
-                                        <input
-                                            type="text"
+
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`teacher-id-${i}`} className="text-xs">
+                                            ID Number{isRequired(i) && <span className="text-gray-700 ml-1">*</span>}
+                                        </Label>
+                                        <Input
+                                            id={`teacher-id-${i}`}
                                             placeholder={`ID Number${isRequired(i) ? ' (Required)' : ''}`}
-                                            className={`w-full px-3 py-2 border ${
+                                            className={`${
                                                 touched[i]?.idNumber && errors[i]?.idNumber
-                                                    ? 'border-red-300 focus:ring-red-500'
-                                                    : 'border-gray-300 focus:ring-orange-500'
-                                            } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70`}
+                                                    ? 'border-gray-400 focus-visible:ring-gray-500'
+                                                    : 'focus-visible:ring-gray-700'
+                                            }`}
                                             value={teacher?.idNumber || ''}
                                             onChange={(e) => {
                                                 handleArrayChange('teachers', i, 'idNumber', e.target.value);
-                                                // Validate on change if already touched
                                                 if (touched[i]?.idNumber) {
                                                     const teacherData = {
                                                         ...formData.teachers[i],
@@ -174,11 +190,11 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                                             required={isRequired(i)}
                                         />
                                         {touched[i]?.idNumber && errors[i]?.idNumber && (
-                                            <p className="text-red-500 text-xs mt-1">{errors[i].idNumber}</p>
+                                            <p className="text-gray-700 text-xs">{errors[i].idNumber}</p>
                                         )}
                                     </div>
-                                </div>
-                            </div>
+                                </CardContent>
+                            </Card>
                         ))}
                     </div>
                 </div>
@@ -187,43 +203,53 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                     <h3 className="text-lg font-semibold text-gray-800 mb-3">Coaching Teachers</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {Array.from({ length: maxCoachingTeachers }).map((_, i) => (
-                            <div key={i} className="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-xl border border-blue-100">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <span className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
-                                        {i + 1}
-                                    </span>
-                                    <span className="text-sm font-semibold text-gray-700">
-                                        Coaching Teacher {i + 1}
-                                    </span>
-                                </div>
-                                <div>
-                                    <input
-                                        type="text"
-                                        placeholder="Coaching teacher name"
-                                        className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
-                                        value={formData.coachingTeachers[i] || ''}
-                                        onChange={(e) => handleArrayChange('coachingTeachers', i, null, e.target.value)}
-                                    />
-                                </div>
-                                <div className="mt-3">
-                                    <input
-                                        type="tel"
-                                        placeholder="Coaching teacher WhatsApp number"
-                                        className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
-                                        value={formData.coachingTeacherswhatsappNumber[i] || ''}
-                                        onChange={(e) => handleArrayChange('coachingTeacherswhatsappNumber', i, null, e.target.value)}
-                                    />
-                                </div>
-                                <div className="mt-3">
-                                    <input
-                                        type="text"
-                                        placeholder="Coaching teacher ID"
-                                        className="w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm bg-white/70"
-                                        value={formData.coachingTeachersidNumber[i] || ''}
-                                        onChange={(e) => handleArrayChange('coachingTeachersidNumber', i, null, e.target.value)}
-                                    />
-                                </div>
-                            </div>
+                            <Card key={i} className="border-gray-200 shadow-sm">
+                                <CardHeader className="pb-2">
+                                    <div className="flex items-center gap-2">
+                                        <Badge variant="outline" className="w-6 h-6 bg-gray-700 text-white rounded-full flex items-center justify-center text-xs font-bold p-0">
+                                            {i + 1}
+                                        </Badge>
+                                        <span className="text-sm font-semibold text-gray-700">
+                                            Coaching Teacher {i + 1}
+                                        </span>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`coach-name-${i}`} className="text-xs">Name</Label>
+                                        <Input
+                                            id={`coach-name-${i}`}
+                                            placeholder="Coaching teacher name"
+                                            className="focus-visible:ring-gray-700"
+                                            value={formData.coachingTeachers[i] || ''}
+                                            onChange={(e) => handleArrayChange('coachingTeachers', i, null, e.target.value)}
+                                        />
+                                    </div>
+
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`coach-whatsapp-${i}`} className="text-xs">WhatsApp</Label>
+                                        <Input
+                                            id={`coach-whatsapp-${i}`}
+                                            type="tel"
+                                            placeholder="Coaching teacher WhatsApp number"
+                                            className="focus-visible:ring-gray-700"
+                                            value={formData.coachingTeacherswhatsappNumber[i] || ''}
+                                            onChange={(e) => handleArrayChange('coachingTeacherswhatsappNumber', i, null, e.target.value)}
+                                        />
+                                    </div>
+
+                                    <div className="space-y-1.5">
+                                        <Label htmlFor={`coach-id-${i}`} className="text-xs">ID Number</Label>
+                                        <Input
+                                            id={`coach-id-${i}`}
+                                            placeholder="Coaching teacher ID"
+                                            className="focus-visible:ring-gray-700"
+                                            value={formData.coachingTeachersidNumber[i] || ''}
+                                            onChange={(e) => handleArrayChange('coachingTeachersidNumber', i, null, e.target.value)}
+                                        />
+                                    </div>
+                                </CardContent>
+                            </Card>
                         ))}
                     </div>
                 </div>
