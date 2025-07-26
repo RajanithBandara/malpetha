@@ -140,7 +140,7 @@
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #66bb6a, #4caf50, #81c784, #a5d6a7, #c8e6c9);
+    background: linear-gradient(90deg, #2d2d2d, #000000, #1a1a1a, #333333, #444444);
     border-radius: 4px;
     transition: width 0.3s ease;
     position: relative;

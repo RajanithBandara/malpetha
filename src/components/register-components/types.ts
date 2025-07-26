@@ -28,6 +28,7 @@ export interface FormData {
     coachingTeachersidNumber: string[];
     inChargeTeachers: string[];
     inChargeTeachersidNumber: string[];
+    review: string;
 }
 
 export interface FormGroupProps {
