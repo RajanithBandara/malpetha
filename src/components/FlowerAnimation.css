@@ -103,7 +103,7 @@
 }
 
 .loading-text {
-    color: #2e7d32;
+    color: #000000;
     font-size: 1.2rem;
     margin-bottom: 2rem;
     opacity: 0;
@@ -160,7 +160,7 @@
 }
 
 .progress-text {
-    color: #2e7d32;
+    color: #000000;
     font-size: 0.9rem;
     margin-top: 0.5rem;
     font-weight: 400;
