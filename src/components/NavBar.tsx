@@ -97,14 +97,14 @@ const Navbar = () => {
                                     "relative z-10 font-medium transition-colors duration-300",
                                     isActive
                                         ? "text-white"
-                                        : "text-gray-700 hover:text-green-600"
+                                        : "text-gray-700 hover:text-gray-900"
                                 )}>
                                     {link.name}
                                 </span>
                                 {isActive && (
                                     <motion.div
                                         layoutId="activeTab"
-                                        className="absolute inset-0 bg-gradient-to-r from-green-500 to-green-600 rounded-full shadow-lg"
+                                        className="absolute inset-0 bg-black rounded-full shadow-lg"
                                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                     />
                                 )}
@@ -116,7 +116,7 @@ const Navbar = () => {
                 {/* Register Button Desktop */}
                 <div className="hidden md:block">
                     <InteractiveHoverButton
-                        className={"shadow-lg bg-gray[400]"}
+                        className={"shadow-lg"}
                         onClick={() => {
                             window.location.href = "/register"
                         }}
@@ -169,8 +169,8 @@ const Navbar = () => {
                                             className={clsx(
                                                 "block px-4 py-3 rounded-xl font-medium transition-all duration-300",
                                                 isActive
-                                                    ? "bg-gradient-to-r from-green-500 to-green-600 text-white shadow-md"
-                                                    : "text-gray-700 hover:bg-gray-50 hover:text-green-600"
+                                                    ? "bg-black text-white shadow-md"
+                                                    : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
                                             )}
                                             onClick={() => {
                                                 setOpen(false)
@@ -185,11 +185,11 @@ const Navbar = () => {
 
                             <motion.div
                                 variants={mobileItemVariants}
-                                className="pt-4 border-t border-gray-100 mt-2"
+                                className="pt-4 border-t border-gray-100 mt-2 justify-center flex"
                             >
                                 <Button
                                     variant="default"
-                                    className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 py-3 rounded-xl font-medium"
+                                    className="w-1/2 bg-black hover:from-gray-800 hover:to-black text-white shadow-lg hover:shadow-xl transition-all duration-300 py-3 rounded-xl font-medium"
                                     onClick={() => {
                                         setOpen(false)
                                         window.location.href = "/register"
