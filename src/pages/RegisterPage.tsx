@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
+import { toast, Toaster } from "sonner";
 
 // Import components
 import SchoolInfoStep from "@/components/register-components/SchoolInfoStep";
@@ -44,8 +45,12 @@ export default function RegisterPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState<FormData>(initialFormData);
+    const [errors, setErrors] = useState<{[key: string]: string}>({});
+    const [showValidationErrors, setShowValidationErrors] = useState(false);
 
     const totalSteps = 6;
+    const MINIMUM_STUDENTS_REQUIRED = 10;
+    const MINIMUM_TEACHERS_REQUIRED = 1;
 
     // Initialize session ID and load any saved data
     useEffect(() => {
@@ -90,6 +95,14 @@ export default function RegisterPage() {
 
     const handleChange = (field: keyof FormData, value: string) => {
         setFormData(prev => ({ ...prev, [field]: value }));
+        // Clear error for this field if it exists
+        if (errors[field]) {
+            setErrors(prev => {
+                const newErrors = {...prev};
+                delete newErrors[field];
+                return newErrors;
+            });
+        }
     };
 
     const handleArrayChange = (field: string, index: number, subField: string | null, value: string) => {
@@ -102,46 +115,242 @@ export default function RegisterPage() {
                 if (field === 'students') {
                     const students = arrayField as Student[];
                     // Create or update the student object
-                    const currentStudent = students[index] || { name: '', whatsapp: '' };
+                    const currentStudent = students[index] || { name: '', whatsapp: '', grade: '', birthDate: '' };
                     students[index] = {
                         ...currentStudent,
                         [subField]: value
                     };
                     setFormData(prev => ({ ...prev, students }));
+
+                    // Clear student-related errors
+                    if (errors['students']) {
+                        setErrors(prev => {
+                            const newErrors = {...prev};
+                            delete newErrors['students'];
+                            return newErrors;
+                        });
+                    }
                 }
                 else if (field === 'teachers') {
                     const teachers = arrayField as Teacher[];
                     // Create or update the teacher object
-                    const currentTeacher = teachers[index] || { name: '', whatsapp: '' };
+                    const currentTeacher = teachers[index] || { name: '', whatsapp: '', idNumber: '' };
                     teachers[index] = {
                         ...currentTeacher,
                         [subField]: value
                     };
                     setFormData(prev => ({ ...prev, teachers }));
+
+                    // Clear teacher-related errors
+                    if (errors['teachers']) {
+                        setErrors(prev => {
+                            const newErrors = {...prev};
+                            delete newErrors['teachers'];
+                            return newErrors;
+                        });
+                    }
                 }
             } else {
                 // Handle string arrays (singers, instrumentPlayers, etc.)
                 arrayField[index] = value;
                 setFormData(prev => ({ ...prev, [field]: arrayField }));
+
+                // Clear field-related errors
+                if (errors[field]) {
+                    setErrors(prev => {
+                        const newErrors = {...prev};
+                        delete newErrors[field];
+                        return newErrors;
+                    });
+                }
             }
         }
     };
 
+    const validateCurrentStep = (): boolean => {
+        const newErrors: {[key: string]: string} = {};
+
+        switch (currentStep) {
+            case 1: // School Info validation
+                if (!formData.schoolName.trim()) newErrors.schoolName = "School name is required";
+                if (!formData.schoolPhone.trim()) newErrors.schoolPhone = "School phone is required";
+                if (!formData.principalPhone.trim()) newErrors.principalPhone = "Principal's phone is required";
+                if (!formData.province.trim()) newErrors.province = "Province is required";
+                if (!formData.emailAdress.trim()) {
+                    newErrors.emailAdress = "Email address is required";
+                } else if (!/^\S+@\S+\.\S+$/.test(formData.emailAdress)) {
+                    newErrors.emailAdress = "Please enter a valid email address";
+                }
+                break;
+
+            case 2: // Students validation
+                const validStudents = formData.students.filter(student =>
+                    student && student.name && student.name.trim() !== ''
+                );
+                if (validStudents.length < MINIMUM_STUDENTS_REQUIRED) {
+                    newErrors.students = `At least ${MINIMUM_STUDENTS_REQUIRED} students are required`;
+                }
+                break;
+
+            case 3: // Teachers validation
+                const validTeachers = formData.teachers.filter(teacher =>
+                    teacher && teacher.name && teacher.name.trim() !== ''
+                );
+                if (validTeachers.length < MINIMUM_TEACHERS_REQUIRED) {
+                    newErrors.teachers = `At least ${MINIMUM_TEACHERS_REQUIRED} teacher is required`;
+                }
+                break;
+
+            case 4: // Singers validation
+                const validSingers = formData.singers.filter(singer => singer && singer.trim() !== '');
+                if (validSingers.length === 0) {
+                    newErrors.singers = "At least one singer is required";
+                }
+                break;
+
+            case 5: // Instruments validation
+                const validStudentPlayers = formData.studentInstrumentPlayers.filter(player =>
+                    player && player.trim() !== ''
+                );
+                const validTeacherPlayers = formData.teacherInstrumentPlayers.filter(player =>
+                    player && player.trim() !== ''
+                );
+                if (validStudentPlayers.length === 0 && validTeacherPlayers.length === 0) {
+                    newErrors.instrumentPlayers = "At least one instrument player (student or teacher) is required";
+                }
+                break;
+
+            // No validation for review step
+            default:
+                break;
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const validateFullForm = (): boolean => {
+        const newErrors: {[key: string]: string} = {};
+
+        // School info validation
+        if (!formData.schoolName.trim()) newErrors.schoolName = "School name is required";
+        if (!formData.schoolPhone.trim()) newErrors.schoolPhone = "School phone is required";
+        if (!formData.principalPhone.trim()) newErrors.principalPhone = "Principal's phone is required";
+        if (!formData.province.trim()) newErrors.province = "Province is required";
+        if (!formData.emailAdress.trim()) {
+            newErrors.emailAdress = "Email address is required";
+        } else if (!/^\S+@\S+\.\S+$/.test(formData.emailAdress)) {
+            newErrors.emailAdress = "Please enter a valid email address";
+        }
+
+        // Students validation
+        const validStudents = formData.students.filter(student =>
+            student && student.name && student.name.trim() !== ''
+        );
+        if (validStudents.length < MINIMUM_STUDENTS_REQUIRED) {
+            newErrors.students = `At least ${MINIMUM_STUDENTS_REQUIRED} students are required`;
+        }
+
+        // Teachers validation
+        const validTeachers = formData.teachers.filter(teacher =>
+            teacher && teacher.name && teacher.name.trim() !== ''
+        );
+        if (validTeachers.length < MINIMUM_TEACHERS_REQUIRED) {
+            newErrors.teachers = `At least ${MINIMUM_TEACHERS_REQUIRED} teacher is required`;
+        }
+
+        // Singers validation
+        const validSingers = formData.singers.filter(singer => singer && singer.trim() !== '');
+        if (validSingers.length === 0) {
+            newErrors.singers = "At least one singer is required";
+        }
+
+        // Instruments validation
+        const validStudentPlayers = formData.studentInstrumentPlayers.filter(player =>
+            player && player.trim() !== ''
+        );
+        const validTeacherPlayers = formData.teacherInstrumentPlayers.filter(player =>
+            player && player.trim() !== ''
+        );
+        if (validStudentPlayers.length === 0 && validTeacherPlayers.length === 0) {
+            newErrors.instrumentPlayers = "At least one instrument player (student or teacher) is required";
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
     const handlePrevious = () => {
         if (currentStep > 1) {
+            setShowValidationErrors(false);
             setCurrentStep(currentStep - 1);
         }
     };
 
     const handleNext = async () => {
         if (currentStep < totalSteps) {
+            // Validate the current step
+            if (!validateCurrentStep()) {
+                setShowValidationErrors(true);
+
+                // Show toast with specific error information
+                Object.values(errors).join('\n• ');
+                toast.error(
+                    <div>
+                        <p className="font-bold">Please fix the following issues:</p>
+                        <ul className="list-disc pl-4 mt-1">
+                            {Object.values(errors).map((error, index) => (
+                                <li key={index}>{error}</li>
+                            ))}
+                        </ul>
+                    </div>
+                );
+
+                // Scroll to the first error field
+                const firstErrorField = document.querySelector('[aria-invalid="true"]');
+                if (firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                return;
+            }
+
+            // Reset validation display when successfully moving forward
+            setShowValidationErrors(false);
+
             // Save current form data to Redis before proceeding
             await saveFormState();
             setCurrentStep(currentStep + 1);
+            toast.success("Progress saved. Moving to next step.");
         }
     };
 
     const handleSubmit = async () => {
+        // Validate entire form before submission
+        if (!validateFullForm()) {
+            setShowValidationErrors(true);
+            Object.values(errors);
+            toast.error(
+                <div>
+                    <p className="font-bold">Please fix these issues before submitting:</p>
+                    <ul className="list-disc pl-4 mt-1">
+                        {Object.values(errors).map((error, index) => (
+                            <li key={index}>{error}</li>
+                        ))}
+                    </ul>
+                </div>
+            );
+
+            // Navigate to the first step with errors
+            const stepWithError = getFirstStepWithError();
+            if (stepWithError !== currentStep) {
+                setCurrentStep(stepWithError);
+                toast.info(`Navigated to step ${stepWithError} to fix errors.`);
+            }
+
+            return;
+        }
+
         setIsSubmitting(true);
         try {
             // Send form data to final submission API
@@ -154,53 +363,75 @@ export default function RegisterPage() {
             await axios.delete(`/api/form-data?sessionId=${sessionId}`);
             localStorage.removeItem("formSessionId");
 
+            toast.success("Registration submitted successfully!");
+
             window.location.href = "/registration-success";
         } catch (error) {
             console.error("Error submitting form:", error);
-            alert("There was an error submitting your registration. Please try again.");
+            toast.error("There was an error submitting your registration. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
     };
 
+    // Helper function to determine which step has the first error
+    const getFirstStepWithError = (): number => {
+        // School info validation (Step 1)
+        if (errors.schoolName || errors.schoolPhone || errors.principalPhone ||
+            errors.province || errors.emailAdress) {
+            return 1;
+        }
+
+        // Students validation (Step 2)
+        if (errors.students) {
+            return 2;
+        }
+
+        // Teachers validation (Step 3)
+        if (errors.teachers) {
+            return 3;
+        }
+
+        // Singers validation (Step 4)
+        if (errors.singers) {
+            return 4;
+        }
+
+        // Instruments validation (Step 5)
+        if (errors.instrumentPlayers) {
+            return 5;
+        }
+
+        return currentStep;
+    };
+
     const renderStep = () => {
+        // Pass common props including errors and validation state
+        const commonProps = {
+            formData,
+            handleChange,
+            handleArrayChange,
+            errors,
+            showValidationErrors
+        };
+
         switch (currentStep) {
             case 1:
-                return <SchoolInfoStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
-                />;
+                return <SchoolInfoStep {...commonProps} />;
             case 2:
                 return <StudentsStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
+                    {...commonProps}
                 />;
             case 3:
                 return <TeachersStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
+                    {...commonProps}
                 />;
             case 4:
-                return <SingersStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
-                />;
+                return <SingersStep {...commonProps} />;
             case 5:
-                return <InstrumentsStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
-                />;
+                return <InstrumentsStep {...commonProps} />;
             case 6:
-                return <ReviewStep
-                    formData={formData}
-                    handleChange={handleChange}
-                    handleArrayChange={handleArrayChange}
-                />;
+                return <ReviewStep {...commonProps} />;
             default:
                 return null;
         }
@@ -216,12 +447,25 @@ export default function RegisterPage() {
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-white to-gray-100 py-10 px-4">
+            <Toaster position="top-center" richColors />
             <div className="max-w-4xl mx-auto">
                 <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                     <div className="p-8">
                         <h1 className="text-3xl font-bold text-center mb-8 text-gray-800">School Participation Registration</h1>
 
                         <ProgressBar currentStep={currentStep} totalSteps={totalSteps} />
+
+                        {/* Display step-specific validation summary if needed */}
+                        {showValidationErrors && Object.keys(errors).length > 0 && (
+                            <div className="mb-6 p-4 border border-red-300 bg-red-50 rounded-md">
+                                <h3 className="text-red-700 font-bold mb-2">Please fix these errors:</h3>
+                                <ul className="list-disc pl-5 text-red-700">
+                                    {Object.values(errors).map((error, index) => (
+                                        <li key={index}>{error}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
 
                         {renderStep()}
 
