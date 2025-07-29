@@ -16,6 +16,7 @@ import NavigationButtons from "@/components/register-components/NavButtons";
 
 // Import types
 import {FormData, Student, Teacher} from "@/components/register-components/types";
+import ChatBot from "@/components/chatbot-components/ChatBot";
 
 const initialFormData: FormData = {
     schoolName: '',
@@ -235,6 +236,7 @@ export default function RegisterPage() {
                     </div>
                 </div>
             </div>
+            <ChatBot/>
         </div>
     );
 }
