@@ -76,7 +76,7 @@ You can assist with:
    • Time: 9:00 AM – 5:00 PM
    • Venue: NSBM Student Center
    • Theme: Local Folklore
-   • Winners announced during the main event
+   • Winners announced during the main event on 26th September
 
 3. Participant Eligibility
    • Open to school students in Grades 10–13
