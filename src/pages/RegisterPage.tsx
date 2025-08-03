@@ -50,7 +50,7 @@ export default function RegisterPage() {
 
     const totalSteps = 6;
     const MINIMUM_STUDENTS_REQUIRED = 10;
-    const MINIMUM_TEACHERS_REQUIRED = 1;
+    const MINIMUM_TEACHERS_REQUIRED = 3;
 
     // Initialize session ID and load any saved data
     useEffect(() => {
@@ -190,6 +190,9 @@ export default function RegisterPage() {
                 if (validStudents.length < MINIMUM_STUDENTS_REQUIRED) {
                     newErrors.students = `At least ${MINIMUM_STUDENTS_REQUIRED} students are required`;
                 }
+                if (formData.students.map(student => student?.grade && (parseInt(student.grade) < 10 || parseInt(student.grade) > 13)).some(Boolean)) {
+                    newErrors.students = "Student grade must be between 10 and 13";
+                }
                 break;
 
             case 3: // Teachers validation
@@ -203,8 +206,8 @@ export default function RegisterPage() {
 
             case 4: // Singers validation
                 const validSingers = formData.singers.filter(singer => singer && singer.trim() !== '');
-                if (validSingers.length === 0) {
-                    newErrors.singers = "At least one singer is required";
+                if (validSingers.length < 8) {
+                    newErrors.singers = "At least 8 singers are required";
                 }
                 break;
 
@@ -215,8 +218,8 @@ export default function RegisterPage() {
                 const validTeacherPlayers = formData.teacherInstrumentPlayers.filter(player =>
                     player && player.trim() !== ''
                 );
-                if (validStudentPlayers.length === 0 && validTeacherPlayers.length === 0) {
-                    newErrors.instrumentPlayers = "At least one instrument player (student or teacher) is required";
+                if ((validStudentPlayers.length + validTeacherPlayers.length) < 2) {
+                    newErrors.instrumentPlayers = "At least two instrument players (students or teachers) are required";
                 }
                 break;
 

@@ -6,7 +6,7 @@ import StepHeader from "@/components/register-components/StepHeader";
 import { validateStudentTeacher } from '@/utils/validation';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/carddefault";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
@@ -77,7 +77,7 @@ const StudentsStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
             <div className="space-y-4">
                 {Array.from({ length: visibleStudents }).map((_, i) => (
                     <Card key={i} className="border-gray-200 shadow-sm">
-                        <CardHeader className="pb-2 pt-4 px-4">
+                        <CardHeader >
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                     <Badge variant="outline" className="h-6 w-6 rounded-full p-0 flex items-center justify-center bg-gray-700 text-white border-0">
