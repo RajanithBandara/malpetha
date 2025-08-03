@@ -14,20 +14,15 @@ interface Message {
     content: string;
 }
 
-// Function to format text by removing markdown and converting to HTML-like structure
 const formatText = (text: string): string => {
     let formatted = text;
 
-    // Remove markdown bold formatting (**text** -> text with styling)
     formatted = formatted.replace(/\*\*(.*?)\*\*/g, '$1');
 
-    // Remove markdown italic formatting (*text* -> text)
     formatted = formatted.replace(/\*(.*?)\*/g, '$1');
 
-    // Convert bullet points to a cleaner format
     formatted = formatted.replace(/^[\s]*[•·-]\s*/gm, '• ');
 
-    // Clean up extra spaces and line breaks
     formatted = formatted.replace(/\n\s*\n\s*\n/g, '\n\n');
 
     return formatted.trim();
@@ -76,7 +71,7 @@ You can assist with:
    • Time: 9:00 AM – 5:00 PM
    • Venue: NSBM Student Center
    • Theme: Local Folklore
-   • Winners announced during the main event on 26th September
+   • Winners announced during the main event
 
 3. Participant Eligibility
    • Open to school students in Grades 10–13
@@ -265,7 +260,7 @@ Only reply if the question is directly related to the event or competition. Igno
     };
 
     return (
-        <div className="fixed bottom-4 right-4 z-50">
+        <div className="fixed rounded-[6px] bottom-4 right-4 z-50">
             {!isOpen ? (
                 <Button
                         onClick={() => { setIsOpen(true); setIsMinimized(false); }}
@@ -276,7 +271,7 @@ Only reply if the question is directly related to the event or competition. Igno
                     </Button>
 
             ) : (
-                <Card className={`w-[350px] shadow-xl transition-all duration-300 border border-gray-300 ${isMinimized ? 'h-14' : 'h-[500px] flex flex-col'}`}>
+                <Card className={`w-[350px] shadow-xl transition-all rounded-[6px] duration-300 border border-gray-300 ${isMinimized ? 'h-14' : 'h-[500px] flex flex-col'}`}>
                     <CardHeader className="border-b p-4 flex flex-row items-center justify-between bg-gray-100">
                         <div className="flex items-center gap-2">
                             <Avatar className="h-8 w-8 bg-black p-2">

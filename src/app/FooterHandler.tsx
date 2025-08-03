@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 function FooterHandler(){
     const usepathname = usePathname();
-    const isRegisterpage = usepathname === '/register' || usepathname?.startsWith('/register/');
+    const isRegisterpage = usepathname === '/register' || usepathname === '/register-opensoon' || usepathname?.startsWith('/register/');
     const isLoadingPage = usepathname === '/' ;
 
     if (isRegisterpage || isLoadingPage) {
