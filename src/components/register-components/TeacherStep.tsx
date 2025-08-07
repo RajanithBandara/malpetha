@@ -5,12 +5,12 @@ import StepHeader from "@/components/register-components/StepHeader";
 import { validateStudentTeacher } from '@/utils/validation';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/carddefault";
 import { Badge } from "@/components/ui/badge";
 
 const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
     const [maxTeachers] = useState(3);
-    const [maxCoachingTeachers] = useState(2);
+    const [maxCoachingTeachers] = useState(3);
     const [errors, setErrors] = useState<Record<string, Record<string, string>>>({});
     const [touched, setTouched] = useState<Record<string, Record<string, boolean>>>({});
 
@@ -75,7 +75,7 @@ const TeachersStep: React.FC<StepProps> = ({ formData, handleArrayChange }) => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {formData.teachers.slice(0, maxTeachers).map((teacher, i) => (
                             <Card key={i} className="border-gray-200 shadow-sm">
-                                <CardHeader className="pb-2">
+                                <CardHeader>
                                     <div className="flex items-center gap-2">
                                         <Badge variant="outline" className="w-6 h-6 bg-gray-700 text-white rounded-full flex items-center justify-center text-xs font-bold p-0">
                                             {i + 1}
