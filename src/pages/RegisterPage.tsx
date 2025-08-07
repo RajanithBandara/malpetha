@@ -6,7 +6,6 @@ import axios from "axios";
 import { toast, Toaster } from "sonner";
 import { useRouter } from 'next/navigation';
 
-// Import components
 import SchoolInfoStep from "@/components/register-components/SchoolInfoStep";
 import StudentsStep from "@/components/register-components/StudentStep";
 import TeachersStep from "@/components/register-components/TeacherStep";
@@ -16,7 +15,6 @@ import ReviewStep from "@/components/register-components/ReviewStep";
 import ProgressBar from "@/components/register-components/ProgressBar";
 import NavigationButtons from "@/components/register-components/NavButtons";
 
-// Import types
 import {FormData, Student, Teacher} from "@/components/register-components/types";
 import ChatBot from "@/components/chatbot-components/ChatBot";
 
