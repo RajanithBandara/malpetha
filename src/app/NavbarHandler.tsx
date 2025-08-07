@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 function NavbarHandler() {
     const pathname = usePathname();
-    const isRegisterPage = pathname === '/register' || pathname?.startsWith('/register/');
+    const isRegisterPage = pathname === '/register' || pathname?.startsWith('/register/') || pathname === '/register-opensoon';
     const isLoadingPage = pathname === '/' ;
 
     if (isRegisterPage || isLoadingPage) {

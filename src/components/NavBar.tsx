@@ -118,7 +118,7 @@ const Navbar = () => {
                     <InteractiveHoverButton
                         className={"shadow-lg"}
                         onClick={() => {
-                            window.location.href = "/register"
+                            window.location.href = "/register-opensoon"
                         }}
                     >
                         Register Now
@@ -192,7 +192,7 @@ const Navbar = () => {
                                     className="w-1/2 bg-black hover:from-gray-800 hover:to-black text-white shadow-lg hover:shadow-xl transition-all duration-300 py-3 rounded-xl font-medium"
                                     onClick={() => {
                                         setOpen(false)
-                                        window.location.href = "/register"
+                                        window.location.href = "/register-opensoon"
                                     }}
                                 >
                                     Register Now
