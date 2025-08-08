@@ -13,7 +13,7 @@ import Autoplay from "embla-carousel-autoplay"
 import { useEffect } from "react"
 import type { CarouselApi } from "@/components/ui/carousel"
 
-const images = ["/carousel/carousel.jpg", "/carousel/carousel.jpg", "/carousel/carousel.jpg"]
+const images = ["/carousel/carousel.png", "/carousel/carousel.png", "/carousel/carousel.png"]
 
 export default function HomeCarousel() {
     const [api, setApi] = useState<CarouselApi>()
