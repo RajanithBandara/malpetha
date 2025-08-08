@@ -13,7 +13,7 @@ import Autoplay from "embla-carousel-autoplay"
 import { useEffect } from "react"
 import type { CarouselApi } from "@/components/ui/carousel"
 
-const images = ["/carousel/carousel.png", "/carousel/carousel.png", "/carousel/carousel.png"]
+const images = ["/carousel/carousel-home-1.jpg", "/carousel/carousel-home-2.jpg", "/carousel/carousel-home-3.jpg"]
 
 export default function HomeCarousel() {
     const [api, setApi] = useState<CarouselApi>()
@@ -50,7 +50,7 @@ export default function HomeCarousel() {
                     <CarouselContent>
                         {images.map((src, index) => (
                             <CarouselItem key={index}>
-                                <div className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[550px] rounded-md overflow-hidden">
+                                <div className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[450px] rounded-md overflow-hidden">
                                     <Image
                                         src={src}
                                         alt={`Carousel Image ${index + 1}`}
