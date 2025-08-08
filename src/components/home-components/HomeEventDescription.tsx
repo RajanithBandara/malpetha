@@ -75,13 +75,13 @@ function HomeEventDescription() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-xl">
+                    <div className="relative aspect-[1/1] rounded-xl overflow-hidden shadow-xl">
                         <Image
                             src="/home-content/img-body-1.jpg"
                             alt="Event Description"
                             fill
                             priority
-                        
+                            className={"object-cover"}
                             sizes="(max-width: 768px) 100vw, 50vw"
                         />
                     </div>
