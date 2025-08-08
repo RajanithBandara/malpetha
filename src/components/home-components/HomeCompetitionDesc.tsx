@@ -22,7 +22,7 @@ function HomeCompetitionDesc() {
                         transition={{ duration: 0.5 }}
                     >
                         <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Upcoming</h3>
-                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Annual Competition</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Inter-school Competition</h2>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-600 tracking-tight">Songs of the Homeland, Born Anew</h2>
                     </motion.div>
                     <motion.p

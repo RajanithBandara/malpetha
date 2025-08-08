@@ -56,17 +56,7 @@ function HomeEventDescription() {
                             <span>From 12.00 noon</span>
                         </p>
                     </motion.div>
-                    <motion.button
-                        className="px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-colors font-medium text-lg"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.3 }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                    >
-                        Register Now
-                    </motion.button>
+                    
                 </motion.div>
                 <motion.div
                     className="w-full md:w-1/2"
