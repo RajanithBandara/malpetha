@@ -1,19 +1,42 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server';
 
 export function middleware(request: NextRequest) {
-    const isLoggedIn = request.cookies.get('token')?.value
+    const isLoggedIn = request.cookies.get('token')?.value;
 
-    const protectedPaths = ['/admin','/admin/dashboard','/admin/dashboard/team', '/admin/dashboard/settings']
+    // Set the correct registration open date (August 10, 2025)
+    const REGISTRATION_OPENS = new Date('2025-08-10T00:00:00');
 
-    const path = request.nextUrl.pathname
+    const protectedPaths = [
+        '/admin',
+        '/admin/dashboard',
+        '/admin/dashboard/team',
+        '/admin/dashboard/settings',
+    ];
 
+    const path = request.nextUrl.pathname;
+
+    // Protect admin routes
     if (protectedPaths.includes(path) && !isLoggedIn) {
-        return NextResponse.redirect(new URL('/login', request.url))
+        return NextResponse.redirect(new URL('/login', request.url));
     }
 
-    return NextResponse.next()
+    // Restrict access to /register before REGISTRATION_OPENS
+    if (path === '/register') {
+        const currentDate = new Date();
+        if (currentDate < REGISTRATION_OPENS) {
+            return NextResponse.redirect(new URL('/register-opensoon', request.url));
+        }
+    }
+
+    return NextResponse.next();
 }
 
 export const config = {
-    matcher: ['/admin','/admin/dashboard','/admin/dashboard/team', '/admin/dashboard/settings'], // paths to protect
-}
+    matcher: [
+        '/admin',
+        '/admin/dashboard',
+        '/admin/dashboard/team',
+        '/admin/dashboard/settings',
+        '/register',
+    ],
+};
