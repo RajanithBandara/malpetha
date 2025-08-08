@@ -22,7 +22,8 @@ function HomeEventDescription() {
                         transition={{ duration: 0.5 }}
                     >
                         <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Featured</h3>
-                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Upcoming Event</h2>
+                        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Upcoming Event</h1>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-600 tracking-tight">Echoes of Faraway Lands</h2>
                     </motion.div>
                     <motion.p
                         className="text-lg text-gray-700 leading-relaxed"
@@ -31,9 +32,9 @@ function HomeEventDescription() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
                     >
-                        Join us for our upcoming event where innovation meets creativity.
-                        Network with industry professionals and gain insights into the
-                        latest technological advancements.
+                        Step into a world of timeless traditions with our Foreign Folk Songs Entertainment Programme, 
+                        enriched with fascinating backstories and preceded by a captivating journey through global folklore.
+
                     </motion.p>
                     <motion.div
                         className="space-y-3 border-l-4 border-primary pl-4 py-2"
@@ -44,15 +45,15 @@ function HomeEventDescription() {
                     >
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Date:</span>
-                            <span>August 15, 2025</span>
+                            <span>17th October 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Location:</span>
-                            <span>Tech Hub, Downtown</span>
+                            <span>NSBM Auditorium</span>
                         </p>
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Time:</span>
-                            <span>10:00 AM - 4:00 PM</span>
+                            <span>From 12.00 noon</span>
                         </p>
                     </motion.div>
                     <motion.button
@@ -76,11 +77,11 @@ function HomeEventDescription() {
                 >
                     <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden shadow-xl">
                         <Image
-                            src="/descriptionimage.jpeg"
+                            src="/home-content/img-body-1.jpg"
                             alt="Event Description"
                             fill
                             priority
-                            className="object-cover"
+                        
                             sizes="(max-width: 768px) 100vw, 50vw"
                         />
                     </div>

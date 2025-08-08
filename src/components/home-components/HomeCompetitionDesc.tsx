@@ -23,6 +23,7 @@ function HomeCompetitionDesc() {
                     >
                         <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Upcoming</h3>
                         <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Annual Competition</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-600 tracking-tight">Songs of the Homeland, Born Anew</h2>
                     </motion.div>
                     <motion.p
                         className="text-lg text-gray-700 leading-relaxed"
@@ -31,8 +32,9 @@ function HomeCompetitionDesc() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.1 }}
                     >
-                        Join our exciting competition where you can showcase your skills and creativity.
-                        Participate in various challenges and stand a chance to win amazing prizes!
+                        Join us for a vibrant inter-school competition where young talents breathe
+                         new life into local folk songs through original creations.
+
                     </motion.p>
                     <motion.div
                         className="space-y-3 border-l-4 border-primary pl-4 py-2"
@@ -42,16 +44,16 @@ function HomeCompetitionDesc() {
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Registration:</span>
-                            <span>Open until September 30, 2025</span>
+                            <span className="font-medium text-gray-900">Competition Date:</span>
+                            <span>10th October 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Categories:</span>
-                            <span>Software, Hardware, Design</span>
+                            <span className="font-medium text-gray-900">Time:</span>
+                            <span>From 9:00 AM</span>
                         </p>
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Prize Pool:</span>
-                            <span>$10,000</span>
+                            <span className="font-medium text-gray-900">Venue:</span>
+                            <span>NSBM Student Center</span>
                         </p>
                     </motion.div>
                     <motion.button
