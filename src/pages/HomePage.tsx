@@ -67,11 +67,11 @@ function HomePage() {
                 </AnimatedSection>
 
                 <AnimatedSection delay={0.2}>
-                    <HomeEventDescription/>
+                    <HomeCompetitionDesc/>
                 </AnimatedSection>
 
                 <AnimatedSection delay={0.3}>
-                    <HomeCompetitionDesc/>
+                    <HomeEventDescription/>
                 </AnimatedSection>
             </div>
         </>
