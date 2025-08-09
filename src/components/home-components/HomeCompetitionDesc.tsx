@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 function HomeCompetitionDesc() {
     return (
         <section className="container mx-auto py-16 px-4 md:px-6 overflow-hidden font-poppins">
-            <div className="flex flex-col md:flex-row-reverse gap-10 items-start">
+            <div className="flex flex-col md:flex-row-reverse gap-10 items-center">
                 <motion.div
-                    className="w-full md:w-1/2 space-y-6 pt-2"
+                    className="w-full md:w-1/2 space-y-6"
                     initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -21,9 +21,7 @@ function HomeCompetitionDesc() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
                     >
-                        <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Upcoming</h3>
-                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Inter-school Competition</h2>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-600 tracking-tight">Songs of the Homeland, Born Anew</h2>
+                        <h2 className="text-2xl md:text-4xl font-bold tracking-tight">Songs of the Homeland, Born Anew</h2>
                     </motion.div>
                     <motion.p
                         className="text-lg text-gray-700 leading-relaxed"
@@ -33,8 +31,7 @@ function HomeCompetitionDesc() {
                         transition={{ duration: 0.5, delay: 0.1 }}
                     >
                         Join us for a vibrant inter-school competition where young talents breathe
-                         new life into local folk songs through original creations.
-
+                        new life into local folk songs through original creations.
                     </motion.p>
                     <motion.div
                         className="space-y-3 border-l-4 border-primary pl-4 py-2"
@@ -77,11 +74,11 @@ function HomeCompetitionDesc() {
                 >
                     <div className="relative aspect-[1/1] rounded-xl overflow-hidden shadow-xl">
                         <Image
-                            src="/home-content/img-body-2.jpg"
+                            src="/home-content/img-body-2.png"
                             alt="Competition"
                             fill
                             priority
-                            className={"object-cover"}
+                            className="object-cover"
                             sizes="(max-width: 768px) 100vw, 50vw"
                         />
                     </div>

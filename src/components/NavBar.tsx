@@ -40,7 +40,6 @@ const Navbar = () => {
         { name: "Home", href: "/home" },
         { name: "Event", href: "/event" },
         { name: "Competition", href: "/competition" },
-        { name: "Visual Gallery", href: "/visualgallery" },
     ]
 
     const navbarVariants = {
