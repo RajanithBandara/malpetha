@@ -26,7 +26,6 @@ function BeforeEvent() {
 
     useEffect(() => {
         if (imageLoaded) {
-            // Reduced delay for better UX
             setTimeout(() => {
                 setTextPhase(true);
                 setTimeout(() => {
@@ -125,7 +124,7 @@ function BeforeEvent() {
                         className={`space-y-8 flex flex-col justify-center ${splitLayout ? 'order-1 lg:order-2' : 'mt-16'}`}
                     >
                         <div
-                            className="bg-white rounded-3xl p-12 shadow-xl border border-purple-100 relative overflow-hidden">
+                            className="bg-white rounded-3xl p-12 shadow-xl border  relative overflow-hidden">
                             <div className="relative z-10">
                                 <motion.h3
                                     initial={{opacity: 0, x: -30}}
@@ -147,10 +146,10 @@ function BeforeEvent() {
                                         initial={{opacity: 0, y: 30}}
                                         animate={textPhase ? {opacity: 1, y: 0} : {opacity: 0, y: 30}}
                                         transition={{duration: 0.8, delay: 1.2, ease: [0.4, 0.0, 0.2, 1]}}
-                                        className="leading-relaxed text-xl font-medium"
+                                        className="leading-relaxed text-xl "
                                     >
                                         In the days leading up to <span
-                                        className=" font-bold">Ma Nodath Mal Petha</span>, we will share captivating
+                                        className=" font-poppins">Ma Nodath Mal Petha</span>, we will share captivating
                                         folklore from around the globe through our WhatsApp channel with students and
                                         teachers. Discover a different culture&apos;s cherished stories, songs, and
                                         traditions brought to life with engaging background details and cultural
@@ -164,11 +163,11 @@ function BeforeEvent() {
                                         className=" leading-relaxed text-xl"
                                     >
                                         From <span
-                                        className="font-bold px-2 py-1 rounded-lg">mystical European tales</span> to <span
-                                        className="font-bold px-2 py-1 rounded-lg">ancient Asian legends</span>,
+                                        className=" px-2 py-1 rounded-lg">mystical European tales</span> to <span
+                                        className=" px-2 py-1 rounded-lg">ancient Asian legends</span>,
                                         from <span
-                                        className="font-bold px-2 py-1 rounded-lg">African rhythms</span> to <span
-                                        className="font-bold px-2 py-1 rounded-lg">South American myths</span>,
+                                        className=" px-2 py-1 rounded-lg">African rhythms</span> to <span
+                                        className=" px-2 py-1 rounded-lg">South American myths</span>,
                                         you&apos;ll get a taste of the diversity and richness that the world&apos;s folk
                                         heritage has to offer.
                                     </motion.p>
@@ -179,7 +178,7 @@ function BeforeEvent() {
                                         transition={{duration: 0.8, delay: 2, ease: [0.4, 0.0, 0.2, 1]}}
                                         className=" rounded-3xl p-8 border-l-4 relative overflow-hidden"
                                     >
-                                        <p className=" italic text-xl font-semibold leading-relaxed relative z-10">
+                                        <p className=" italic text-xl font-semibold leading-relaxed relative z-10 font-poppins">
                                             &quot;Let these stories set the stage for the magical evening that lies
                                             ahead.&quot;
                                         </p>
