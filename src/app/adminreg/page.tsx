@@ -12,6 +12,7 @@ function AdminReg(){
                 </div>
                 <button type="submit">Register</button>
             </form>
+            <span >Hello</span>
         </div>
     )
 }
