@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "prepare": "husky",
-    "test": "npm run build"
+    "test": "npm run build",
+    "lint-staged": "next lint && next build"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.15.5",
@@ -52,6 +53,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.3.5",
     "husky": "^9.1.7",
+    "pre-commit": "^1.0.10",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"
