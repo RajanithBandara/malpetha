@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 function HomeCompetitionDesc() {
     return (
         <section className="container mx-auto py-16 px-4 md:px-6 overflow-hidden font-poppins">
-            {/* Changed items-start to items-center to vertically center content */}
             <div className="flex flex-col md:flex-row-reverse gap-10 items-center">
                 <motion.div
                     className="w-full md:w-1/2 space-y-6"
