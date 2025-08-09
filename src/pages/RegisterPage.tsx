@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import { toast, Toaster } from "sonner";
+import { useRouter } from 'next/navigation';
 
-// Import components
 import SchoolInfoStep from "@/components/register-components/SchoolInfoStep";
 import StudentsStep from "@/components/register-components/StudentStep";
 import TeachersStep from "@/components/register-components/TeacherStep";
@@ -15,7 +15,6 @@ import ReviewStep from "@/components/register-components/ReviewStep";
 import ProgressBar from "@/components/register-components/ProgressBar";
 import NavigationButtons from "@/components/register-components/NavButtons";
 
-// Import types
 import {FormData, Student, Teacher} from "@/components/register-components/types";
 import ChatBot from "@/components/chatbot-components/ChatBot";
 
@@ -39,7 +38,18 @@ const initialFormData: FormData = {
     review: 'not approved'
 };
 
+// Utility function for input sanitization
+const sanitizeInput = (input: string): string => {
+    if (!input) return '';
+    return input.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+};
+
+// Phone number validation regex
+const PHONE_REGEX = /^0\d{9}$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
 export default function RegisterPage() {
+    const router = useRouter();
     const [sessionId, setSessionId] = useState<string>("");
     const [currentStep, setCurrentStep] = useState(1);
     const [isLoading, setIsLoading] = useState(true);
@@ -50,7 +60,7 @@ export default function RegisterPage() {
 
     const totalSteps = 6;
     const MINIMUM_STUDENTS_REQUIRED = 10;
-    const MINIMUM_TEACHERS_REQUIRED = 1;
+    const MINIMUM_TEACHERS_REQUIRED = 3;
 
     // Initialize session ID and load any saved data
     useEffect(() => {
@@ -70,7 +80,9 @@ export default function RegisterPage() {
     // Fetch saved form data from Redis
     const fetchSavedData = async (id: string) => {
         try {
-            const response = await axios.get(`/api/form-data?sessionId=${id}`);
+            const response = await axios.get(`/api/form-data?sessionId=${id}`, {
+                withCredentials: true
+            });
             if (response.data?.formData) {
                 setFormData(response.data.formData);
             }
@@ -87,6 +99,8 @@ export default function RegisterPage() {
             await axios.post('/api/form-data', {
                 sessionId,
                 formData
+            }, {
+                withCredentials: true
             });
         } catch (error) {
             console.error("Error saving form data:", error);
@@ -94,7 +108,8 @@ export default function RegisterPage() {
     };
 
     const handleChange = (field: keyof FormData, value: string) => {
-        setFormData(prev => ({ ...prev, [field]: value }));
+        const sanitizedValue = sanitizeInput(value);
+        setFormData(prev => ({ ...prev, [field]: sanitizedValue }));
         // Clear error for this field if it exists
         if (errors[field]) {
             setErrors(prev => {
@@ -107,6 +122,9 @@ export default function RegisterPage() {
 
     const handleArrayChange = (field: string, index: number, subField: string | null, value: string) => {
         if (field in formData) {
+            // Sanitize input
+            const sanitizedValue = sanitizeInput(value);
+
             // Create a typed copy of the array
             const arrayField = [...formData[field as keyof FormData]];
 
@@ -118,7 +136,7 @@ export default function RegisterPage() {
                     const currentStudent = students[index] || { name: '', whatsapp: '', grade: '', birthDate: '' };
                     students[index] = {
                         ...currentStudent,
-                        [subField]: value
+                        [subField]: sanitizedValue
                     };
                     setFormData(prev => ({ ...prev, students }));
 
@@ -137,7 +155,7 @@ export default function RegisterPage() {
                     const currentTeacher = teachers[index] || { name: '', whatsapp: '', idNumber: '' };
                     teachers[index] = {
                         ...currentTeacher,
-                        [subField]: value
+                        [subField]: sanitizedValue
                     };
                     setFormData(prev => ({ ...prev, teachers }));
 
@@ -152,7 +170,7 @@ export default function RegisterPage() {
                 }
             } else {
                 // Handle string arrays (singers, instrumentPlayers, etc.)
-                arrayField[index] = value;
+                arrayField[index] = sanitizedValue;
                 setFormData(prev => ({ ...prev, [field]: arrayField }));
 
                 // Clear field-related errors
@@ -174,11 +192,21 @@ export default function RegisterPage() {
             case 1: // School Info validation
                 if (!formData.schoolName.trim()) newErrors.schoolName = "School name is required";
                 if (!formData.schoolPhone.trim()) newErrors.schoolPhone = "School phone is required";
+                if (!PHONE_REGEX.test(formData.schoolPhone)) {
+                    newErrors.schoolPhone = "Phone number must be 10 digits and start with 0";
+                }
                 if (!formData.principalPhone.trim()) newErrors.principalPhone = "Principal's phone is required";
+                if (!PHONE_REGEX.test(formData.principalPhone)) {
+                    newErrors.principalPhone = "Phone number must be 10 digits and start with 0";
+                }
+                if (!formData.micPhone.trim()) newErrors.micPhone = "Mic phone is required";
+                if (!PHONE_REGEX.test(formData.micPhone)) {
+                    newErrors.micPhone = "Phone number must be 10 digits and start with 0";
+                }
                 if (!formData.province.trim()) newErrors.province = "Province is required";
                 if (!formData.emailAdress.trim()) {
                     newErrors.emailAdress = "Email address is required";
-                } else if (!/^\S+@\S+\.\S+$/.test(formData.emailAdress)) {
+                } else if (!EMAIL_REGEX.test(formData.emailAdress)) {
                     newErrors.emailAdress = "Please enter a valid email address";
                 }
                 break;
@@ -190,6 +218,23 @@ export default function RegisterPage() {
                 if (validStudents.length < MINIMUM_STUDENTS_REQUIRED) {
                     newErrors.students = `At least ${MINIMUM_STUDENTS_REQUIRED} students are required`;
                 }
+
+                // Check each student's data
+                formData.students.forEach((student) => {
+                    if (student && student.name && student.name.trim() !== '') {
+                        // Validate grade
+                        if (student.grade) {
+                            const grade = parseInt(student.grade);
+                            if (isNaN(grade) || grade < 10 || grade > 13) {
+                                newErrors.students = "Student grade must be between 10 and 13";
+                            }
+                        }
+
+                        if (student.whatsapp && !PHONE_REGEX.test(student.whatsapp)) {
+                            newErrors.students = "Student WhatsApp numbers must be 10 digits and start with 0";
+                        }
+                    }
+                });
                 break;
 
             case 3: // Teachers validation
@@ -199,12 +244,21 @@ export default function RegisterPage() {
                 if (validTeachers.length < MINIMUM_TEACHERS_REQUIRED) {
                     newErrors.teachers = `At least ${MINIMUM_TEACHERS_REQUIRED} teacher is required`;
                 }
+
+                // Check each teacher's data
+                formData.teachers.forEach((teacher) => {
+                    if (teacher && teacher.name && teacher.name.trim() !== '') {
+                        if (teacher.whatsapp && !PHONE_REGEX.test(teacher.whatsapp)) {
+                            newErrors.teachers = "Teacher WhatsApp numbers must be 10 digits and start with 0";
+                        }
+                    }
+                });
                 break;
 
             case 4: // Singers validation
                 const validSingers = formData.singers.filter(singer => singer && singer.trim() !== '');
-                if (validSingers.length === 0) {
-                    newErrors.singers = "At least one singer is required";
+                if (validSingers.length < 8) {
+                    newErrors.singers = "At least 8 singers are required";
                 }
                 break;
 
@@ -215,12 +269,18 @@ export default function RegisterPage() {
                 const validTeacherPlayers = formData.teacherInstrumentPlayers.filter(player =>
                     player && player.trim() !== ''
                 );
-                if (validStudentPlayers.length === 0 && validTeacherPlayers.length === 0) {
-                    newErrors.instrumentPlayers = "At least one instrument player (student or teacher) is required";
+                if ((validStudentPlayers.length + validTeacherPlayers.length) < 2) {
+                    newErrors.instrumentPlayers = "At least two instrument players (students or teachers) are required";
                 }
+
+                // Validate coaching teachers phone numbers
+                formData.coachingTeacherswhatsappNumber.forEach((number) => {
+                    if (number && number.trim() !== '' && !PHONE_REGEX.test(number)) {
+                        newErrors.coachingTeacherswhatsappNumber = "Coaching teacher WhatsApp numbers must be 10 digits and start with 0";
+                    }
+                });
                 break;
 
-            // No validation for review step
             default:
                 break;
         }
@@ -235,11 +295,21 @@ export default function RegisterPage() {
         // School info validation
         if (!formData.schoolName.trim()) newErrors.schoolName = "School name is required";
         if (!formData.schoolPhone.trim()) newErrors.schoolPhone = "School phone is required";
+        if (!PHONE_REGEX.test(formData.schoolPhone)) {
+            newErrors.schoolPhone = "Phone number must be 10 digits and start with 0";
+        }
         if (!formData.principalPhone.trim()) newErrors.principalPhone = "Principal's phone is required";
+        if (!PHONE_REGEX.test(formData.principalPhone)) {
+            newErrors.principalPhone = "Phone number must be 10 digits and start with 0";
+        }
+        if (!formData.micPhone.trim()) newErrors.micPhone = "Mic phone is required";
+        if (!PHONE_REGEX.test(formData.micPhone)) {
+            newErrors.micPhone = "Phone number must be 10 digits and start with 0";
+        }
         if (!formData.province.trim()) newErrors.province = "Province is required";
         if (!formData.emailAdress.trim()) {
             newErrors.emailAdress = "Email address is required";
-        } else if (!/^\S+@\S+\.\S+$/.test(formData.emailAdress)) {
+        } else if (!EMAIL_REGEX.test(formData.emailAdress)) {
             newErrors.emailAdress = "Please enter a valid email address";
         }
 
@@ -294,7 +364,6 @@ export default function RegisterPage() {
                 setShowValidationErrors(true);
 
                 // Show toast with specific error information
-                Object.values(errors).join('\n• ');
                 toast.error(
                     <div>
                         <p className="font-bold">Please fix the following issues:</p>
@@ -329,7 +398,6 @@ export default function RegisterPage() {
         // Validate entire form before submission
         if (!validateFullForm()) {
             setShowValidationErrors(true);
-            Object.values(errors);
             toast.error(
                 <div>
                     <p className="font-bold">Please fix these issues before submitting:</p>
@@ -357,15 +425,20 @@ export default function RegisterPage() {
             await axios.post('/api/submit-form', {
                 sessionId,
                 formData
+            }, {
+                withCredentials: true
             });
 
             // Clear Redis data after successful submission
-            await axios.delete(`/api/form-data?sessionId=${sessionId}`);
+            await axios.delete(`/api/form-data?sessionId=${sessionId}`, {
+                withCredentials: true
+            });
             localStorage.removeItem("formSessionId");
 
             toast.success("Registration submitted successfully!");
 
-            window.location.href = "/registration-success";
+            // Use router for safer navigation
+            router.push('/registration-success');
         } catch (error) {
             console.error("Error submitting form:", error);
             toast.error("There was an error submitting your registration. Please try again.");
@@ -378,7 +451,7 @@ export default function RegisterPage() {
     const getFirstStepWithError = (): number => {
         // School info validation (Step 1)
         if (errors.schoolName || errors.schoolPhone || errors.principalPhone ||
-            errors.province || errors.emailAdress) {
+            errors.micPhone || errors.province || errors.emailAdress) {
             return 1;
         }
 
@@ -398,7 +471,7 @@ export default function RegisterPage() {
         }
 
         // Instruments validation (Step 5)
-        if (errors.instrumentPlayers) {
+        if (errors.instrumentPlayers || errors.coachingTeacherswhatsappNumber) {
             return 5;
         }
 
