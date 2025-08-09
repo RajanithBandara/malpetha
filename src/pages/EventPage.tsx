@@ -9,6 +9,7 @@ import EventPageAbout from "@/components/event-components/EventPageAbout";
 import EventPageTimeline from "@/components/event-components/EventPageTimeline";
 import EventPageRegister from "@/components/event-components/EventPageRegister";
 import BeforeEvent from "@/components/event-components/BeforeEvent";
+import AfterEvent from "@/components/event-components/AfterEvent";
 
 const sectionVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
@@ -63,6 +64,10 @@ export default function EventPage() {
 
             <AnimatedSection delay={0.3}>
                 <BeforeEvent/>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.3}>
+                <AfterEvent/>
             </AnimatedSection>
 
             <AnimatedSection delay={0.4}>
