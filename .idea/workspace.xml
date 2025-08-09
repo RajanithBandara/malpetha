@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b6191057-f72a-49eb-85e7-d623abb487f8" name="Changes" comment="home page component changes done">
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RajanithBandara&quot;
+  }
+}</component>
+  <component name="GithubProjectSettings">
+    <option name="branchProtectionPatterns">
+      <list>
+        <option value="master" />
+      </list>
+    </option>
+  </component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RajanithBandara/malpetha.git&quot;,
+    &quot;accountId&quot;: &quot;1b0cb7a7-03bf-47d9-9075-f7e8d11d818e&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="2zPJ85zaqjQ4vA2fcVIhAYMVBrA" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "updates",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/React/ma-nodath-malpetha/malpetha/public/home-content",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.Next.js: server-side.executor": "Run",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "D:\\React\\ma-nodath-malpetha\\malpetha\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\public\home-content" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\public\carousel" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\public" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\src\app" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\src\app\admin\dashboard" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\src" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\src\app\admin" />
+      <recent name="D:\React\ma-nodath-malpetha\malpetha\src\app\adminreg" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-e03c56caf84a-JavaScript-WS-252.23892.411" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b6191057-f72a-49eb-85e7-d623abb487f8" name="Changes" comment="" />
+      <created>1751626612840</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1751626612840</updated>
+      <workItem from="1751626614893" duration="3462000" />
+      <workItem from="1751696949868" duration="4019000" />
+      <workItem from="1751784837879" duration="724000" />
+      <workItem from="1751876532494" duration="5770000" />
+      <workItem from="1751951648949" duration="6602000" />
+      <workItem from="1751959783395" duration="4657000" />
+      <workItem from="1751982597078" duration="6263000" />
+      <workItem from="1752033937211" duration="8640000" />
+      <workItem from="1752053633620" duration="6225000" />
+      <workItem from="1752147572777" duration="3099000" />
+      <workItem from="1752209250595" duration="8390000" />
+      <workItem from="1752230495635" duration="4857000" />
+      <workItem from="1752317575208" duration="5330000" />
+      <workItem from="1752341797063" duration="9733000" />
+      <workItem from="1752464730091" duration="12211000" />
+      <workItem from="1752486895987" duration="12014000" />
+      <workItem from="1752591806468" duration="3476000" />
+      <workItem from="1752743993049" duration="910000" />
+      <workItem from="1752898072570" duration="608000" />
+      <workItem from="1752899544234" duration="5392000" />
+      <workItem from="1752994830904" duration="13356000" />
+      <workItem from="1753033313011" duration="1038000" />
+      <workItem from="1753078763620" duration="5813000" />
+      <workItem from="1753244683869" duration="30000" />
+      <workItem from="1753262595615" duration="1867000" />
+      <workItem from="1753331471587" duration="6179000" />
+      <workItem from="1753567833384" duration="3169000" />
+      <workItem from="1753674389495" duration="1485000" />
+      <workItem from="1753675926466" duration="17000" />
+      <workItem from="1753760698691" duration="6729000" />
+      <workItem from="1753769794065" duration="607000" />
+      <workItem from="1753793728467" duration="1274000" />
+      <workItem from="1753848827654" duration="1487000" />
+      <workItem from="1754127742578" duration="5481000" />
+      <workItem from="1754201335065" duration="5331000" />
+      <workItem from="1754459602334" duration="4852000" />
+      <workItem from="1754630336908" duration="15677000" />
+      <workItem from="1754683063394" duration="3897000" />
+      <workItem from="1754713906799" duration="8695000" />
+    </task>
+    <task id="LOCAL-00011" summary="add paths">
+      <option name="closed" value="true" />
+      <created>1751957095919</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1751957095919</updated>
+    </task>
+    <task id="LOCAL-00012" summary="ui changes">
+      <option name="closed" value="true" />
+      <created>1751959409131</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1751959409131</updated>
+    </task>
+    <task id="LOCAL-00013" summary="ui changes">
+      <option name="closed" value="true" />
+      <created>1751967576512</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1751967576512</updated>
+    </task>
+    <task id="LOCAL-00014" summary="ui changes">
+      <option name="closed" value="true" />
+      <created>1751967807992</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1751967807992</updated>
+    </task>
+    <task id="LOCAL-00015" summary="ui changes">
+      <option name="closed" value="true" />
+      <created>1751969001390</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1751969001391</updated>
+    </task>
+    <task id="LOCAL-00016" summary="changes of the structural">
+      <option name="closed" value="true" />
+      <created>1752041400306</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1752041400306</updated>
+    </task>
+    <task id="LOCAL-00017" summary="changes of the structural">
+      <option name="closed" value="true" />
+      <created>1752041861820</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1752041861820</updated>
+    </task>
+    <task id="LOCAL-00018" summary="changes of the structural">
+      <option name="closed" value="true" />
+      <created>1752056438740</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1752056438740</updated>
+    </task>
+    <task id="LOCAL-00019" summary="changes of the structural">
+      <option name="closed" value="true" />
+      <created>1752056690376</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1752056690376</updated>
+    </task>
+    <task id="LOCAL-00020" summary="login and authentication done with firebase">
+      <option name="closed" value="true" />
+      <created>1752213373186</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1752213373186</updated>
+    </task>
+    <task id="LOCAL-00021" summary="login and authentication done with firebase">
+      <option name="closed" value="true" />
+      <created>1752213451020</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1752213451020</updated>
+    </task>
+    <task id="LOCAL-00022" summary="admin and login authentication things done">
+      <option name="closed" value="true" />
+      <created>1752229929904</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1752229929904</updated>
+    </task>
+    <task id="LOCAL-00023" summary="admin and login authentication things done">
+      <option name="closed" value="true" />
+      <created>1752231263159</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1752231263159</updated>
+    </task>
+    <task id="LOCAL-00024" summary="admin and login authentication things done">
+      <option name="closed" value="true" />
+      <created>1752317856338</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1752317856338</updated>
+    </task>
+    <task id="LOCAL-00025" summary="admin and login authentication things done">
+      <option name="closed" value="true" />
+      <created>1752318176560</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1752318176560</updated>
+    </task>
+    <task id="LOCAL-00026" summary="admin and login authentication things done">
+      <option name="closed" value="true" />
+      <created>1752319818947</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1752319818947</updated>
+    </task>
+    <task id="LOCAL-00027" summary="bug fixes">
+      <option name="closed" value="true" />
+      <created>1752335657345</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1752335657345</updated>
+    </task>
+    <task id="LOCAL-00028" summary="bug fixes and loading ui changes">
+      <option name="closed" value="true" />
+      <created>1752344159859</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1752344159859</updated>
+    </task>
+    <task id="LOCAL-00029" summary="registration form data done,">
+      <option name="closed" value="true" />
+      <created>1752470967805</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1752470967805</updated>
+    </task>
+    <task id="LOCAL-00030" summary="registration form data done,">
+      <option name="closed" value="true" />
+      <created>1752471908088</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1752471908088</updated>
+    </task>
+    <task id="LOCAL-00031" summary="registration form data done,">
+      <option name="closed" value="true" />
+      <created>1752477571409</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1752477571409</updated>
+    </task>
+    <task id="LOCAL-00032" summary="registration form data done,">
+      <option name="closed" value="true" />
+      <created>1752488096418</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1752488096418</updated>
+    </task>
+    <task id="LOCAL-00033" summary="registration form data done,">
+      <option name="closed" value="true" />
+      <created>1752568819876</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1752568819876</updated>
+    </task>
+    <task id="LOCAL-00034" summary="registration form data done">
+      <option name="closed" value="true" />
+      <created>1752573794887</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1752573794887</updated>
+    </task>
+    <task id="LOCAL-00035" summary="registration form data done">
+      <option name="closed" value="true" />
+      <created>1752902035742</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1752902035742</updated>
+    </task>
+    <task id="LOCAL-00036" summary="registration form data done">
+      <option name="closed" value="true" />
+      <created>1752919415184</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1752919415184</updated>
+    </task>
+    <task id="LOCAL-00037" summary="font changed to poppins">
+      <option name="closed" value="true" />
+      <created>1752997078015</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1752997078015</updated>
+    </task>
+    <task id="LOCAL-00038" summary="nav bar adjustments done">
+      <option name="closed" value="true" />
+      <created>1752998815826</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1752998815826</updated>
+    </task>
+    <task id="LOCAL-00039" summary="reg form adjustments done">
+      <option name="closed" value="true" />
+      <created>1753079009090</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1753079009090</updated>
+    </task>
+    <task id="LOCAL-00040" summary="reg form adjustments done">
+      <option name="closed" value="true" />
+      <created>1753167954671</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1753167954671</updated>
+    </task>
+    <task id="LOCAL-00041" summary="footer done">
+      <option name="closed" value="true" />
+      <created>1753178306208</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1753178306208</updated>
+    </task>
+    <task id="LOCAL-00042" summary="footer done">
+      <option name="closed" value="true" />
+      <created>1753263914408</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1753263914408</updated>
+    </task>
+    <task id="LOCAL-00043" summary="footer done">
+      <option name="closed" value="true" />
+      <created>1753335513688</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1753335513688</updated>
+    </task>
+    <task id="LOCAL-00044" summary="edited done">
+      <option name="closed" value="true" />
+      <created>1753349582536</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1753349582536</updated>
+    </task>
+    <task id="LOCAL-00045" summary="ui changes done">
+      <option name="closed" value="true" />
+      <created>1753569050595</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1753569050595</updated>
+    </task>
+    <task id="LOCAL-00046" summary="ui changes done">
+      <option name="closed" value="true" />
+      <created>1753569565987</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1753569565987</updated>
+    </task>
+    <task id="LOCAL-00047" summary="ui changes done">
+      <option name="closed" value="true" />
+      <created>1753765322319</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1753765322319</updated>
+    </task>
+    <task id="LOCAL-00048" summary="ui changes done">
+      <option name="closed" value="true" />
+      <created>1753794255258</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1753794255258</updated>
+    </task>
+    <task id="LOCAL-00049" summary="ui changes done">
+      <option name="closed" value="true" />
+      <created>1753849352377</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1753849352377</updated>
+    </task>
+    <task id="LOCAL-00050" summary="reg blocked">
+      <option name="closed" value="true" />
+      <created>1754201429774</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1754201429775</updated>
+    </task>
+    <task id="LOCAL-00051" summary="reg blocked">
+      <option name="closed" value="true" />
+      <created>1754227969942</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1754227969942</updated>
+    </task>
+    <task id="LOCAL-00052" summary="few validation changes done">
+      <option name="closed" value="true" />
+      <created>1754560827267</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1754560827268</updated>
+    </task>
+    <task id="LOCAL-00053" summary="few validation changes done">
+      <option name="closed" value="true" />
+      <created>1754560978266</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1754560978266</updated>
+    </task>
+    <task id="LOCAL-00054" summary="just change">
+      <option name="closed" value="true" />
+      <created>1754630988821</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1754630988821</updated>
+    </task>
+    <task id="LOCAL-00055" summary="just change">
+      <option name="closed" value="true" />
+      <created>1754631487454</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1754631487454</updated>
+    </task>
+    <task id="LOCAL-00056" summary="just change">
+      <option name="closed" value="true" />
+      <created>1754631883833</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1754631883833</updated>
+    </task>
+    <task id="LOCAL-00057" summary="just change">
+      <option name="closed" value="true" />
+      <created>1754683874044</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1754683874044</updated>
+    </task>
+    <task id="LOCAL-00058" summary="home page component changes done">
+      <option name="closed" value="true" />
+      <created>1754724717537</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1754724717537</updated>
+    </task>
+    <task id="LOCAL-00059" summary="home page component changes done">
+      <option name="closed" value="true" />
+      <created>1754741336434</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1754741336435</updated>
+    </task>
+    <option name="localTasksCounter" value="60" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="changes" />
+    <MESSAGE value="changes done" />
+    <MESSAGE value="add paths" />
+    <MESSAGE value="ui changes" />
+    <MESSAGE value="changes of the structural" />
+    <MESSAGE value="login and authentication done with firebase" />
+    <MESSAGE value="admin and login authentication things done" />
+    <MESSAGE value="bug fixes" />
+    <MESSAGE value="bug fixes and loading ui changes" />
+    <MESSAGE value="registration form data done," />
+    <MESSAGE value="registration form data done" />
+    <MESSAGE value="font changed to poppins" />
+    <MESSAGE value="nav bar adjustments done" />
+    <MESSAGE value="reg form adjustments done" />
+    <MESSAGE value="footer done" />
+    <MESSAGE value="edited done" />
+    <MESSAGE value="ui changes done" />
+    <MESSAGE value="reg blocked" />
+    <MESSAGE value="few validation changes done" />
+    <MESSAGE value="just change" />
+    <MESSAGE value="home page component changes done" />
+    <option name="LAST_COMMIT_MESSAGE" value="home page component changes done" />
+  </component>
+</project>
