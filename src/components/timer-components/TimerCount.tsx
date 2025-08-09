@@ -37,7 +37,6 @@ function TimerCount({ targetDate, redirectUrl = '/register' }: TimerCountProps) 
 
         calculateTimeLeft();
 
-        // Set up interval to update the countdown
         const timer = setInterval(calculateTimeLeft, 1000);
 
         // Redirect when timer expires

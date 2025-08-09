@@ -4,7 +4,6 @@ import React from 'react';
 import { FormGroupProps } from './types';
 
 const FormGroup: React.FC<FormGroupProps> = ({ title, field, count, formData, handleArrayChange, icon }) => {
-    // Simplified color scheme for black and white
     const colorClasses = {
         purple: 'from-gray-50 to-white border-gray-200 focus:ring-black',
         indigo: 'from-gray-50 to-white border-gray-200 focus:ring-black',
@@ -12,7 +11,6 @@ const FormGroup: React.FC<FormGroupProps> = ({ title, field, count, formData, ha
         cyan: 'from-gray-50 to-white border-gray-200 focus:ring-black'
     };
 
-    // Use a generic color scheme
     const colorScheme = 'purple';
 
     return (
