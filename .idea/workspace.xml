@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b6191057-f72a-49eb-85e7-d623abb487f8" name="Changes" comment="home page component changes done">
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-    </list>
+    <list default="true" id="b6191057-f72a-49eb-85e7-d623abb487f8" name="Changes" comment="home page component changes done" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -153,7 +150,7 @@
       <workItem from="1754459602334" duration="4852000" />
       <workItem from="1754630336908" duration="15677000" />
       <workItem from="1754683063394" duration="3897000" />
-      <workItem from="1754713906799" duration="8695000" />
+      <workItem from="1754713906799" duration="9014000" />
     </task>
     <task id="LOCAL-00011" summary="add paths">
       <option name="closed" value="true" />

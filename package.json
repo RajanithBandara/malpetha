@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "prepare": "husky install",
-    "test": "npm run build"
+    "prepare": "husky",
+    "test": "npm run build",
+    "lint-staged": "next lint && next build"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.15.5",
