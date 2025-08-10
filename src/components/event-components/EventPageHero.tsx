@@ -7,7 +7,7 @@ function EventPageHero() {
     const [imageLoaded, setImageLoaded] = useState(false);
 
     return (
-        <div className="p-10">
+        <div>
             <section className="relative w-full max-w-[1200px] mx-auto">
                 <div className="aspect-[16/9] relative rounded-3xl overflow-hidden shadow-xl">
                     {!imageLoaded && (

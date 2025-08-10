@@ -5,7 +5,6 @@ import { motion, useAnimation, Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { ReactNode } from "react";
 import EventPageHero from "@/components/event-components/EventPageHero";
-import EventPageAbout from "@/components/event-components/EventPageAbout";
 import EventPageTimeline from "@/components/event-components/EventPageTimeline";
 import BeforeEvent from "@/components/event-components/BeforeEvent";
 import AfterEvent from "@/components/event-components/AfterEvent";
@@ -52,13 +51,8 @@ export default function EventPage() {
     return (
         <div className="scroll-smooth">
 
-
             <AnimatedSection>
                 <EventPageHero />
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.2}>
-                <EventPageAbout />
             </AnimatedSection>
 
             <AnimatedSection delay={0.3}>
