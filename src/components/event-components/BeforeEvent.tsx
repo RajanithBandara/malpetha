@@ -62,23 +62,7 @@ function BeforeEvent() {
                 animate={controls}
                 className="relative max-w-7xl mx-auto"
             >
-                <div className="text-center mb-20">
-                    <motion.h2
-                        className="text-5xl md:text-7xl font-bold mb-6 relative"
-                    >
-                        Before the Curtain Unfolds
-
-                    </motion.h2>
-
-                    <motion.p
-                        initial={{opacity: 0, y: 20}}
-                        animate={inView ? {opacity: 1, y: 0} : {opacity: 0, y: 20}}
-                        transition={{duration: 0.8, delay: 1.5}}
-                        className="text-xl font-light max-w-2xl mx-auto"
-                    >
-                        Journey into a world of cultural wonders and timeless stories
-                    </motion.p>
-                </div>
+                
 
                 <div
                     className={`grid transition-all duration-1000 ${splitLayout ? 'grid-cols-1 lg:grid-cols-2 gap-20' : 'grid-cols-1 gap-0'} items-stretch min-h-[800px]`}>
@@ -132,13 +116,8 @@ function BeforeEvent() {
                                     transition={{duration: 1, delay: 0.3, ease: [0.4, 0.0, 0.2, 1]}}
                                     className="text-4xl md:text-5xl font-bold mb-8"
                                 >
-                                    Ma Nodath Mal Petha
-                                    <motion.div
-                                        initial={{width: 0}}
-                                        animate={textPhase ? {width: '70%'} : {width: 0}}
-                                        transition={{duration: 1.2, delay: 0.8, ease: [0.4, 0.0, 0.2, 1]}}
-                                        className="h-1 bg-purple-600 mt-3 rounded-full"
-                                    />
+                                     Before the Curtain Unfolds
+                                    
                                 </motion.h3>
 
                                 <div className="space-y-8">
