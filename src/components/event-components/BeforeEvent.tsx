@@ -21,7 +21,7 @@ function BeforeEvent() {
     return (
         <section
             ref={ref}
-            className="relative px-4 sm:px-6 md:px-12 lg:px-20 bg-white overflow-hidden py-8 md:py-16"
+            className="relative px-4 sm:px-6 md:px-12 lg:px-20 bg-white overflow-hidden py-8 md:py-16 font-poppins"
         >
             <div className="absolute inset-0 opacity-5 pointer-events-none">
                 <div className="absolute top-1/4 left-1/4 w-32 md:w-48 h-32 md:h-48 bg-black rounded-full blur-3xl"></div>

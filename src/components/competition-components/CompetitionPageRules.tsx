@@ -27,7 +27,7 @@ function CompetitionPageRules() {
     };
 
     return (
-        <section className="py-16 px-6 md:px-10 bg-white">
+        <section className="py-16 px-6 md:px-10 bg-white font-poppins">
             <motion.div
                 className="max-w-4xl mx-auto space-y-8"
                 initial="hidden"

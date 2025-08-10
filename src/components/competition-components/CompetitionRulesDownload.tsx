@@ -8,7 +8,7 @@ function CompetitionRulesDownload() {
 
     return (
         <motion.div
-            className="flex flex-col items-center justify-center p-6 bg-gray-50 rounded-xl"
+            className="flex flex-col items-center justify-center p-6 bg-gray-50 rounded-xl font-poppins"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}

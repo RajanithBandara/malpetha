@@ -56,7 +56,7 @@ function TimerCount({ targetDate, redirectUrl = '/register' }: TimerCountProps) 
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white p-4">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white p-4 font-poppins">
             <div className="border border-gray-800 rounded-xl p-10 max-w-xl w-full text-center bg-black shadow-2xl">
                 <h1 className="text-4xl font-bold mb-12 tracking-tight">
                     {isExpired ? "REGISTRATION OPEN" : "REGISTRATION OPENING SOON"}
