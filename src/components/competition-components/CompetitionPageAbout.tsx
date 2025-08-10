@@ -39,54 +39,6 @@ function CompetitionPageAbout() {
                             Winners will not be announced on the day of the competition itself, but rather during
                             the &apos;Ma Nodath Mal Petha&apos; main event adding to the anticipation and excitement.
                         </p>
-
-                        <motion.div
-                            className="max-w-4xl mx-auto grid md:grid-cols-3 gap-6 mt-12"
-                            initial="hidden"
-                            animate={isInView ? "visible" : "hidden"}
-                            variants={{
-                                hidden: {opacity: 0},
-                                visible: {
-                                    opacity: 1,
-                                    transition: {staggerChildren: 0.2}
-                                }
-                            }}
-                        >
-                            {[
-                                {
-                                    icon: "🎭",
-                                    title: "Cultural Expression",
-                                    desc: "Preserve and reimagine Sri Lanka's folk music traditions through creative performance"
-                                },
-                                {
-                                    icon: "🎵",
-                                    title: "Musical Innovation",
-                                    desc: "Create new compositions that honor traditional melodies while bringing fresh perspectives"
-                                },
-                                {
-                                    icon: "🤝",
-                                    title: "Collaborative Spirit",
-                                    desc: "Foster teamwork and shared cultural appreciation through group performance"
-                                }
-                            ].map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    className="bg-white p-6 rounded-xl border border-gray-200 shadow-md hover:shadow-lg transition-shadow"
-                                    variants={{
-                                        hidden: {opacity: 0, y: 20},
-                                        visible: {
-                                            opacity: 1,
-                                            y: 0,
-                                            transition: {duration: 0.5}
-                                        }
-                                    }}
-                                >
-                                    <div className="text-4xl mb-4 opacity-80">{item.icon}</div>
-                                    <h3 className="font-semibold text-gray-900 text-xl mb-2">{item.title}</h3>
-                                    <p className="text-gray-600">{item.desc}</p>
-                                </motion.div>
-                            ))}
-                        </motion.div>
                     </motion.div>
                 </motion.div>
             </section>
