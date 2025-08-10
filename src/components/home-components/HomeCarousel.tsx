@@ -44,7 +44,7 @@ export default function HomeCarousel() {
                 <Carousel
                     className="w-full"
                     orientation="horizontal"
-                    plugins={[Autoplay({ delay: 5000 })]}
+                    plugins={[Autoplay({ delay: 8000 })]}
                     opts={{ loop: true }}
                     setApi={setApi}
                 >
