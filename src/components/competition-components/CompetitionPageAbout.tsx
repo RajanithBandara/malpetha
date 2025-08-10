@@ -11,7 +11,7 @@ function CompetitionPageAbout() {
         <div className="scroll-smooth p-2 sm:p-8 font-poppins">
             <section
                 ref={sectionRef}
-                className="py-16 px-6 md:px-20 rounded-4xl bg-white"
+                className=" px-6 md:px-20 rounded-4xl bg-white"
             >
                 <motion.div
                     initial={{opacity: 0}}

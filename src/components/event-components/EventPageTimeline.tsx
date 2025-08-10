@@ -75,6 +75,8 @@ function EventPageTimeline() {
                 </div>
                 <p className="text-xs text-gray-500 italic mt-2">Event concludes at 4:00 PM</p>
             </motion.div>
+            <br/>
+            <br/>
         </section>
     );
 }
