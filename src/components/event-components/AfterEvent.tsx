@@ -62,8 +62,8 @@ function AfterEvent() {
                                     className="absolute inset-0 rounded-xl md:rounded-3xl bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
                                     <div
                                         className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 right-4 sm:right-8 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                        <h4 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3">Lasting Memories Created</h4>
-                                        <p className="text-sm sm:text-base md:text-lg opacity-95 font-medium">The impact of our cultural exchange continues to flourish</p>
+                                        <h4 className="text-lg sm:text-xl font-bold mb-1 sm:mb-2">When Distant Melodies Bloom </h4>
+                                        <p className="text-xs sm:text-sm opacity-90 font-medium">An Evening Where Foreign Folk Songs Come Alive </p>
                                     </div>
                                 </div>
 
@@ -95,9 +95,13 @@ function AfterEvent() {
                                             Each song will be introduced with engaging background stories and cultural context, offering insight into its origins, history, and significance. This combination of music, translation, and storytelling allows audiences to understand the emotions, narratives, and heritage behind every melody without losing the charm of the original performance.
                                         </span>
 
-                                        <span className="block mt-2 md:mt-4">
-                                            Whether you are passionate about world music, fascinated by global cultures, or simply seeking an evening of inspiration, we invite you to journey across borders through song, story, and shared humanity.
-                                        </span>
+                                         <div
+                                        className="rounded-xl md:rounded-3xl p-4 md:p-6 border-l-4 relative overflow-hidden transition-all duration-300 hover:bg-gray-50"
+                                    >
+                                        <p className="italic text-base md:text-lg font-semibold leading-relaxed relative z-10 font-poppins">
+                                            &quot;Whether you love world music, enjoy global cultures, or seek inspiration, join us on a journey across borders through song, story, and shared humanity. &quot;
+                                        </p>
+                                    </div>
                                     </p>
                                 </div>
                             </div>
