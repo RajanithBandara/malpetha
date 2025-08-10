@@ -7,7 +7,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isLoggedIn, setIsLoggedIn] = useState(false)
 
     useEffect(() => {
-        // Check cookie or localStorage
         setIsLoggedIn(!!document.cookie.includes("token"))
     }, [])
 
