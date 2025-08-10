@@ -13,10 +13,9 @@ function BeforeEvent() {
     useEffect(() => {
         if (inView) {
             controls.start('visible');
-            // Directly set the final layout state after a delay
             setTimeout(() => {
                 setSplitLayout(true);
-            }, 300);
+            }, 50);
         }
     }, [controls, inView]);
     return (
@@ -39,7 +38,6 @@ function BeforeEvent() {
                         splitLayout ? 'grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-20' : 'grid-cols-1 gap-8'
                     } items-center min-h-[auto] md:min-h-[600px]`}>
 
-                    {/* Image Section - Always on top for mobile */}
                     <div
                         className={`relative group flex justify-center ${
                             splitLayout ? 'order-1 lg:order-1' : 'mx-auto max-w-2xl'
