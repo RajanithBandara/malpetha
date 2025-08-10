@@ -207,9 +207,6 @@ function AfterEvent() {
                     }
                 }
 
-                .animate-shimmer {
-                    animation: shimmer 2s infinite;
-                }
             `}</style>
         </section>
     );
