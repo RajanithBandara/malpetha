@@ -16,7 +16,7 @@ function EventPageTimeline() {
     ];
 
     return (
-        <section ref={ref} className="px-4 md:px-8 bg-white font-poppins">
+        <section ref={ref} className="px-4 py-12 md:py-0 md:px-8 bg-white font-poppins">
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
@@ -75,6 +75,8 @@ function EventPageTimeline() {
                 </div>
                 <p className="text-xs text-gray-500 italic mt-2">Event concludes at 4:00 PM</p>
             </motion.div>
+            <br/>
+            <br/>
         </section>
     );
 }
