@@ -79,7 +79,7 @@ function BeforeEvent() {
                                 </div>
                             )}
 
-                            <div className="relative" style={{aspectRatio: '0.6665'}}>
+                            <div className="relative" style={{aspectRatio: '1.5555'}}>
                                 <Image
                                     src="/event-content/event-1.jpg"
                                     alt="Cultural celebration with diverse folklore and traditions"

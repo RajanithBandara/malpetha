@@ -1,0 +1,85 @@
+'use client';
+
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/carddefault";
+import {Separator} from "@/components/ui/separator";
+import {motion} from "framer-motion";
+
+function CompetitionPageRules() {
+    const containerVariants = {
+        hidden: {opacity: 0},
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: {opacity: 0, y: 20},
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.5
+            }
+        }
+    };
+
+    return (
+        <section className="py-16 px-6 md:px-10 bg-white">
+            <motion.div
+                className="max-w-4xl mx-auto space-y-8"
+                initial="hidden"
+                animate="visible"
+                variants={containerVariants}
+            >
+                <motion.div variants={itemVariants} className="text-center">
+                    <h1 className="text-4xl md:text-5xl font-bold mb-4">Rules & Regulations</h1>
+                    <p className="text-gray-600 max-w-2xl mx-auto">
+                        Please read all competition guidelines carefully before participating
+                    </p>
+                </motion.div>
+
+                <Card className="border-2 border-gray-200 shadow-md">
+                    <CardHeader>
+                        <CardTitle className="text-2xl font-bold">Competition Guidelines</CardTitle>
+                        <CardDescription>All participants must adhere to these rules</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <motion.ol variants={containerVariants} className="space-y-6 list-decimal ml-6">
+                            {[
+                                "This competition will be a group singing competition. Unlike most other competitions held in the country, here we allow participation without dividing groups strictly as \"boys,\" \"girls,\" or \"mixed.\" Accordingly, groups from boys' schools, groups from girls' schools, as well as mixed groups formed from co-educational schools may all compete together. All participants must be students from Grades 10 to 13. Students who have failed the G.C.E. Ordinary Level examination and are therefore not yet eligible to enter the Advanced Level classes, but who have not left school, as well as students who are sitting the Advanced Level examination for the second time but have not left school, are eligible to participate. (Additionally, students who have recently received their G.C.E. O/L results but have not yet entered the A/L class are also eligible.)",
+                                "For their group performance, students must select from the following categories of folk songs only: Keli Gee, Del Gee & Ketha Ha Bandi Gee",
+                                "The item presented by the students must be a *new creation* based on melodies belonging to the above-mentioned folk song traditions.",
+                                "In composing the lyrics for their creation, students must ensure that the content does not promote or convey ideas related to ethnicity, religion, caste differences, or narrow political opinions. The lyrics must be appropriate for school students.",
+                                "Students may incorporate expressive movements, provided they do not interfere with the singing.",
+                                "They may also use appropriate group singing techniques to add variety, provided these do not harm the quality of the singing.",
+                                "Most importantly, the use of electronic musical instruments, substitute instruments, or the piano will not be permitted.",
+                                "The minimum time allocated for each group is 3 minutes, and the maximum is 5 minutes.",
+                                "Each participating school must present a group consisting of at least 10 students and no more than 20 students. Of these, a minimum of 8 and a maximum of 12 students may participate in singing, while an additional minimum of 2 and maximum of 8 students may participate in instrumental performance.",
+                                "A maximum of three teachers may be included in the instrumental ensemble accompanying the students. (Teacher participation in the ensemble is not mandatory.)",
+                                "Teachers in the instrumental ensemble may be from the same school or from another school. However, if a teacher from another school is to participate, a letter confirming that he or she is employed at that school must be submitted to us, the Organizing Committee, on the day of the event, through the principal of the respective school.",
+                                "In addition, for all students and teachers participating in the competition, a letter from the school confirming that they are indeed students or teachers of that school must be submitted to the Organizing Committee on the day of the event."
+                            ].map((rule, index) => (
+                                <motion.li key={index} variants={itemVariants}
+                                           className="text-gray-800 leading-relaxed">
+                                    {rule}
+                                    {index < 11 && <Separator className="mt-6"/>}
+                                </motion.li>
+                            ))}
+                        </motion.ol>
+                    </CardContent>
+                </Card>
+
+                <motion.div variants={itemVariants} className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <p className="text-gray-700 italic text-center">
+                        &ldquo;All decisions made by the judging panel are final and binding.&rdquo;
+                    </p>
+                </motion.div>
+            </motion.div>
+        </section>
+    );
+}
+
+export default CompetitionPageRules;
