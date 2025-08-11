@@ -41,7 +41,7 @@ function HomeCompetitionDesc() {
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Competition Date:</span>
+                            <span className="font-medium text-gray-900">Date:</span>
                             <span>10th October 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
