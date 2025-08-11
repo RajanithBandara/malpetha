@@ -16,7 +16,7 @@ function AfterEvent() {
             // Directly set the final layout state after a delay
             setTimeout(() => {
                 setSplitLayout(true);
-            }, 300);
+            }, 10);
         }
     }, [controls, inView]);
     return (
