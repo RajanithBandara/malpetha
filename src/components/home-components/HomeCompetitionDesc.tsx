@@ -45,12 +45,12 @@ function HomeCompetitionDesc() {
                             <span>10th October 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Time:</span>
-                            <span>From 9:00 AM</span>
+                            <span className="font-medium text-gray-900">Location:</span>
+                            <span>NSBM Student Center</span>
                         </p>
                         <p className="flex items-center gap-3">
-                            <span className="font-medium text-gray-900">Venue:</span>
-                            <span>NSBM Student Center</span>
+                            <span className="font-medium text-gray-900">Time:</span>
+                            <span>From 9:00 AM</span>
                         </p>
                     </motion.div>
                     <motion.button
