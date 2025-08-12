@@ -61,6 +61,9 @@ function HomeCompetitionDesc() {
                         transition={{ duration: 0.5, delay: 0.3 }}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
+                        onClick={() => {
+                            window.location.href = '/register';
+                        }}
                     >
                         Register Now
                     </motion.button>

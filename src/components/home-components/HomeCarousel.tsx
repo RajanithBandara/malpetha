@@ -91,8 +91,9 @@ export default function HomeCarousel() {
 
                     {/* Pagination Dots - Now positioned over the image */}
                     <div
-                        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2
-                                 rounded-full bg-white/30 backdrop-blur-sm shadow-sm border border-white/20"
+                        className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-0.5 px-1 py-0.5
+                                 rounded-full bg-white/30 backdrop-blur-sm shadow-sm border border-white/20
+                                 sm:bottom-6 sm:gap-2 sm:px-4 sm:py-2"
                         role="tablist"
                         aria-label="Carousel navigation"
                     >
@@ -103,8 +104,8 @@ export default function HomeCarousel() {
                                 aria-selected={index === selectedIndex}
                                 className={`relative transition-all duration-300 ease-out ${
                                     index === selectedIndex
-                                        ? 'w-8 h-3 bg-primary rounded-full'
-                                        : 'w-3 h-3 bg-white/80 hover:bg-white rounded-full hover:scale-110'
+                                        ? 'w-5 h-2 bg-primary rounded-full sm:w-8 sm:h-3'
+                                        : 'w-2 h-2 bg-white/80 hover:bg-white rounded-full hover:scale-110 sm:w-3 sm:h-3'
                                 }`}
                                 onClick={() => scrollTo(index)}
                                 aria-label={`Go to slide ${index + 1}`}
