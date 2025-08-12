@@ -22,7 +22,7 @@ function AfterEvent() {
     return (
         <section
             ref={ref}
-            className="relative bg-white overflow-hidden pt-0 md:top-[-100px] px-4 sm:px-6 md:px-12 lg:px-20 font-poppins"
+            className="relative bg-white overflow-hidden pt-0 md:top-[-50px] px-4 sm:px-6 md:px-12 lg:px-20 font-poppins"
         >
             <div className="absolute inset-0 opacity-5 pointer-events-none">
                 <div className="absolute top-1/4 left-1/4 w-32 md:w-48 h-32 md:h-48 bg-black rounded-full blur-3xl"></div>
