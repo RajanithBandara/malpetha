@@ -4,7 +4,7 @@ import TimerCount from "@/components/timer-components/TimerCount";
 
 function RegisterOpensoon(){
 
-    const TargetDate = new Date(2025, 7, 13); // Set your target date here
+    const TargetDate = new Date(2025, 7, 14, 16); // Set your target date here
     return(
         <TimerCount targetDate={TargetDate} redirectUrl={'/register'} />
     )
