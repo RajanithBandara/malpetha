@@ -4,7 +4,7 @@ export function middleware(request: NextRequest) {
     const isLoggedIn = request.cookies.get('token')?.value;
 
     // Set the correct registration open date (August 10, 2025)
-    const REGISTRATION_OPENS = new Date('2025-08-14T16:00:00');
+    const REGISTRATION_OPENS = new Date('2025-09-14T16:00:00');
 
     const protectedPaths = [
         '/admin',
