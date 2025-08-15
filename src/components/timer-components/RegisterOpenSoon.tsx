@@ -1,14 +1,13 @@
 'use client';
 
+import { Particles } from "@/components/magicui/particles";
 import { TypingAnimation } from "@/components/magicui/typing-animation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import {RetroGrid} from "@/components/magicui/retro-grid";
 
 function RegisterOpeningSoon() {
     const [showLogo, setShowLogo] = useState(false);
     const [showText, setShowText] = useState(false);
-
     useEffect(() => {
         setShowLogo(true);
 
@@ -55,10 +54,16 @@ function RegisterOpeningSoon() {
                         </TypingAnimation>
                     )}
                 </div>
-                <RetroGrid angle={80}/>
-
             </div>
 
+            <Particles
+                className="absolute inset-0 z-0 pointer-events-none"
+                quantity={250}
+                ease={100}
+                color={"#000000"}
+                refresh
+                size={0.9}
+            />
         </>
     );
 }
