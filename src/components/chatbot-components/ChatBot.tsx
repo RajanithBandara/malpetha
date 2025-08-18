@@ -101,7 +101,7 @@ You can assist with:
    • Winners (1st, 2nd, 3rd place) receive trophies + certificates
    • All participants receive certificates of participation
    • Winners are announced at the main event
-📝 Registration Process – Step-by-Step Guide
+📝 Registration Process – Step-by-Step Guide (Reg opens on 22nd of August and Closes on 5th of September)
 7. Registration process
     1. School Information
     Start by entering basic details about your school:
