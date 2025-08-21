@@ -1,18 +1,20 @@
 import { NextResponse } from 'next/server';
 import { MongoClient } from 'mongodb';
 
-// MongoDB connection setup
-const uri = process.env.MONGODB_URI || '';
-const client = new MongoClient(uri);
-const dbName = process.env.MONGODB_DB_NAME || 'malpetha';
-const collectionName = 'formData';
-
+// Create a new client for each request instead of reusing a global client
 async function connectToMongo() {
+    const uri = process.env.MONGODB_URI || '';
+    const client = new MongoClient(uri);
+    const dbName = process.env.MONGODB_DB_NAME || 'malpetha';
+
     try {
         await client.connect();
-        return client.db(dbName).collection(collectionName);
+        const db = client.db(dbName);
+        const collection = db.collection('formData');
+        return { client, collection };
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);
+        await client.close();
         throw error;
     }
 }
@@ -25,15 +27,18 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: 'Session ID is required' }, { status: 400 });
     }
 
+    let client;
     try {
-        const collection = await connectToMongo();
-        const formData = await collection.findOne({ sessionId });
-        await client.close();
+        const conn = await connectToMongo();
+        client = conn.client;
+        const formData = await conn.collection.findOne({ sessionId });
 
         return NextResponse.json({ formData: formData ? formData.data : null });
     } catch (error) {
         console.error('Error retrieving form data:', error);
         return NextResponse.json({ error: 'Failed to retrieve form data' }, { status: 500 });
+    } finally {
+        if (client) await client.close();
     }
 }
 
@@ -44,21 +49,23 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Session ID and form data are required' }, { status: 400 });
     }
 
+    let client;
     try {
-        const collection = await connectToMongo();
+        const conn = await connectToMongo();
+        client = conn.client;
 
-        // Update if exists, insert if not
-        await collection.updateOne(
+        await conn.collection.updateOne(
             { sessionId },
             { $set: { sessionId, data: formData, updatedAt: new Date() } },
             { upsert: true }
         );
 
-        await client.close();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error('Error saving form data:', error);
         return NextResponse.json({ error: 'Failed to save form data' }, { status: 500 });
+    } finally {
+        if (client) await client.close();
     }
 }
 
@@ -70,14 +77,17 @@ export async function DELETE(request: Request) {
         return NextResponse.json({ error: 'Session ID is required' }, { status: 400 });
     }
 
+    let client;
     try {
-        const collection = await connectToMongo();
-        await collection.deleteOne({ sessionId });
-        await client.close();
+        const conn = await connectToMongo();
+        client = conn.client;
+        await conn.collection.deleteOne({ sessionId });
 
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error('Error deleting form data:', error);
         return NextResponse.json({ error: 'Failed to delete form data' }, { status: 500 });
+    } finally {
+        if (client) await client.close();
     }
 }
