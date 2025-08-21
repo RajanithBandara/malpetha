@@ -4,8 +4,7 @@ export function middleware(request: NextRequest) {
     const isLoggedIn = request.cookies.get('token')?.value;
 
     // Set the correct registration open date (August 10, 2025)
-    const REGISTRATION_OPENS = new Date('2025-08-22T00:00:00');
-    
+    new Date('2025-08-22T00:00:00');
     const protectedPaths = [
         '/admin',
         '/admin/dashboard',
@@ -20,13 +19,6 @@ export function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL('/login', request.url));
     }
 
-    // Restrict access to /register before REGISTRATION_OPENS
-    if (path === '/register') {
-        const currentDate = new Date();
-        if (currentDate < REGISTRATION_OPENS ) {
-            return NextResponse.redirect(new URL('/register', request.url));
-        }
-    }
 
     return NextResponse.next();
 }
@@ -37,6 +29,5 @@ export const config = {
         '/admin/dashboard',
         '/admin/dashboard/team',
         '/admin/dashboard/settings',
-        '/register',
     ],
 };
