@@ -24,7 +24,7 @@ export function middleware(request: NextRequest) {
     if (path === '/register') {
         const currentDate = new Date();
         if (currentDate < REGISTRATION_OPENS ) {
-            return NextResponse.redirect(new URL('/register-opensoon', request.url));
+            return NextResponse.redirect(new URL('/register', request.url));
         }
     }
 

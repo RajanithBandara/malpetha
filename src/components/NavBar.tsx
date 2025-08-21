@@ -117,7 +117,7 @@ const Navbar = () => {
                     <InteractiveHoverButton
                         className={"shadow-lg"}
                         onClick={() => {
-                            window.location.href = "/register-opensoon"
+                            window.location.href = "/register"
                         }}
                     >
                         Register Now
