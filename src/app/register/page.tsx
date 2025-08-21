@@ -1,8 +1,10 @@
-import RegisterPage from "@/pages/RegisterPage";
-
 function Register(){
     return(
-        <RegisterPage/>
+        <>
+        <div>
+            <span>Hello</span>
+        </div>
+        </>
     )
 }
 
