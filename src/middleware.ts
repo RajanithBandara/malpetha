@@ -24,7 +24,7 @@ export function middleware(request: NextRequest) {
     // Restrict access to /register before REGISTRATION_OPENS
     if (path === '/register') {
         const currentDate = new Date();
-        if (currentDate < REGISTRATION_OPENS || currentDate > REGISTRATION_CLOSES) {
+        if (currentDate < REGISTRATION_OPENS ) {
             return NextResponse.redirect(new URL('/register-opensoon', request.url));
         }
     }
