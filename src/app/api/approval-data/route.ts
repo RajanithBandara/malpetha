@@ -24,7 +24,7 @@ export async function POST(request: Request) {
             { _id: new ObjectId(registrationId) },
             {
                 $set: {
-                    status: 'approved',
+                    review: 'approved',
                     approvedAt: new Date()
                 }
             }

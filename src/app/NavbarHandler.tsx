@@ -7,8 +7,9 @@ function NavbarHandler() {
     const pathname = usePathname();
     const isRegisterPage = pathname === '/register' || pathname?.startsWith('/register/') || pathname === '/register-opensoon';
     const isLoadingPage = pathname === '/' ;
+    const isAdminpage = pathname?.startsWith('/admin/');
 
-    if (isRegisterPage || isLoadingPage) {
+    if (isRegisterPage || isLoadingPage || isAdminpage) {
         return null;
     }
 
