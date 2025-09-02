@@ -13,6 +13,8 @@ const navItems = [
     { label: "Home", href: "/admin/dashboard" },
     { label: "Team Register", href: "/admin/dashboard/team" },
     { label: "Scheduled List", href: "/admin/dashboard/scheduled-list" },
+    { label: "Documents", href: "/admin/dashboard/documents" },
+    { label: "Attendance", href: "/admin/dashboard/attendance" },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
