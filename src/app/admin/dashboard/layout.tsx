@@ -12,7 +12,7 @@ import React from "react";
 const navItems = [
     { label: "Home", href: "/admin/dashboard" },
     { label: "Team Register", href: "/admin/dashboard/team" },
-    { label: "Settings", href: "/admin/dashboard/settings" },
+    { label: "Scheduled List", href: "/admin/dashboard/scheduled-list" },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

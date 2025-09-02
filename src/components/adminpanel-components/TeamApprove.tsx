@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -43,7 +44,14 @@ interface Registration extends FormData {
     _id: string;
     sessionId: string;
     submittedAt: string;
-    status?: 'approved' | 'rejected' | 'pending';
+    review?: 'approved' | 'not approved';
+    allocatedTimeSlot?: {
+        date: string;
+        startTime: string;
+        endTime: string;
+        allocatedAt: string;
+        allocatedBy: string;
+    };
 }
 
 interface TimeSlot {
@@ -137,6 +145,44 @@ function TeamApprove() {
         setShowDetailsModal(true);
     };
 
+
+    const timeAllocation = async () => {
+        try {
+            if (!selectedRegistration || !timeSlot.date || !timeSlot.startTime || !timeSlot.endTime) {
+                setError('Please fill in all time slot fields');
+                return;
+            }
+
+            const response = await fetch('/api/time-allocation', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    registrationId: selectedRegistration._id,
+                    timeSlot: {
+                        date: timeSlot.date,
+                        startTime: timeSlot.startTime,
+                        endTime: timeSlot.endTime
+                    }
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to allocate time slot');
+            }
+            await response.json();
+// Close modal and refresh registrations
+            closeTimeSlotModal();
+            await fetchRegistrations();
+
+            alert('Time slot allocated successfully!');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Failed to allocate time slot');
+            console.error('Time allocation error:', err);
+        }
+    };
+
     const closeTimeSlotModal = () => {
         setShowTimeSlotModal(false);
         setSelectedRegistration(null);
@@ -159,34 +205,34 @@ function TeamApprove() {
 
         return `Dear ${selectedRegistration.schoolName} Team,
 
-We are pleased to inform you that your registration for the competition has been approved. 
-
-Your team has been scheduled to participate on:
-Date: ${timeSlot.date}
-Time: ${timeSlot.startTime} - ${timeSlot.endTime}
-
-Please ensure that all team members arrive at least 30 minutes before your scheduled time.
-
-Team Details:
-- School: ${selectedRegistration.schoolName}
-- Province: ${selectedRegistration.province}
-- Number of Students: ${selectedRegistration.students.filter(student => student && student.name?.trim()).length}
-- Number of Teachers: ${selectedRegistration.teachers.filter(teacher => teacher && teacher.name?.trim()).length}
-
-If you have any questions or need to make changes to your schedule, please contact us as soon as possible.
-
-Thank you for your participation, and we look forward to seeing your team at the competition.
-
-Best regards,
-Ma Nodath Malpetha Organizing Committee`;
+            We are pleased to inform you that your registration for the competition has been approved. 
+            
+            Your team has been scheduled to participate on:
+            Date: ${timeSlot.date}
+            Time: ${timeSlot.startTime} - ${timeSlot.endTime}
+            
+            Please ensure that all team members arrive at least 30 minutes before your scheduled time.
+            
+            Team Details:
+            - School: ${selectedRegistration.schoolName}
+            - Province: ${selectedRegistration.province}
+            - Number of Students: ${selectedRegistration.students.filter(student => student && student.name?.trim()).length}
+            - Number of Teachers: ${selectedRegistration.teachers.filter(teacher => teacher && teacher.name?.trim()).length}
+            
+            If you have any questions or need to make changes to your schedule, please contact us as soon as possible.
+            
+            Thank you for your participation, and we look forward to seeing your team at the competition.
+            
+            Best regards,
+            Ma Nodath Malpetha Organizing Committee`;
     };
+
 
     const copyEmailToClipboard = () => {
         const emailContent = createEmailTemplate();
         navigator.clipboard.writeText(emailContent)
             .then(() => {
                 alert('Email template copied to clipboard!');
-                closeTimeSlotModal();
             })
             .catch(err => {
                 console.error('Failed to copy:', err);
@@ -295,16 +341,16 @@ Ma Nodath Malpetha Organizing Committee`;
                                             <div className="text-sm text-gray-600">Students</div>
                                         </div>
                                         <div className="text-center p-4 border border-gray-200 rounded-lg">
-                                            <div className="text-2xl font-bold text-black">{registration.teachers.filter(teachers => teachers && teachers.name?.trim()).length}</div>
+                                            <div className="text-2xl font-bold text-black">{registration.teachers.filter(teacher => teacher && teacher.name?.trim()).length}</div>
                                             <div className="text-sm text-gray-600">Teachers</div>
                                         </div>
                                         <div className="text-center p-4 border border-gray-200 rounded-lg">
-                                            <div className="text-2xl font-bold text-black">{registration.singers.filter(singers=> singers.trim()).length}</div>
+                                            <div className="text-2xl font-bold text-black">{registration.singers.filter(singer => singer.trim()).length}</div>
                                             <div className="text-sm text-gray-600">Singers</div>
                                         </div>
                                         <div className="text-center p-4 border border-gray-200 rounded-lg">
                                             <div className="text-2xl font-bold text-black">
-                                                {registration.studentInstrumentPlayers.filter(studentInstrumentPlayers => studentInstrumentPlayers.trim()).length + registration.teacherInstrumentPlayers.filter((teacherInstrumentPlayers => teacherInstrumentPlayers.trim())).length}
+                                                {registration.studentInstrumentPlayers.filter(player => player.trim()).length + registration.teacherInstrumentPlayers.filter(player => player.trim()).length}
                                             </div>
                                             <div className="text-sm text-gray-600">Players</div>
                                         </div>
@@ -354,7 +400,7 @@ Ma Nodath Malpetha Organizing Committee`;
                                             View Full Details
                                         </Button>
 
-                                        {registration.status !== 'rejected' && (
+                                        {registration.review !== 'not approved' && (
                                             <Button
                                                 variant="outline"
                                                 onClick={() => rejectTeam(registration._id)}
@@ -377,7 +423,8 @@ Ma Nodath Malpetha Organizing Committee`;
                                                 </Button>
 
                                                 <Button
-                                                    onClick={() => approveTeam(registration._id)}
+                                                    // onClick={() => approveTeam(registration._id)}
+                                                    onClick = {() => openTimeSlotModal(registration)}
                                                     className="flex items-center gap-2 bg-black text-white hover:bg-gray-800"
                                                 >
                                                     <CheckCircle className="h-4 w-4" />
@@ -476,7 +523,7 @@ Ma Nodath Malpetha Organizing Committee`;
                                         Teachers ({selectedRegistration.teachers.filter(teacher => teacher && teacher.name?.trim()).length})
                                     </h3>
                                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                        {selectedRegistration.teachers.filter(teachers => teachers && teachers.name?.trim()).map((teacher, index) => (
+                                        {selectedRegistration.teachers.filter(teacher => teacher && teacher.name?.trim()).map((teacher, index) => (
                                             <Card key={index} className="border-gray-300">
                                                 <CardContent className="pt-4">
                                                     <div className="font-medium text-black">{teacher.name}</div>
@@ -695,6 +742,13 @@ Ma Nodath Malpetha Organizing Committee`;
                                             className="bg-black text-white hover:bg-gray-800"
                                         >
                                             Generate & Copy Email
+                                        </Button>
+                                        <Button
+                                            onClick={timeAllocation}
+                                            disabled={!timeSlot.date || !timeSlot.startTime || !timeSlot.endTime}
+                                            className="bg-black text-white hover:bg-gray-800"
+                                        >
+                                            Allocate Time Slot
                                         </Button>
                                     </div>
                                 </div>
