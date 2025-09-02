@@ -11,10 +11,14 @@ async function connectToDatabase() {
 
 export async function POST(request: Request) {
     try {
-        const { registrationId } = await request.json();
+        const { registrationId, timeSlot } = await request.json();
 
         if (!registrationId) {
             return NextResponse.json({ error: 'Registration ID is required' }, { status: 400 });
+        }
+
+        if (!timeSlot || !timeSlot.date || !timeSlot.startTime || !timeSlot.endTime) {
+            return NextResponse.json({ error: 'Time slot details are required' }, { status: 400 });
         }
 
         const { db, client } = await connectToDatabase();
@@ -24,8 +28,12 @@ export async function POST(request: Request) {
             { _id: new ObjectId(registrationId) },
             {
                 $set: {
-                    review: 'approved',
-                    approvedAt: new Date()
+                    timeSlot: {
+                        date: timeSlot.date,
+                        startTime: timeSlot.startTime,
+                        endTime: timeSlot.endTime
+                    },
+                    timeAllocatedAt: new Date()
                 }
             }
         );
@@ -38,13 +46,13 @@ export async function POST(request: Request) {
 
         return NextResponse.json({
             success: true,
-            message: 'Team approved successfully'
+            message: 'Time allocation saved successfully'
         });
 
     } catch (error) {
-        console.error('Error approving team:', error);
+        console.error('Error allocating time:', error);
         return NextResponse.json({
-            error: 'Error approving team'
+            error: 'Error allocating time'
         }, { status: 500 });
     }
 }
