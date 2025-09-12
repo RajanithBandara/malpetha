@@ -42,7 +42,7 @@ function HomeCompetitionDesc() {
                     >
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Date:</span>
-                            <span>10th October 2025</span>
+                            <span>13th November 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Location:</span>
