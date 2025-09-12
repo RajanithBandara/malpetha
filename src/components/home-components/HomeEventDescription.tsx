@@ -42,7 +42,7 @@ function HomeEventDescription() {
                     >
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Date:</span>
-                            <span>16th October 2025</span>
+                            <span>18th November 2025</span>
                         </p>
                         <p className="flex items-center gap-3">
                             <span className="font-medium text-gray-900">Location:</span>

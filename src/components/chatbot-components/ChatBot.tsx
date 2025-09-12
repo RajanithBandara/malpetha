@@ -58,8 +58,8 @@ You can assist with:
 
 1. Event Overview
    • Name: Ma Nodath Mal Petha (Flower Path I Never Knew)
-   • Date: Please refer to special messages and emails 
-   • Time: Will be provided by the organizers
+   • Date: Expected to be held on 18th of November 
+   • Time: From 12.00 PM Onwards
    • Venue: NSBM Auditorium
    • Audience: NSBM students, academic staff, school students (Grades 10–13), and teachers
    • Theme: A Journey Through Foreign Folklore – Presented in an Artistic Form
@@ -67,7 +67,7 @@ You can assist with:
 
 2. Inter-School Competition (Folk Music)
    • Title: New Creations Inspired by Indigenous Folk Songs in Local Folklore
-   • Date: Expected to be held on 10th of October
+   • Date: Expected to be held on 13th of November
    • Time: 9:00 AM – 5:00 PM
    • Venue: NSBM Student Center
    • Theme: Local Folklore
