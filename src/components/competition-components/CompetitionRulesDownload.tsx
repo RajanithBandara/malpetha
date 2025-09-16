@@ -30,7 +30,7 @@ function CompetitionRulesDownload() {
                 onHoverEnd={() => setIsHovering(false)}
             >
                 <a
-                    href="https://drive.google.com/file/d/12lZQdsy__9s33ZvOFMhX_QxYnVhN6mbF/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1v_7LPkq2KgDR5N60cwGtWu8FJgWUxNij/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-black text-white px-8 py-4 rounded-lg flex items-center gap-3 shadow-md group"
