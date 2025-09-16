@@ -72,6 +72,7 @@ You can assist with:
    • Venue: NSBM Student Center
    • Theme: Local Folklore
    • Winners announced during the main event
+   • Competition rules : refer the competition page of the website. (maanodathmalpetha.org)   
 
 3. Participant Eligibility
    • Open to school students in Grades 10–13
