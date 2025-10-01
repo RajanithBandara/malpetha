@@ -8,8 +8,10 @@ function FooterHandler(){
     const isRegisterpage = usepathname === '/register' || usepathname === '/register-opensoon' || usepathname?.startsWith('/register/');
     const isLoadingPage = usepathname === '/' ;
     const isAdminpage = usepathname?.startsWith('/admin/');
+    const isLoginPage = usepathname === '/login' ||  usepathname === '/vlog'  || usepathname?.startsWith('/vlog/');
 
-    if (isRegisterpage || isLoadingPage || isAdminpage) {
+
+    if (isRegisterpage || isLoadingPage || isAdminpage || isLoginPage) {
         return null
     }
 
