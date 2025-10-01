@@ -21,7 +21,10 @@ export default function VolunteerLoginPage() {
         setError("");
 
         try {
-            if (!auth) throw new Error("Firebase Auth is not initialized");
+            if (!auth) {
+                setError("Firebase Auth is not initialized");
+                return;
+            }
 
             const userCredential = await signInWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
