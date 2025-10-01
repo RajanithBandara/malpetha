@@ -41,5 +41,5 @@ An intelligent event assistant chatbot web app built using **Next.js**, **Tailwi
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/your-username/malpetha-chatbot.git
-   cd malpetha-chatbot
+   https://github.com/RajanithBandara/malpetha.git
+   cd malpetha
