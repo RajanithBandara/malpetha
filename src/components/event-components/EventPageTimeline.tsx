@@ -48,7 +48,7 @@ function EventPageTimeline() {
                             {/* Line connector */}
                             <div className="mx-3 relative flex flex-col items-center">
                                 <div className="w-2.5 h-2.5 rounded-full bg-gray-900"></div>
-                                {i < timelineItems.length - 1 && (
+                                {i < timelineItems.length && (
                                     <div className="w-0.5 h-full bg-gray-300 absolute top-2.5"></div>
                                 )}
                             </div>
