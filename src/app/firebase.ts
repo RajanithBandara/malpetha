@@ -2,6 +2,7 @@
 import { initializeApp, getApps } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
+import {getFirestore} from "@firebase/firestore";
 
 // Firebase configuration using environment variables
 const firebaseConfig = {
@@ -22,5 +23,6 @@ if (typeof window !== "undefined") {
 
 const analytics = app ? getAnalytics(app) : null;
 const auth = app ? getAuth(app) : null;
+const db = app ? getFirestore(app) : null;
 
-export { auth, analytics };
+export { auth, analytics, db };

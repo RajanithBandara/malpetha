@@ -15,6 +15,7 @@ const navItems = [
     { label: "Scheduled List", href: "/admin/dashboard/scheduled-list" },
     { label: "Documents", href: "/admin/dashboard/documents" },
     { label: "Attendance", href: "/admin/dashboard/attendance" },
+    { label: "Volunteer Register", href: "/admin/dashboard/volunteer-reg" },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
