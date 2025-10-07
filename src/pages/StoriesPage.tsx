@@ -52,12 +52,10 @@ function StoryPage() {
                 },
             });
 
-            // Check if response is ok first
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}: ${response.statusText}`);
             }
 
-            // Check if response has content
             const contentType = response.headers.get('content-type');
             if (!contentType || !contentType.includes('application/json')) {
                 throw new Error('Server returned non-JSON response');
@@ -65,7 +63,6 @@ function StoryPage() {
 
             const text = await response.text();
 
-            // Check if response is empty
             if (!text) {
                 throw new Error('Empty response from server');
             }
@@ -79,20 +76,19 @@ function StoryPage() {
                 throw new Error('Invalid JSON response from server');
             }
 
-            // Handle the new API response format
             if (result.success === false) {
                 throw new Error(result.message || 'Server returned error');
             }
 
-            // Process stories and convert base64 paths to API endpoints
+            // Process stories and create clean URLs
             const processedStories = (result.stories || []).map((story: Story) => ({
                 ...story,
-                id: story._id, // Use _id as id if id is not present
-                readTime: story.readTime || '5 min read', // Default read time
-                category: story.category || 'Folk Story', // Default category
-                // Convert base64 data to API endpoint URLs
-                pdfPath: story.pdfPath ? `/api/pdf/${story._id}` : '',
-                coverImage: story.coverImage ? `/api/image/${story._id}` : '/placeholder-image.jpg'
+                id: story._id,
+                readTime: story.readTime || '5 min read',
+                category: story.category || 'Folk Story',
+                // Use clean, SEO-friendly URLs instead of API endpoints
+                pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
+                coverImage: story.coverImage ? `/story/${story._id}/cover` : '/placeholder-image.jpg'
             }));
 
             console.log('Processed stories:', processedStories);
