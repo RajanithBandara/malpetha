@@ -30,7 +30,7 @@ function StoryCard({title, category, description, coverImage, pdfPath }: StoryCa
                     src={coverImage}
                     alt={title}
                     className={`w-full h-full object-cover transition-all duration-500 ${
-                        isHovered ? 'scale-110 grayscale-0' : 'scale-100 grayscale'
+                        isHovered ? 'scale-110 grayscale-0' : 'scale-100 md:grayscale grayscale-0'
                     }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
