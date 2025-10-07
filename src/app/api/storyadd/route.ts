@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { MongoClient, ObjectId } from 'mongodb';
-import fs from 'fs';
-import path from 'path';
 
 // Global connection variable for connection reuse
 let cachedClient: MongoClient | null = null;
 
 async function connectToDatabase() {
     if (cachedClient) {
-        return cachedClient.db('stories'); // Replace with your actual database name
+        return cachedClient.db('stories');
     }
 
     if (!process.env.MONGODB_URI) {
@@ -18,7 +16,7 @@ async function connectToDatabase() {
     const client = new MongoClient(process.env.MONGODB_URI as string);
     await client.connect();
     cachedClient = client;
-    return client.db('stories'); // Replace with your actual database name
+    return client.db('stories');
 }
 
 export async function GET() {
@@ -84,46 +82,28 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        let coverImagePath = '';
-        let pdfPath = '';
+        let coverImageBase64 = '';
+        let pdfBase64 = '';
 
-        // Handle file uploads
+        // Convert files to base64 for storage in database (Vercel-friendly approach)
         if (coverImage && coverImage.size > 0) {
             const coverImageBuffer = Buffer.from(await coverImage.arrayBuffer());
-            const coverImageFilename = `cover-${Date.now()}-${coverImage.name}`;
-            coverImagePath = `/images/${coverImageFilename}`;
-
-            // Ensure images directory exists
-            const imagesDir = path.join(process.cwd(), 'public', 'images');
-            if (!fs.existsSync(imagesDir)) {
-                fs.mkdirSync(imagesDir, { recursive: true });
-            }
-
-            fs.writeFileSync(path.join(imagesDir, coverImageFilename), coverImageBuffer);
+            coverImageBase64 = `data:${coverImage.type};base64,${coverImageBuffer.toString('base64')}`;
         }
 
         if (pdfFile && pdfFile.size > 0) {
             const pdfBuffer = Buffer.from(await pdfFile.arrayBuffer());
-            const pdfFilename = `pdf-${Date.now()}-${pdfFile.name}`;
-            pdfPath = `/pdfs/${pdfFilename}`;
-
-            // Ensure pdfs directory exists
-            const pdfsDir = path.join(process.cwd(), 'public', 'pdfs');
-            if (!fs.existsSync(pdfsDir)) {
-                fs.mkdirSync(pdfsDir, { recursive: true });
-            }
-
-            fs.writeFileSync(path.join(pdfsDir, pdfFilename), pdfBuffer);
+            pdfBase64 = `data:${pdfFile.type};base64,${pdfBuffer.toString('base64')}`;
         }
 
-        // Save to database
+        // Save to database with base64 encoded files
         const db = await connectToDatabase();
         const story = {
             title,
             description,
             tags: tags ? tags.split(',').map(tag => tag.trim()) : [],
-            coverImage: coverImagePath,
-            pdfPath,
+            coverImage: coverImageBase64,
+            pdfPath: pdfBase64, // Store PDF as base64
             createdAt: new Date(),
             updatedAt: new Date()
         };
@@ -173,7 +153,7 @@ export async function DELETE(request: NextRequest) {
 
         const db = await connectToDatabase();
 
-        // Get story details before deletion to clean up files
+        // Get story details before deletion
         const story = await db.collection('story').findOne({ _id: new ObjectId(storyId) });
 
         if (!story) {
@@ -183,22 +163,7 @@ export async function DELETE(request: NextRequest) {
             );
         }
 
-        // Delete files if they exist
-        if (story.coverImage) {
-            const coverImagePath = path.join(process.cwd(), 'public', story.coverImage);
-            if (fs.existsSync(coverImagePath)) {
-                fs.unlinkSync(coverImagePath);
-            }
-        }
-
-        if (story.pdfPath) {
-            const pdfFilePath = path.join(process.cwd(), 'public', story.pdfPath);
-            if (fs.existsSync(pdfFilePath)) {
-                fs.unlinkSync(pdfFilePath);
-            }
-        }
-
-        // Delete from database
+        // Delete from database (no file system cleanup needed)
         const result = await db.collection('story').deleteOne({ _id: new ObjectId(storyId) });
 
         if (result.deletedCount === 0) {
