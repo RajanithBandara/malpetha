@@ -14,7 +14,6 @@ interface Story {
     title: string;
     description: string;
     category: string;
-    readTime: string;
     coverImage: string;
     pdfPath: string;
     createdAt: string;
@@ -210,9 +209,6 @@ export default function StoryManagement({ onStoryAdded }: AddStoryFormProps) {
                                         alt={story.title}
                                         className="w-full h-full object-cover"
                                     />
-                                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-medium">
-                                        {story.readTime}
-                                    </div>
                                 </div>
 
                                 <CardContent className="p-4">
@@ -304,17 +300,6 @@ export default function StoryManagement({ onStoryAdded }: AddStoryFormProps) {
                                             value={formData.category}
                                             onChange={handleInputChange}
                                             placeholder="e.g., Fantasy, Adventure"
-                                            required
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="readTime">Read Time</Label>
-                                        <Input
-                                            id="readTime"
-                                            name="readTime"
-                                            value={formData.readTime}
-                                            onChange={handleInputChange}
-                                            placeholder="e.g., 5 min read"
                                             required
                                         />
                                     </div>

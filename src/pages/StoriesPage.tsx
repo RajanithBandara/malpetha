@@ -19,7 +19,6 @@ interface Story {
     description: string;
     coverImage: string;
     pdfPath: string;
-    readTime?: string;
     category?: string;
     tags?: string[];
     createdAt: string;
@@ -84,7 +83,6 @@ function StoryPage() {
             const processedStories = (result.stories || []).map((story: Story) => ({
                 ...story,
                 id: story._id,
-                readTime: story.readTime || '5 min read',
                 category: story.category || 'Folk Story',
                 // Use clean, SEO-friendly URLs instead of API endpoints
                 pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
@@ -158,7 +156,6 @@ function StoryPage() {
     if (stories.length === 0) {
         return (
             <>
-                <RetroGrid angle={45} cellSize={75} opacity={0.2}/>
                 <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center">
                     <div className="text-center">
                         <div className="text-gray-500 font-light text-lg mb-4">No stories available</div>
@@ -171,7 +168,6 @@ function StoryPage() {
 
     return (
         <>
-            <RetroGrid angle={45} cellSize={75} opacity={0.2}/>
             <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex flex-col">
                 {/* Subtle animated background */}
                 <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -208,10 +204,10 @@ function StoryPage() {
                                         <StoryCard
                                             id={story.id || story._id}
                                             title={story.title}
+                                            category={story.category || 'follore'}
                                             description={story.description}
                                             coverImage={story.coverImage}
                                             pdfPath={story.pdfPath}
-                                            readTime={story.readTime || '5 min read'}
                                         />
                                     </CarouselItem>
                                 ))}

@@ -5,13 +5,13 @@ import { useState } from 'react';
 interface StoryCardProps {
     id: string;
     title: string;
+    category: string;
     description: string;
     coverImage: string;
     pdfPath: string;
-    readTime?: string;
 }
 
-function StoryCard({title, description, coverImage, pdfPath, readTime = "5 min read" }: StoryCardProps) {
+function StoryCard({title, category, description, coverImage, pdfPath }: StoryCardProps) {
     const [isHovered, setIsHovered] = useState(false);
 
     const handleCardClick = () => {
@@ -34,13 +34,22 @@ function StoryCard({title, description, coverImage, pdfPath, readTime = "5 min r
                     }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium text-gray-800 border border-gray-200 font-poppins">
-                    {readTime}
-                </div>
-                <div className="absolute bottom-4 left-4 right-4">
+                <div className="absolute bottom-7 left-4 right-4">
                     <h3 className="font-bold text-white text-2xl mb-2 drop-shadow-2xl tracking-tight font-poppins">
                         {title}
                     </h3>
+                </div>
+                <div className="absolute bottom-2 left-4 right-4 flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-white/20 backdrop-blur-md text-white border border-white/30 shadow-lg font-poppins">
+                            {category}
+                        </span>
+                    </div>
+                    <div className="flex items-center space-x-1 text-white/80">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
                 </div>
             </div>
 

@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
         const formData = await request.formData();
         const title = formData.get('title') as string;
         const description = formData.get('description') as string;
-        const readTime = formData.get('readTime') as string;
+        const category = formData.get('category') as string;
         const tags = formData.get('tags') as string;
         const coverImage = formData.get('coverImage') as File;
         const pdfFile = formData.get('pdf') as File;
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
         const story = {
             title,
             description,
-            readTime: readTime,
+            category,
             tags: tags ? tags.split(',').map(tag => tag.trim()) : [],
             coverImage: coverImageBase64,
             pdfPath: pdfBase64, // Store PDF as base64
