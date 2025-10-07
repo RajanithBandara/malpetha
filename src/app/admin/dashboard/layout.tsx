@@ -11,6 +11,7 @@ import React from "react";
 
 const navItems = [
     { label: "Home", href: "/admin/dashboard" },
+    { label: "Stories", href: "/admin/dashboard/addstory" },
     { label: "Team Register", href: "/admin/dashboard/team" },
     { label: "Scheduled List", href: "/admin/dashboard/scheduled-list" },
     { label: "Documents", href: "/admin/dashboard/documents" },
