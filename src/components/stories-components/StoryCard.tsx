@@ -7,15 +7,15 @@ interface StoryCardProps {
     title: string;
     description: string;
     coverImage: string;
-    pdfUrl: string;
+    pdfPath: string;
     readTime?: string;
 }
 
-function StoryCard({title, description, coverImage, pdfUrl, readTime = "5 min read" }: StoryCardProps) {
+function StoryCard({title, description, coverImage, pdfPath, readTime = "5 min read" }: StoryCardProps) {
     const [isHovered, setIsHovered] = useState(false);
 
     const handleCardClick = () => {
-        window.open(`${pdfUrl}`, '_blank');
+        window.open(`${pdfPath}`, '_blank');
     };
 
     return (

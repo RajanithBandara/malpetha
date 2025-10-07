@@ -16,7 +16,7 @@ interface Story {
     category: string;
     readTime: string;
     coverImage: string;
-    pdfUrl: string;
+    pdfPath: string;
     createdAt: string;
 }
 
@@ -227,7 +227,7 @@ export default function StoryManagement({ onStoryAdded }: AddStoryFormProps) {
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            onClick={() => window.open(story.pdfUrl, '_blank')}
+                                            onClick={() => window.open(story.pdfPath, '_blank')}
                                             className="flex-1 flex items-center justify-center space-x-1"
                                         >
                                             <Eye className="w-3 h-3" />
