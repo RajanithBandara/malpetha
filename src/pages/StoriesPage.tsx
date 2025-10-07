@@ -18,7 +18,7 @@ interface Story {
     title: string;
     description: string;
     coverImage: string;
-    pdfUrl: string;
+    pdfPath: string;
     readTime: string;
     category: string;
     createdAt: string;
@@ -162,7 +162,7 @@ function StoryPage() {
                                             title={story.title}
                                             description={story.description}
                                             coverImage={story.coverImage}
-                                            pdfUrl={story.pdfUrl}
+                                            pdfPath={story.pdfPath}
                                             readTime={story.readTime}
                                         />
                                     </CarouselItem>
