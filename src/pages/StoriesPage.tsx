@@ -14,13 +14,14 @@ import {RetroGrid} from "@/components/magicui/retro-grid";
 
 interface Story {
     _id: string;
-    id: string;
+    id?: string;
     title: string;
     description: string;
     coverImage: string;
     pdfPath: string;
-    readTime: string;
-    category: string;
+    readTime?: string;
+    category?: string;
+    tags?: string[];
     createdAt: string;
     updatedAt: string;
 }
@@ -51,15 +52,54 @@ function StoryPage() {
                 },
             });
 
+            // Check if response is ok first
             if (!response.ok) {
-                throw new Error('Failed to fetch stories');
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
             }
 
-            const result = await response.json();
-            setStories(result.stories || []);
+            // Check if response has content
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                throw new Error('Server returned non-JSON response');
+            }
+
+            const text = await response.text();
+
+            // Check if response is empty
+            if (!text) {
+                throw new Error('Empty response from server');
+            }
+
+            let result;
+            try {
+                result = JSON.parse(text);
+            } catch (parseError) {
+                console.error('JSON parse error:', parseError);
+                console.error('Response text:', text);
+                throw new Error('Invalid JSON response from server');
+            }
+
+            // Handle the new API response format
+            if (result.success === false) {
+                throw new Error(result.message || 'Server returned error');
+            }
+
+            // Process stories and convert base64 paths to API endpoints
+            const processedStories = (result.stories || []).map((story: Story) => ({
+                ...story,
+                id: story._id, // Use _id as id if id is not present
+                readTime: story.readTime || '5 min read', // Default read time
+                category: story.category || 'Folk Story', // Default category
+                // Convert base64 data to API endpoint URLs
+                pdfPath: story.pdfPath ? `/api/pdf/${story._id}` : '',
+                coverImage: story.coverImage ? `/api/image/${story._id}` : '/placeholder-image.jpg'
+            }));
+
+            console.log('Processed stories:', processedStories);
+            setStories(processedStories);
         } catch (error) {
             console.error('Error fetching stories:', error);
-            setError('Failed to load stories. Please try again later.');
+            setError(error instanceof Error ? error.message : 'Failed to load stories');
         } finally {
             setIsLoadingStories(false);
         }
@@ -143,6 +183,18 @@ function StoryPage() {
                     <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gray-900/3 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
                 </div>
 
+                {/* Debug info - remove in production */}
+                {process.env.NODE_ENV === 'development' && (
+                    <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded text-xs z-50">
+                        Stories loaded: {stories.length}
+                        {stories.length > 0 && (
+                            <div>
+                                First story PDF: {stories[0].pdfPath || 'No PDF path'}
+                            </div>
+                        )}
+                    </div>
+                )}
+
                 {/* Carousel Container */}
                 <div className="flex-1 flex flex-col items-center justify-center px-8 relative z-10">
                     <div className="w-full max-w-lg">
@@ -158,12 +210,12 @@ function StoryPage() {
                                 {stories.map((story) => (
                                     <CarouselItem key={story._id} className="pl-4">
                                         <StoryCard
-                                            id={story.id}
+                                            id={story.id || story._id}
                                             title={story.title}
                                             description={story.description}
                                             coverImage={story.coverImage}
                                             pdfPath={story.pdfPath}
-                                            readTime={story.readTime}
+                                            readTime={story.readTime || '5 min read'}
                                         />
                                     </CarouselItem>
                                 ))}
