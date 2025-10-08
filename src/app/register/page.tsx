@@ -1,8 +1,12 @@
 import RegisterPage from "@/pages/RegisterPage";
+import {Analytics} from "@vercel/analytics/next";
 
 function Register(){
     return(
-        <RegisterPage/>
+        <>
+            <Analytics/>
+            <RegisterPage/>
+        </>
     )
 }
 
