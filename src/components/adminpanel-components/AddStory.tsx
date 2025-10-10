@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent } from "@/components/ui/carddefault";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,7 +50,16 @@ export default function StoryManagement({ onStoryAdded }: AddStoryFormProps) {
             const result = await response.json();
 
             if (response.ok) {
-                setStories(result.stories || []);
+                // Process stories here instead of using undefined result variable
+                const processedStories = (result.stories || []).map((story: Story) => ({
+                    ...story,
+                    id: story._id,
+                    category: story.category || 'Folk Story',
+                    pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
+                    coverImage: story.coverImage ? `/story/${story._id}/cover` : '/placeholder-image.jpg'
+                }));
+                
+                setStories(processedStories);
             } else {
                 setMessage({ type: 'error', text: 'Failed to fetch stories' });
             }
