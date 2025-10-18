@@ -60,7 +60,7 @@ export default function RegisterPage() {
 
     const totalSteps = 6;
     const MINIMUM_STUDENTS_REQUIRED = 10;
-    const MINIMUM_TEACHERS_REQUIRED = 3;
+    const MINIMUM_TEACHERS_REQUIRED = 1;
 
     // Initialize session ID and load any saved data
     useEffect(() => {

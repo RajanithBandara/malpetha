@@ -26,7 +26,7 @@ const getRedisClient = async (): Promise<RedisClientType> => {
 export const saveFormData = async (sessionId: string, data: unknown): Promise<void> => {
     try {
         const redis = await getRedisClient();
-        await redis.set(`form:${sessionId}`, JSON.stringify(data), { EX: 86400 });
+        await redis.set(`form:${sessionId}`, JSON.stringify(data), { EX: 604800 });
     } catch (error) {
         console.error('Error saving form data:', error);
     }
