@@ -226,7 +226,7 @@ export default function RegisterPage() {
                         if (student.grade) {
                             const grade = parseInt(student.grade);
                             if (isNaN(grade) || grade < 8 || grade > 13) {
-                                newErrors.students = "Student grade must be between 10 and 13";
+                                newErrors.students = "Student grade must be between 8 and 13";
                             }
                         }
 
