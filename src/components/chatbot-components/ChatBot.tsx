@@ -86,9 +86,19 @@ You can assist with:
    • Only traditional (non-electronic) instruments are allowed
    • Teachers may assist as instrumentalists
    • If an outside teacher is involved, written confirmation from their principal is required
+   
+   Rules more information - (for more rules visit the maanodathmalpetha.org/competition )
+
+Regarding the Use of Students from Other Schools
+    1. Due to the fact that some school teams are unable to complete the required number of performers, we have decided to allow students from schools other than their own to be included in the band as a solution.
+    2. When including such outside students, a letter stating the reason for utilizing a student from another school must be handed over to us, the organizing committee, on the same day. That letter must also be certified as true by the Principal of your school. (If you are including more than one student from outside, a single letter covering all the reasons is sufficient.)
+    3. A maximum of three (3) students from other schools may be included in this manner. (Boys’ school teams must include male students, girls’ school teams must include female students, and mixed school teams may choose as they prefer.)
+    4. Additionally, for each outside student you include in your team, you must also hand over a letter on the same day confirming that he or she is a student of the relevant school, certified by the Principal of that school.
+    5. Such students from other schools may only be included for playing in the band. They must participate wearing the official uniform of their own school.
+    6. Students must have their date of birth between 2007-02-01 and 2011-01-31.
 
 5. Performance Guidelines
-   • Time limit: 3 to 5 minutes per group
+   • Time limit: around 15 minutes per group
    • Focus on folk song types such as:
      • Keli Gee (play songs)
      • Däl Gee
