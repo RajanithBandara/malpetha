@@ -79,12 +79,10 @@ function StoryPage() {
                 throw new Error(result.message || 'Server returned error');
             }
 
-            // Process stories and create clean URLs
             const processedStories = (result.stories || []).map((story: Story) => ({
                 ...story,
                 id: story._id,
                 category: story.category || 'Folk Story',
-                // Use clean, SEO-friendly URLs instead of API endpoints
                 pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
                 coverImage: story.coverImage ? `/story/${story._id}/cover` : '/placeholder-image.jpg'
             }));
@@ -138,7 +136,7 @@ function StoryPage() {
         return (
             <>
                 <RetroGrid angle={45} cellSize={75} opacity={0.2}/>
-                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center">
+                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
                     <div className="text-center">
                         <div className="text-red-500 font-medium mb-4">{error}</div>
                         <button
@@ -156,7 +154,7 @@ function StoryPage() {
     if (stories.length === 0) {
         return (
             <>
-                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center">
+                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
                     <div className="text-center">
                         <div className="text-gray-500 font-light text-lg mb-4">No stories available</div>
                         <p className="text-gray-400 text-sm">Check back later for new stories!</p>
@@ -177,10 +175,10 @@ function StoryPage() {
 
                 {/* Debug info - remove in production */}
                 {process.env.NODE_ENV === 'development' && (
-                    <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded text-xs z-50">
+                    <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded text-xs z-50 max-w-[200px]">
                         Stories loaded: {stories.length}
                         {stories.length > 0 && (
-                            <div>
+                            <div className="truncate">
                                 First story PDF: {stories[0].pdfPath || 'No PDF path'}
                             </div>
                         )}
@@ -188,7 +186,36 @@ function StoryPage() {
                 )}
 
                 {/* Carousel Container */}
-                <div className="flex-1 flex flex-col items-center justify-center px-8 relative z-10">
+                <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-8 sm:py-0 relative z-10">
+                    {/* Mobile Navigation (Top) */}
+                    <div className="flex md:hidden justify-center items-center gap-4 mb-6 w-full max-w-lg">
+                        <button
+                            onClick={() => api?.scrollPrev()}
+                            className="w-10 h-10 sm:w-12 sm:h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white rounded-full flex items-center justify-center transition-all hover:scale-110"
+                            aria-label="Previous story"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+
+                        <div className="flex-1 text-center">
+                            <span className="text-sm font-light text-gray-500 tracking-[0.1em]">
+                                {String(current).padStart(2, '0')} / {String(count).padStart(2, '0')}
+                            </span>
+                        </div>
+
+                        <button
+                            onClick={() => api?.scrollNext()}
+                            className="w-10 h-10 sm:w-12 sm:h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white rounded-full flex items-center justify-center transition-all hover:scale-110"
+                            aria-label="Next story"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+
                     <div className="w-full max-w-lg">
                         <Carousel
                             setApi={setApi}
@@ -198,13 +225,13 @@ function StoryPage() {
                                 loop: true,
                             }}
                         >
-                            <CarouselContent className="-ml-4">
+                            <CarouselContent className="-ml-2 sm:-ml-4">
                                 {stories.map((story) => (
-                                    <CarouselItem key={story._id} className="pl-4">
+                                    <CarouselItem key={story._id} className="pl-2 sm:pl-4">
                                         <StoryCard
                                             id={story.id || story._id}
                                             title={story.title}
-                                            category={story.category || 'follore'}
+                                            category={story.category || 'folklore'}
                                             description={story.description}
                                             coverImage={story.coverImage}
                                             pdfPath={story.pdfPath}
@@ -212,21 +239,24 @@ function StoryPage() {
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
-                            <CarouselPrevious className="left-[-60px] w-12 h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white" />
-                            <CarouselNext className="right-[-60px] w-12 h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white" />
+
+                            {/* Desktop Navigation (Side) - Hidden on mobile */}
+                            <CarouselPrevious className="hidden md:flex left-[-60px] w-12 h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white transition-all hover:scale-110" />
+                            <CarouselNext className="hidden md:flex right-[-60px] w-12 h-12 bg-white/90 backdrop-blur-sm border border-gray-200 shadow-xl hover:bg-white transition-all hover:scale-110" />
                         </Carousel>
                     </div>
 
                     {/* Page Indicators */}
                     <div className="flex justify-center items-center mt-6">
-                        <div className="flex space-x-2 bg-white/20 backdrop-blur-md rounded-full px-5 py-2 border border-white/30 shadow-lg">
+                        <div className="flex space-x-2 bg-white/20 backdrop-blur-md rounded-full px-4 sm:px-5 py-2 border border-white/30 shadow-lg">
                             {Array.from({length: count}, (_, index) => (
                                 <button
                                     key={index}
                                     onClick={() => api?.scrollTo(index)}
                                     className={`relative transition-all duration-300 ${
-                                        index === current - 1 ? 'w-8 h-2' : 'w-2 h-2'
+                                        index === current - 1 ? 'w-6 sm:w-8 h-2' : 'w-2 h-2'
                                     }`}
+                                    aria-label={`Go to story ${index + 1}`}
                                 >
                                     <div
                                         className={`absolute inset-0 rounded-full transition-all duration-300 ${
@@ -240,8 +270,8 @@ function StoryPage() {
                         </div>
                     </div>
 
-                    {/* Story Counter */}
-                    <div className="text-center mt-4">
+                    {/* Desktop Story Counter - Hidden on mobile */}
+                    <div className="hidden md:block text-center mt-4">
                         <span className="text-sm font-light text-gray-500 tracking-[0.1em]">
                             {String(current).padStart(2, '0')} / {String(count).padStart(2, '0')}
                         </span>
