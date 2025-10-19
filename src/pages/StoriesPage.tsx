@@ -11,6 +11,7 @@ import {
 import { type CarouselApi } from "@/components/ui/carousel";
 import StoryCard from '@/components/stories-components/StoryCard';
 import {RetroGrid} from "@/components/magicui/retro-grid";
+import FlowerPathStoryLoading from "@/components/stories-components/StoryLoading";
 
 interface Story {
     _id: string;
@@ -121,7 +122,7 @@ function StoryPage() {
     if (isLoadingStories) {
         return (
             <>
-                <RetroGrid angle={45} cellSize={75} opacity={0.2}/>
+                <FlowerPathStoryLoading/>
                 <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center">
                     <div className="text-center">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
