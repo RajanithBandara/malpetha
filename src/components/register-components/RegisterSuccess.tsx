@@ -33,7 +33,7 @@ const RegisterSuccess = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">2</div>
-                  <p className="text-gray-700">You will receive a confirmation email with event details within 48 hours</p>
+                  <p className="text-gray-700">You will receive a confirmation email with event details within next few days</p>
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">3</div>
