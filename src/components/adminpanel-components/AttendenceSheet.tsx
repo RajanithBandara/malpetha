@@ -13,6 +13,7 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon, Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { GetCurrentYear } from "@/lib/cache";
 
 interface Registration {
     _id: string;
@@ -37,7 +38,23 @@ function AttendanceSheet() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+    const [currentYear, setCurrentYear] = useState<number | null>(null);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        setSelectedDate(new Date());
+    }, []);
+
+    useEffect(() => {
+        const fetchYear = async () => {
+            const year = await GetCurrentYear();
+            setCurrentYear(year);
+        };
+
+        fetchYear();
+    }, []);
 
     useEffect(() => {
         const fetchRegistrations = async () => {
@@ -63,7 +80,7 @@ function AttendanceSheet() {
 
     useEffect(() => {
         // Filter registrations for the selected date
-        if (registrations.length) {
+        if (registrations.length && selectedDate) {
             const formattedDate = format(selectedDate, 'yyyy-MM-dd');
             const filtered = registrations.filter(reg =>
                 reg.allocatedTimeSlot?.date === formattedDate
@@ -87,7 +104,7 @@ function AttendanceSheet() {
                         status,
                         timeArrived: status !== 'absent' ? format(new Date(), 'HH:mm') : undefined,
                         markedAt: new Date().toISOString(),
-                        markedBy: 'Admin', // This could be replaced with actual user info
+                        markedBy: 'Admin',
                     }
                 }),
             });
@@ -112,7 +129,7 @@ function AttendanceSheet() {
         }
     };
 
-    if (loading) {
+    if (!mounted || loading) {
         return (
             <div className="flex justify-center items-center min-h-[400px]">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -131,7 +148,12 @@ function AttendanceSheet() {
     return (
         <Card className="w-full">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle>Attendance Sheet</CardTitle>
+                <div className="flex flex-col space-y-1">
+                    <CardTitle>Attendance Sheet</CardTitle>
+                    {currentYear && (
+                        <p className="text-sm text-muted-foreground">Academic Year {currentYear}</p>
+                    )}
+                </div>
                 <Popover>
                     <PopoverTrigger asChild>
                         <Button
@@ -139,7 +161,7 @@ function AttendanceSheet() {
                             className="w-[240px] justify-start text-left font-normal"
                         >
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {format(selectedDate, "PPP")}
+                            {selectedDate ? format(selectedDate, "PPP") : "Select date"}
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
@@ -155,7 +177,7 @@ function AttendanceSheet() {
             <CardContent>
                 {filteredRegistrations.length === 0 ? (
                     <p className="text-muted-foreground text-center py-6">
-                        No schools scheduled for {format(selectedDate, "MMMM d, yyyy")}.
+                        No schools scheduled for {selectedDate ? format(selectedDate, "MMMM d, yyyy") : "this date"}.
                     </p>
                 ) : (
                     <div className="space-y-4">

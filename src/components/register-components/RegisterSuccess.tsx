@@ -1,10 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 const RegisterSuccess = () => {
   const router = useRouter();
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-100 py-10 px-4">
@@ -63,7 +68,7 @@ const RegisterSuccess = () => {
         </div>
 
         <div className="text-center mt-6 text-gray-500 text-sm">
-          &copy; {new Date().getFullYear()} Malpetha Event Registration. All rights reserved.
+          &copy; {currentYear || '2025'} Malpetha Event Registration. All rights reserved.
         </div>
       </div>
     </div>
