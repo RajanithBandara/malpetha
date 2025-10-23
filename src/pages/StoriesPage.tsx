@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/carousel";
 import { type CarouselApi } from "@/components/ui/carousel";
 import StoryCard from '@/components/stories-components/StoryCard';
-import {RetroGrid} from "@/components/magicui/retro-grid";
 import FlowerPathStoryLoading from "@/components/stories-components/StoryLoading";
 
 interface Story {
@@ -22,81 +21,24 @@ interface Story {
     pdfPath: string;
     category?: string;
     tags?: string[];
+    readTime?: string;
     createdAt: string;
     updatedAt: string;
 }
 
-function StoryPage() {
+interface StoryPageProps {
+    initialStories: Story[];
+}
+
+function StoryPage({ initialStories }: StoryPageProps) {
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
     const [mounted, setMounted] = useState(false);
-    const [stories, setStories] = useState<Story[]>([]);
-    const [isLoadingStories, setIsLoadingStories] = useState(true);
-    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         setMounted(true);
-        fetchStories();
     }, []);
-
-    const fetchStories = async () => {
-        try {
-            setIsLoadingStories(true);
-            setError(null);
-
-            const response = await fetch('/api/storyadd', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-            }
-
-            const contentType = response.headers.get('content-type');
-            if (!contentType || !contentType.includes('application/json')) {
-                throw new Error('Server returned non-JSON response');
-            }
-
-            const text = await response.text();
-
-            if (!text) {
-                throw new Error('Empty response from server');
-            }
-
-            let result;
-            try {
-                result = JSON.parse(text);
-            } catch (parseError) {
-                console.error('JSON parse error:', parseError);
-                console.error('Response text:', text);
-                throw new Error('Invalid JSON response from server');
-            }
-
-            if (result.success === false) {
-                throw new Error(result.message || 'Server returned error');
-            }
-
-            const processedStories = (result.stories || []).map((story: Story) => ({
-                ...story,
-                id: story._id,
-                category: story.category || 'Folk Story',
-                pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
-                coverImage: story.coverImage ? `/story/${story._id}/cover` : '/placeholder-image.jpg'
-            }));
-
-            console.log('Processed stories:', processedStories);
-            setStories(processedStories);
-        } catch (error) {
-            console.error('Error fetching stories:', error);
-            setError(error instanceof Error ? error.message : 'Failed to load stories');
-        } finally {
-            setIsLoadingStories(false);
-        }
-    };
 
     useEffect(() => {
         if (!api) {
@@ -112,47 +54,10 @@ function StoryPage() {
     }, [api]);
 
     if (!mounted) {
-        return (
-            <div className="min-h-screen bg-white flex items-center justify-center">
-                <div className="animate-pulse text-gray-400 font-light">Loading stories...</div>
-            </div>
-        );
+        return <FlowerPathStoryLoading />;
     }
 
-    if (isLoadingStories) {
-        return (
-            <>
-                <FlowerPathStoryLoading/>
-                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center">
-                    <div className="text-center">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
-                        <div className="text-gray-400 font-light">Loading stories...</div>
-                    </div>
-                </div>
-            </>
-        );
-    }
-
-    if (error) {
-        return (
-            <>
-                <RetroGrid angle={45} cellSize={75} opacity={0.2}/>
-                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
-                    <div className="text-center">
-                        <div className="text-red-500 font-medium mb-4">{error}</div>
-                        <button
-                            onClick={fetchStories}
-                            className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
-                        >
-                            Try Again
-                        </button>
-                    </div>
-                </div>
-            </>
-        );
-    }
-
-    if (stories.length === 0) {
+    if (initialStories.length === 0) {
         return (
             <>
                 <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
@@ -173,18 +78,6 @@ function StoryPage() {
                     <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-black/2 rounded-full blur-3xl animate-pulse"></div>
                     <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gray-900/3 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
                 </div>
-
-                {/* Debug info - remove in production */}
-                {process.env.NODE_ENV === 'development' && (
-                    <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded text-xs z-50 max-w-[200px]">
-                        Stories loaded: {stories.length}
-                        {stories.length > 0 && (
-                            <div className="truncate">
-                                First story PDF: {stories[0].pdfPath || 'No PDF path'}
-                            </div>
-                        )}
-                    </div>
-                )}
 
                 {/* Carousel Container */}
                 <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-8 sm:py-0 relative z-10">
@@ -227,7 +120,7 @@ function StoryPage() {
                             }}
                         >
                             <CarouselContent className="-ml-2 sm:-ml-4">
-                                {stories.map((story) => (
+                                {initialStories.map((story) => (
                                     <CarouselItem key={story._id} className="pl-2 sm:pl-4">
                                         <StoryCard
                                             id={story.id || story._id}
