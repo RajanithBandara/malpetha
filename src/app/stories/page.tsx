@@ -1,16 +1,10 @@
-'use client';
-
+import { getCachedStories } from '@/lib/cached-functions';
 import StoryPage from "@/pages/StoriesPage";
-import { Analytics} from "@vercel/analytics/next";
 
+// This is a Server Component - it can use cached functions directly
+export default async function Stories() {
+    // This will be cached and reused across all users
+    const stories = await getCachedStories();
 
-function StoriesPage(){
-    return(
-        <>
-            <Analytics/>
-            <StoryPage/>
-        </>
-    )
+    return <StoryPage initialStories={stories} />;
 }
-
-export default StoriesPage;
