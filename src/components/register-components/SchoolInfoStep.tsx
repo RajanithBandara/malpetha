@@ -30,7 +30,15 @@ const SchoolInfoStep: React.FC<StepProps> = ({ formData, handleChange }) => {
                 description="Tell us about your institution"
                 iconBgColor="bg-gradient-to-r from-gray-500 to-gray-700"
             />
-
+            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                <p className="text-sm text-yellow-700 font-medium">
+                    <span className="mr-2">ℹ️</span>
+                    ලියාපදිංචි වන පාසල් සිංහල භාෂාවෙන් ලියාපදිංචි වීමට කාරුණික වන්න
+                    <span className="block mt-1 text-yellow-600 text-xs">
+                        (මේ වන විට ලියාපදිංචි වූ පාසල් නැවත සිංහල භාෂාවෙන් ලියාපදිංචි විය යුතු නැත)
+                    </span>
+                </p>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label htmlFor="schoolName" className="text-sm font-semibold text-gray-700">
