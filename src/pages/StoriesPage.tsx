@@ -26,19 +26,76 @@ interface Story {
     updatedAt: string;
 }
 
-interface StoryPageProps {
-    initialStories: Story[];
-}
-
-function StoryPage({ initialStories }: StoryPageProps) {
+function StoryPage() {
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
     const [mounted, setMounted] = useState(false);
+    const [stories, setStories] = useState<Story[]>([]);
+    const [isLoadingStories, setIsLoadingStories] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         setMounted(true);
+        fetchStories();
     }, []);
+
+    const fetchStories = async () => {
+        try {
+            setIsLoadingStories(true);
+            setError(null);
+
+            const response = await fetch('/api/storyadd', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                throw new Error('Server returned non-JSON response');
+            }
+
+            const text = await response.text();
+
+            if (!text) {
+                throw new Error('Empty response from server');
+            }
+
+            let result;
+            try {
+                result = JSON.parse(text);
+            } catch (parseError) {
+                console.error('JSON parse error:', parseError);
+                console.error('Response text:', text);
+                throw new Error('Invalid JSON response from server');
+            }
+
+            if (result.success === false) {
+                throw new Error(result.message || 'Server returned error');
+            }
+
+            const processedStories = (result.stories || []).map((story: Story) => ({
+                ...story,
+                id: story._id,
+                category: story.category || 'Folk Story',
+                pdfPath: story.pdfPath ? `/story/${story._id}/pdf` : '',
+                coverImage: story.coverImage ? `/story/${story._id}/cover` : '/placeholder-image.jpg'
+            }));
+
+            setStories(processedStories);
+        } catch (error) {
+            console.error('Error fetching stories:', error);
+            setError(error instanceof Error ? error.message : 'Failed to load stories');
+        } finally {
+            setIsLoadingStories(false);
+        }
+    };
 
     useEffect(() => {
         if (!api) {
@@ -53,11 +110,29 @@ function StoryPage({ initialStories }: StoryPageProps) {
         });
     }, [api]);
 
-    if (!mounted) {
+    if (!mounted || isLoadingStories) {
         return <FlowerPathStoryLoading />;
     }
 
-    if (initialStories.length === 0) {
+    if (error) {
+        return (
+            <>
+                <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
+                    <div className="text-center">
+                        <div className="text-red-500 font-medium mb-4">{error}</div>
+                        <button
+                            onClick={fetchStories}
+                            className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
+                        >
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </>
+        );
+    }
+
+    if (stories.length === 0) {
         return (
             <>
                 <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white flex items-center justify-center px-4">
@@ -120,7 +195,7 @@ function StoryPage({ initialStories }: StoryPageProps) {
                             }}
                         >
                             <CarouselContent className="-ml-2 sm:-ml-4">
-                                {initialStories.map((story) => (
+                                {stories.map((story) => (
                                     <CarouselItem key={story._id} className="pl-2 sm:pl-4">
                                         <StoryCard
                                             id={story.id || story._id}
